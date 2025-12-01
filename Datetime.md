@@ -4,9 +4,23 @@ Display current date and time in your status bar with customizable formatting.
 
 ## Overview
 
-The datetime plugin shows the current date and time using strftime format strings. It's one of the most commonly used plugins and updates continuously.
+The datetime plugin shows the current date and time using either predefined formats or custom strftime format strings. It's one of the most commonly used plugins and updates continuously.
 
-## Configuration
+## Configuration Options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `@theme_plugin_datetime_icon` | `󰥔` | Default icon |
+| `@theme_plugin_datetime_accent_color` | `blue7` | Default accent color |
+| `@theme_plugin_datetime_accent_color_icon` | `blue0` | Default icon accent color |
+| `@theme_plugin_datetime_format` | `datetime` | Predefined format or custom strftime |
+| `@theme_plugin_datetime_timezone` | - | Secondary timezone (e.g., `America/New_York`) |
+| `@theme_plugin_datetime_show_week` | `false` | Show week number |
+| `@theme_plugin_datetime_separator` | ` ` (space) | Separator between elements |
+
+**Predefined formats:** `time`, `time-seconds`, `time-12h`, `time-12h-seconds`, `date`, `date-us`, `date-full`, `date-full-us`, `date-iso`, `datetime`, `datetime-us`, `weekday`, `weekday-full`, `full`, `full-date`, `iso`
+
+## Configuration Examples
 
 ### Basic Setup
 
@@ -14,39 +28,58 @@ The datetime plugin shows the current date and time using strftime format string
 set -g @theme_plugins 'datetime'
 ```
 
-### Custom Format
-
-Customize the date/time display format:
+### Predefined Formats
 
 ```bash
-# Default format: "Apr 15 14:30"
+# Time only (24h)
+set -g @theme_plugin_datetime_format 'time'
+
+# Time with seconds
+set -g @theme_plugin_datetime_format 'time-seconds'
+
+# 12-hour format
+set -g @theme_plugin_datetime_format 'time-12h'
+
+# Date and time (US format)
+set -g @theme_plugin_datetime_format 'datetime-us'
+
+# ISO 8601 format
+set -g @theme_plugin_datetime_format 'iso'
+```
+
+### Custom Format (strftime)
+
+```bash
+# Custom format: "Apr 15 14:30"
 set -g @theme_plugin_datetime_format '%b %d %H:%M'
 
-# 24-hour format with seconds
+# 24-hour with seconds
 set -g @theme_plugin_datetime_format '%Y-%m-%d %H:%M:%S'
 
-# 12-hour format with AM/PM
-set -g @theme_plugin_datetime_format '%b %d %I:%M %p'
-
-# Day of week included
-set -g @theme_plugin_datetime_format '%a %b %d %H:%M'
+# 12-hour with AM/PM
+set -g @theme_plugin_datetime_format '%I:%M %p'
 
 # Full date
 set -g @theme_plugin_datetime_format '%A, %B %d, %Y %H:%M'
 ```
 
-### Icon
-
-Customize the datetime icon:
+### Show Week Number
 
 ```bash
-# Default
-set -g @theme_plugin_datetime_icon ' '
+set -g @theme_plugin_datetime_show_week 'true'
+```
 
-# Alternative icons
-set -g @theme_plugin_datetime_icon '󰥔 '
-set -g @theme_plugin_datetime_icon ' '
-set -g @theme_plugin_datetime_icon '🕐 '
+### Secondary Timezone
+
+```bash
+# Show additional timezone
+set -g @theme_plugin_datetime_timezone 'America/New_York'
+```
+
+### Custom Icon
+
+```bash
+set -g @theme_plugin_datetime_icon '󰥔'
 ```
 
 ### Accent Color

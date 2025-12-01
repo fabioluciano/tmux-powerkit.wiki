@@ -6,7 +6,23 @@ Display current weather conditions and temperature in your status bar.
 
 The weather plugin fetches real-time weather data from wttr.in and displays temperature and conditions. Great for keeping an eye on the weather without leaving your terminal.
 
-## Configuration
+## Configuration Options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `@theme_plugin_weather_icon` | `󰘐` | Default icon |
+| `@theme_plugin_weather_accent_color` | `blue7` | Default accent color |
+| `@theme_plugin_weather_accent_color_icon` | `blue0` | Default icon accent color |
+| `@theme_plugin_weather_location` | - | Location (auto-detect if empty) |
+| `@theme_plugin_weather_unit` | - | Unit: `m` (metric), `u` (USCS), `M` (metric m/s) |
+| `@theme_plugin_weather_format` | `compact` | Predefined or custom wttr.in format |
+| `@theme_plugin_weather_cache_ttl` | `900` | Cache time in seconds (15 min) |
+
+**Predefined formats:** `compact` (`25° ☀️`), `full` (`25°C ☀️ H:73%`), `minimal` (`25°`), `detailed` (`São Paulo: 25°C ☀️`)
+
+**Custom format placeholders:** `%t` (temp), `%c` (condition icon), `%h` (humidity), `%w` (wind), `%l` (location), `%C` (condition text), `%p` (precipitation)
+
+## Configuration Examples
 
 ### Basic Setup
 
@@ -17,9 +33,7 @@ set -g @theme_plugins 'weather'
 set -g @theme_plugin_weather_location 'New York'
 ```
 
-### Location
-
-Specify your location for accurate weather:
+### Location Formats
 
 ```bash
 # City name
@@ -38,27 +52,47 @@ set -g @theme_plugin_weather_location 'JFK'
 set -g @theme_plugin_weather_location '40.7128,-74.0060'
 ```
 
-### Icon
-
-Customize the weather icon:
+### Weather Units
 
 ```bash
-# Default
-set -g @theme_plugin_weather_icon ' '
+# Metric (Celsius, km/h)
+set -g @theme_plugin_weather_unit 'm'
 
-# Alternative icons
-set -g @theme_plugin_weather_icon ' '
-set -g @theme_plugin_weather_icon '🌤 '
-set -g @theme_plugin_weather_icon ' '
+# US Customary (Fahrenheit, mph)
+set -g @theme_plugin_weather_unit 'u'
+
+# Metric with m/s for wind
+set -g @theme_plugin_weather_unit 'M'
 ```
 
-### Accent Color
-
-Change the accent color:
+### Display Formats
 
 ```bash
-# Default: cyan
-set -g @theme_plugin_weather_accent_color 'cyan'
+# Compact (default): "25° ☀️"
+set -g @theme_plugin_weather_format 'compact'
+
+# Full: "25°C ☀️ H:73%"
+set -g @theme_plugin_weather_format 'full'
+
+# Minimal: "25°"
+set -g @theme_plugin_weather_format 'minimal'
+
+# Detailed: "New York: 25°C ☀️"
+set -g @theme_plugin_weather_format 'detailed'
+
+# Custom: "%t %c"
+set -g @theme_plugin_weather_format '%t %c'
+```
+
+### Update Frequency
+
+```bash
+# More frequent updates (10 minutes)
+set -g @theme_plugin_weather_cache_ttl 600
+
+# Less frequent (30 minutes - reduces API calls)
+set -g @theme_plugin_weather_cache_ttl 1800
+```
 
 # Other colors: red, green, yellow, blue, magenta, white
 set -g @theme_plugin_weather_accent_color 'blue'

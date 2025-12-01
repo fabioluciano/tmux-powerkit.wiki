@@ -6,7 +6,16 @@ Display your public IP address in the status bar.
 
 The External IP plugin fetches and displays your public IP address. Useful for verifying VPN connections, monitoring IP changes, and network troubleshooting.
 
-## Configuration
+## Configuration Options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `@theme_plugin_external_ip_icon` | `󰩟` | Default icon |
+| `@theme_plugin_external_ip_accent_color` | `blue7` | Default accent color |
+| `@theme_plugin_external_ip_accent_color_icon` | `blue0` | Default icon accent color |
+| `@theme_plugin_external_ip_cache_ttl` | `300` | Cache time in seconds (5 min) |
+
+## Configuration Examples
 
 ### Basic Setup
 
@@ -14,40 +23,17 @@ The External IP plugin fetches and displays your public IP address. Useful for v
 set -g @theme_plugins 'external_ip'
 ```
 
-### Icon
-
-Customize the external IP icon:
+### Custom Icon and Colors
 
 ```bash
-# Default
-set -g @theme_plugin_external_ip_icon '🌐 '
-
 # Alternative icons
-set -g @theme_plugin_external_ip_icon ' '
-set -g @theme_plugin_external_ip_icon ' '
-set -g @theme_plugin_external_ip_icon '🔗 '
-```
-
-### Accent Color
-
-Change the accent color:
-
-```bash
-# Default: cyan
-set -g @theme_plugin_external_ip_accent_color 'cyan'
-
-# Other colors: red, green, yellow, blue, magenta, white
+set -g @theme_plugin_external_ip_icon '🌐'
 set -g @theme_plugin_external_ip_accent_color 'blue'
 ```
 
-### Cache TTL
-
-Adjust update frequency:
+### Update Frequency
 
 ```bash
-# Default: 300 seconds (5 minutes)
-set -g @theme_plugin_external_ip_cache_ttl 300
-
 # More frequent updates (2 minutes)
 set -g @theme_plugin_external_ip_cache_ttl 120
 

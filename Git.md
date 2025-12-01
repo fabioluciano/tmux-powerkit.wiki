@@ -6,7 +6,18 @@ Display current Git repository information in your status bar.
 
 The Git plugin shows the current branch name and repository status. Essential for developers working with Git repositories.
 
-## Configuration
+## Configuration Options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `@theme_plugin_git_icon` | `` | Default icon |
+| `@theme_plugin_git_accent_color` | `blue7` | Default accent color |
+| `@theme_plugin_git_accent_color_icon` | `blue0` | Default icon accent color |
+| `@theme_plugin_git_cache_ttl` | `5` | Cache time in seconds |
+
+**Output format:** `branch ~changed +untracked`
+
+## Configuration Examples
 
 ### Basic Setup
 
@@ -14,45 +25,22 @@ The Git plugin shows the current branch name and repository status. Essential fo
 set -g @theme_plugins 'git'
 ```
 
-### Icon
-
-Customize the Git icon:
+### Custom Icon and Colors
 
 ```bash
-# Default
-set -g @theme_plugin_git_icon ' '
-
 # Alternative icons
-set -g @theme_plugin_git_icon ' '
-set -g @theme_plugin_git_icon ' '
-set -g @theme_plugin_git_icon '⎇ '
-```
-
-### Accent Color
-
-Change the accent color:
-
-```bash
-# Default: cyan
-set -g @theme_plugin_git_accent_color 'cyan'
-
-# Other colors: red, green, yellow, blue, magenta, white
+set -g @theme_plugin_git_icon ''
 set -g @theme_plugin_git_accent_color 'magenta'
 ```
 
-### Cache TTL
-
-Adjust update frequency:
+### Update Frequency
 
 ```bash
-# Default: 2 seconds
+# More frequent updates for active development
 set -g @theme_plugin_git_cache_ttl 2
 
-# More frequent updates
-set -g @theme_plugin_git_cache_ttl 1
-
 # Less frequent (save resources)
-set -g @theme_plugin_git_cache_ttl 5
+set -g @theme_plugin_git_cache_ttl 10
 ```
 
 ## Output Format

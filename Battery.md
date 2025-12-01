@@ -6,7 +6,24 @@ Monitor battery charge level and charging status in your status bar.
 
 The battery plugin displays your device's battery percentage and charging status. Particularly useful for laptop users to monitor power levels while working.
 
-## Configuration
+## Configuration Options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `@theme_plugin_battery_icon` | `󰁹` | Default icon |
+| `@theme_plugin_battery_icon_charging` | `󰂄` | Icon when charging |
+| `@theme_plugin_battery_icon_low` | `󰂃` | Icon when battery is low |
+| `@theme_plugin_battery_accent_color` | `blue7` | Default accent color |
+| `@theme_plugin_battery_accent_color_icon` | `blue0` | Default icon accent color |
+| `@theme_plugin_battery_display_mode` | `percentage` | Display mode: `percentage` or `time` |
+| `@theme_plugin_battery_cache_ttl` | `30` | Cache time in seconds |
+| `@theme_plugin_battery_display_threshold` | - | Show only when condition is met |
+| `@theme_plugin_battery_display_condition` | `always` | Condition: `le`, `lt`, `ge`, `gt`, `eq`, `ne`, `always` |
+| `@theme_plugin_battery_low_threshold` | `30` | Threshold for low state (%) |
+| `@theme_plugin_battery_low_accent_color` | `red` | Color when below low threshold |
+| `@theme_plugin_battery_low_accent_color_icon` | `red1` | Icon color when low |
+
+## Configuration Examples
 
 ### Basic Setup
 
@@ -14,54 +31,50 @@ The battery plugin displays your device's battery percentage and charging status
 set -g @theme_plugins 'battery'
 ```
 
-### Icon
-
-Customize the battery icon:
+### Custom Icons
 
 ```bash
-# Default
-set -g @theme_plugin_battery_icon '󰁹 '
-
 # Alternative icons
 set -g @theme_plugin_battery_icon ' '
-set -g @theme_plugin_battery_icon '🔋 '
-set -g @theme_plugin_battery_icon ' '
+set -g @theme_plugin_battery_icon_charging '⚡'
+set -g @theme_plugin_battery_icon_low ' '
 ```
 
-### Accent Color
-
-Change the accent color:
+### Display Mode
 
 ```bash
-# Default: cyan
-set -g @theme_plugin_battery_accent_color 'cyan'
-
-# Other colors: red, green, yellow, blue, magenta, white
-set -g @theme_plugin_battery_accent_color 'green'
+# Show time remaining instead of percentage
+set -g @theme_plugin_battery_display_mode 'time'
 ```
 
-### Cache TTL
-
-Adjust update frequency:
+### Conditional Display
 
 ```bash
-# Default: 10 seconds
+# Show battery only when below 50%
+set -g @theme_plugin_battery_display_threshold '50'
+set -g @theme_plugin_battery_display_condition 'le'
+
+# Show battery only when charging
+set -g @theme_plugin_battery_display_threshold '100'
+set -g @theme_plugin_battery_display_condition 'lt'
+```
+
+### Custom Thresholds
+
+```bash
+# Change low battery threshold to 20%
+set -g @theme_plugin_battery_low_threshold '20'
+set -g @theme_plugin_battery_low_accent_color 'red'
+
+# Update frequency
 set -g @theme_plugin_battery_cache_ttl 10
-
-# More frequent updates
-set -g @theme_plugin_battery_cache_ttl 5
-
-# Less frequent (save CPU)
-set -g @theme_plugin_battery_cache_ttl 30
 ```
 
 ## Output Format
 
-The plugin displays:
-- **Percentage**: Current battery charge (0-100%)
-- **Status**: Charging indicator (⚡ when plugged in)
+The plugin displays battery percentage or time remaining depending on configuration:
 
-### Examples
+### Percentage Mode (Default)
 
 ```
  85%      # Discharging at 85%
@@ -70,33 +83,42 @@ The plugin displays:
  12%      # Low battery warning
 ```
 
+### Time Mode
+
+```
+ 2:30     # 2 hours 30 minutes remaining
+ ...      # Calculating time
+ 45m      # 45 minutes remaining
+```
+
 ## Platform Support
 
 | Platform | Detection Method | Status |
 |----------|-----------------|--------|
 | macOS | `pmset -g batt` | ✅ Full |
 | Linux | `/sys/class/power_supply/BAT*` | ✅ Full |
+| WSL | `/sys/class/power_supply/` | ✅ Full |
 | BSD | `apm` | ✅ Full |
+| Termux | `termux-battery-status` | ✅ Full |
 | Desktop PC | No battery | ⚠️ Hidden |
 
 **Note**: On desktop systems without a battery, the plugin automatically hides itself.
 
-## Color Coding
+## Dynamic Behavior
 
-The battery percentage color changes based on charge level:
+### Charging State
 
-| Level | Color | Indication |
-|-------|-------|------------|
-| > 80% | Green | Good charge |
-| 50-80% | Yellow | Medium charge |
-| 20-50% | Orange | Getting low |
-| < 20% | Red | Low battery! |
+When plugged in and charging:
+- Icon changes to `@theme_plugin_battery_icon_charging` (default: `󰂄`)
+- Charging indicator shows in percentage mode
+- Low threshold colors do not apply while charging
 
-## Conditional Display
+### Low Battery
 
-The battery plugin is **always visible** when a battery is detected. It shows:
-- ✅ When battery is present (laptop, portable device)
-- ❌ Automatically hidden on desktop systems without battery
+When battery drops below `@theme_plugin_battery_low_threshold` (default: 30%):
+- Icon changes to `@theme_plugin_battery_icon_low` (default: `󰂃`)
+- Accent color changes to `@theme_plugin_battery_low_accent_color`
+- Visual warning to charge device
 
 ## Complete Example
 
@@ -104,8 +126,21 @@ The battery plugin is **always visible** when a battery is detected. It shows:
 # Enable battery plugin
 set -g @theme_plugins 'datetime,battery,wifi'
 
-# Custom battery icon
+# Show battery only when below 60%
+set -g @theme_plugin_battery_display_condition 'le'
+set -g @theme_plugin_battery_display_threshold '60'
+
+# Custom icons
 set -g @theme_plugin_battery_icon ' '
+set -g @theme_plugin_battery_icon_charging '⚡'
+set -g @theme_plugin_battery_icon_low ' '
+
+# Show time remaining instead of percentage
+set -g @theme_plugin_battery_display_mode 'time'
+
+# Low battery at 15%
+set -g @theme_plugin_battery_low_threshold '15'
+set -g @theme_plugin_battery_low_accent_color 'red'
 
 # Green accent color
 set -g @theme_plugin_battery_accent_color 'green'

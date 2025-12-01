@@ -6,7 +6,24 @@ Monitor CPU usage percentage in your status bar.
 
 The CPU plugin displays current CPU utilization as a percentage. Useful for monitoring system load and identifying resource-intensive processes.
 
-## Configuration
+## Configuration Options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `@theme_plugin_cpu_icon` | `` | Default icon |
+| `@theme_plugin_cpu_accent_color` | `blue7` | Default accent color |
+| `@theme_plugin_cpu_accent_color_icon` | `blue0` | Default icon accent color |
+| `@theme_plugin_cpu_cache_ttl` | `2` | Cache time in seconds |
+| `@theme_plugin_cpu_display_condition` | `always` | Condition: `le`, `lt`, `ge`, `gt`, `eq`, `ne`, `always` |
+| `@theme_plugin_cpu_display_threshold` | - | Show only when condition is met |
+| `@theme_plugin_cpu_warning_threshold` | `70` | Warning level (%) |
+| `@theme_plugin_cpu_critical_threshold` | `90` | Critical level (%) |
+| `@theme_plugin_cpu_warning_accent_color` | `yellow` | Color for warning level |
+| `@theme_plugin_cpu_warning_accent_color_icon` | `orange` | Icon color for warning |
+| `@theme_plugin_cpu_critical_accent_color` | `red` | Color for critical level |
+| `@theme_plugin_cpu_critical_accent_color_icon` | `red1` | Icon color for critical |
+
+## Configuration Examples
 
 ### Basic Setup
 
@@ -14,40 +31,41 @@ The CPU plugin displays current CPU utilization as a percentage. Useful for moni
 set -g @theme_plugins 'cpu'
 ```
 
-### Icon
-
-Customize the CPU icon:
+### Custom Icon and Colors
 
 ```bash
-# Default
-set -g @theme_plugin_cpu_icon ' '
-
 # Alternative icons
-set -g @theme_plugin_cpu_icon ' '
-set -g @theme_plugin_cpu_icon '󰻠 '
-set -g @theme_plugin_cpu_icon '⚙ '
-```
-
-### Accent Color
-
-Change the accent color:
-
-```bash
-# Default: cyan
-set -g @theme_plugin_cpu_accent_color 'cyan'
-
-# Other colors: red, green, yellow, blue, magenta, white
+set -g @theme_plugin_cpu_icon '󰻠'
 set -g @theme_plugin_cpu_accent_color 'red'
 ```
 
-### Cache TTL
-
-Adjust update frequency:
+### Conditional Display
 
 ```bash
-# Default: 2 seconds
-set -g @theme_plugin_cpu_cache_ttl 2
+# Show CPU only when above 50%
+set -g @theme_plugin_cpu_display_threshold '50'
+set -g @theme_plugin_cpu_display_condition 'gt'
 
+# Show only when below 30% (idle monitoring)
+set -g @theme_plugin_cpu_display_threshold '30'
+set -g @theme_plugin_cpu_display_condition 'le'
+```
+
+### Custom Thresholds
+
+```bash
+# Adjust warning/critical thresholds
+set -g @theme_plugin_cpu_warning_threshold '60'
+set -g @theme_plugin_cpu_critical_threshold '85'
+
+# Custom threshold colors
+set -g @theme_plugin_cpu_warning_accent_color 'orange'
+set -g @theme_plugin_cpu_critical_accent_color 'red'
+```
+
+### Update Frequency
+
+```bash
 # More frequent updates
 set -g @theme_plugin_cpu_cache_ttl 1
 

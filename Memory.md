@@ -6,7 +6,25 @@ Monitor RAM usage in your status bar.
 
 The memory plugin displays current memory usage with human-readable formatting (GB/MB). Shows both used and total memory for quick capacity assessment.
 
-## Configuration
+## Configuration Options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `@theme_plugin_memory_icon` | `` | Default icon |
+| `@theme_plugin_memory_accent_color` | `blue7` | Default accent color |
+| `@theme_plugin_memory_accent_color_icon` | `blue0` | Default icon accent color |
+| `@theme_plugin_memory_format` | `percent` | Display format: `percent` or `usage` (e.g., `4.2G/16G`) |
+| `@theme_plugin_memory_cache_ttl` | `5` | Cache time in seconds |
+| `@theme_plugin_memory_display_condition` | `always` | Condition: `le`, `lt`, `ge`, `gt`, `eq`, `ne`, `always` |
+| `@theme_plugin_memory_display_threshold` | - | Show only when condition is met |
+| `@theme_plugin_memory_warning_threshold` | `70` | Warning level (%) |
+| `@theme_plugin_memory_critical_threshold` | `90` | Critical level (%) |
+| `@theme_plugin_memory_warning_accent_color` | `yellow` | Color for warning level |
+| `@theme_plugin_memory_warning_accent_color_icon` | `orange` | Icon color for warning |
+| `@theme_plugin_memory_critical_accent_color` | `red` | Color for critical level |
+| `@theme_plugin_memory_critical_accent_color_icon` | `red1` | Icon color for critical |
+
+## Configuration Examples
 
 ### Basic Setup
 
@@ -14,45 +32,56 @@ The memory plugin displays current memory usage with human-readable formatting (
 set -g @theme_plugins 'memory'
 ```
 
-### Icon
-
-Customize the memory icon:
+### Display Format
 
 ```bash
-# Default
-set -g @theme_plugin_memory_icon ' '
+# Show as percentage (default)
+set -g @theme_plugin_memory_format 'percent'
 
-# Alternative icons
-set -g @theme_plugin_memory_icon ' '
-set -g @theme_plugin_memory_icon '󰍛 '
-set -g @theme_plugin_memory_icon '🧠 '
+# Show as usage (e.g., 7.2G/16.0G)
+set -g @theme_plugin_memory_format 'usage'
 ```
 
-### Accent Color
-
-Change the accent color:
+### Conditional Display
 
 ```bash
-# Default: cyan
-set -g @theme_plugin_memory_accent_color 'cyan'
+# Show memory only when above 70%
+set -g @theme_plugin_memory_display_threshold '70'
+set -g @theme_plugin_memory_display_condition 'gt'
 
-# Other colors: red, green, yellow, blue, magenta, white
+# Show only when below 50% (low memory monitoring)
+set -g @theme_plugin_memory_display_threshold '50'
+set -g @theme_plugin_memory_display_condition 'le'
+```
+
+### Custom Thresholds
+
+```bash
+# Adjust warning/critical thresholds
+set -g @theme_plugin_memory_warning_threshold '75'
+set -g @theme_plugin_memory_critical_threshold '90'
+
+# Custom threshold colors
+set -g @theme_plugin_memory_warning_accent_color 'yellow'
+set -g @theme_plugin_memory_critical_accent_color 'red'
+```
+
+### Custom Icon and Colors
+
+```bash
+# Alternative icons
+set -g @theme_plugin_memory_icon '󰍛'
 set -g @theme_plugin_memory_accent_color 'yellow'
 ```
 
-### Cache TTL
-
-Adjust update frequency:
+### Update Frequency
 
 ```bash
-# Default: 2 seconds
+# More frequent updates
 set -g @theme_plugin_memory_cache_ttl 2
 
-# More frequent updates
-set -g @theme_plugin_memory_cache_ttl 1
-
 # Less frequent (save resources)
-set -g @theme_plugin_memory_cache_ttl 5
+set -g @theme_plugin_memory_cache_ttl 10
 ```
 
 ## Output Format

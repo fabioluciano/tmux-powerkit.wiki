@@ -4,9 +4,28 @@ Monitor Kubernetes cluster context and namespace in your status bar.
 
 ## Overview
 
-The Kubernetes plugin displays your current kubectl context and namespace. Essential for DevOps engineers and developers working with multiple Kubernetes clusters.
+The Kubernetes plugin displays your current kubectl context and namespace. Essential for DevOps engineers and developers working with multiple Kubernetes clusters. Includes interactive selectors for quick context/namespace switching.
 
-## Configuration
+## Configuration Options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `@theme_plugin_kubernetes_icon` | `󰛾` | Default icon |
+| `@theme_plugin_kubernetes_accent_color` | `blue7` | Default accent color |
+| `@theme_plugin_kubernetes_accent_color_icon` | `blue0` | Default icon accent color |
+| `@theme_plugin_kubernetes_display_mode` | `connected` | Display mode: `always`, `connected`, `context` |
+| `@theme_plugin_kubernetes_show_namespace` | `false` | Show namespace |
+| `@theme_plugin_kubernetes_connectivity_timeout` | `2` | Timeout for connectivity check (seconds) |
+| `@theme_plugin_kubernetes_connectivity_cache_ttl` | `120` | Cache TTL for connectivity check |
+| `@theme_plugin_kubernetes_cache_ttl` | `30` | Cache time in seconds |
+| `@theme_plugin_kubernetes_context_selector_key` | `K` | Keybinding for context selector |
+| `@theme_plugin_kubernetes_context_selector_width` | `50%` | Popup width |
+| `@theme_plugin_kubernetes_context_selector_height` | `50%` | Popup height |
+| `@theme_plugin_kubernetes_namespace_selector_key` | `N` | Keybinding for namespace selector |
+| `@theme_plugin_kubernetes_namespace_selector_width` | `50%` | Popup width |
+| `@theme_plugin_kubernetes_namespace_selector_height` | `50%` | Popup height |
+
+## Configuration Examples
 
 ### Basic Setup
 
@@ -14,45 +33,56 @@ The Kubernetes plugin displays your current kubectl context and namespace. Essen
 set -g @theme_plugins 'kubernetes'
 ```
 
-### Icon
-
-Customize the Kubernetes icon:
+### Show Namespace
 
 ```bash
-# Default
-set -g @theme_plugin_kubernetes_icon '☸ '
+# Display context and namespace
+set -g @theme_plugin_kubernetes_show_namespace 'true'
+```
 
+### Display Modes
+
+```bash
+# Always show (even when disconnected)
+set -g @theme_plugin_kubernetes_display_mode 'always'
+
+# Show only when connected to cluster (default)
+set -g @theme_plugin_kubernetes_display_mode 'connected'
+
+# Show only context name
+set -g @theme_plugin_kubernetes_display_mode 'context'
+```
+
+### Interactive Selectors
+
+```bash
+# Change context selector keybinding (default: prefix + K)
+set -g @theme_plugin_kubernetes_context_selector_key 'C'
+
+# Change namespace selector keybinding (default: prefix + N)
+set -g @theme_plugin_kubernetes_namespace_selector_key 'S'
+
+# Adjust popup size
+set -g @theme_plugin_kubernetes_context_selector_width '60%'
+set -g @theme_plugin_kubernetes_context_selector_height '60%'
+```
+
+### Connectivity Settings
+
+```bash
+# Adjust connectivity timeout
+set -g @theme_plugin_kubernetes_connectivity_timeout '3'
+
+# Adjust connectivity cache
+set -g @theme_plugin_kubernetes_connectivity_cache_ttl '180'
+```
+
+### Custom Icon
+
+```bash
 # Alternative icons
-set -g @theme_plugin_kubernetes_icon ' '
-set -g @theme_plugin_kubernetes_icon '⎈ '
-set -g @theme_plugin_kubernetes_icon '🚢 '
-```
-
-### Accent Color
-
-Change the accent color:
-
-```bash
-# Default: cyan
-set -g @theme_plugin_kubernetes_accent_color 'cyan'
-
-# Other colors: red, green, yellow, blue, magenta, white
+set -g @theme_plugin_kubernetes_icon '⎈'
 set -g @theme_plugin_kubernetes_accent_color 'blue'
-```
-
-### Cache TTL
-
-Adjust update frequency:
-
-```bash
-# Default: 5 seconds
-set -g @theme_plugin_kubernetes_cache_ttl 5
-
-# More frequent updates (when switching contexts often)
-set -g @theme_plugin_kubernetes_cache_ttl 2
-
-# Less frequent (stable environment)
-set -g @theme_plugin_kubernetes_cache_ttl 10
 ```
 
 ## Output Format

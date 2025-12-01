@@ -6,7 +6,26 @@ Monitor VPN connection status in your status bar.
 
 The VPN plugin displays your current VPN connection status and VPN name. Essential for security-conscious users and remote workers who need to ensure VPN connectivity.
 
-## Configuration
+## Configuration Options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `@theme_plugin_vpn_icon` | `󰌾` | Icon when connected |
+| `@theme_plugin_vpn_icon_disconnected` | `󰦞` | Icon when disconnected |
+| `@theme_plugin_vpn_accent_color` | `blue7` | Default accent color |
+| `@theme_plugin_vpn_accent_color_icon` | `blue0` | Default icon accent color |
+| `@theme_plugin_vpn_show_name` | `true` | Show VPN/server name |
+| `@theme_plugin_vpn_show_when_disconnected` | `false` | Show when not connected |
+| `@theme_plugin_vpn_max_length` | `20` | Max name length |
+| `@theme_plugin_vpn_cache_ttl` | `10` | Cache time in seconds |
+| `@theme_plugin_vpn_disconnected_accent_color` | - | Color when disconnected |
+| `@theme_plugin_vpn_disconnected_accent_color_icon` | - | Icon color when disconnected |
+| `@theme_plugin_vpn_connected_accent_color` | - | Color when connected |
+| `@theme_plugin_vpn_connected_accent_color_icon` | - | Icon color when connected |
+
+**Supported VPN providers:** WireGuard, OpenVPN, Tailscale, Cloudflare WARP, FortiClient, macOS System VPN, NetworkManager VPN
+
+## Configuration Examples
 
 ### Basic Setup
 
@@ -14,45 +33,31 @@ The VPN plugin displays your current VPN connection status and VPN name. Essenti
 set -g @theme_plugins 'vpn'
 ```
 
-### Icon
-
-Customize the VPN icon:
+### Show When Disconnected
 
 ```bash
-# Default
-set -g @theme_plugin_vpn_icon '嬨 '
-
-# Alternative icons
-set -g @theme_plugin_vpn_icon ' '
-set -g @theme_plugin_vpn_icon '🔒 '
-set -g @theme_plugin_vpn_icon '󰦝 '
+# Always show VPN status (even when disconnected)
+set -g @theme_plugin_vpn_show_when_disconnected 'true'
 ```
 
-### Accent Color
-
-Change the accent color:
+### Show VPN Name
 
 ```bash
-# Default: cyan
-set -g @theme_plugin_vpn_accent_color 'cyan'
-
-# Other colors: red, green, yellow, blue, magenta, white
-set -g @theme_plugin_vpn_accent_color 'green'
+# Show VPN connection name
+set -g @theme_plugin_vpn_show_name 'true'
+set -g @theme_plugin_vpn_max_length '25'
 ```
 
-### Cache TTL
-
-Adjust update frequency:
+### Custom Icons and Colors
 
 ```bash
-# Default: 5 seconds
-set -g @theme_plugin_vpn_cache_ttl 5
+# Custom icons for different states
+set -g @theme_plugin_vpn_icon '🔒'
+set -g @theme_plugin_vpn_icon_disconnected '🔓'
 
-# More frequent updates
-set -g @theme_plugin_vpn_cache_ttl 2
-
-# Less frequent (save resources)
-set -g @theme_plugin_vpn_cache_ttl 10
+# Different colors for different states
+set -g @theme_plugin_vpn_connected_accent_color 'green'
+set -g @theme_plugin_vpn_disconnected_accent_color 'red'
 ```
 
 ## Output Format

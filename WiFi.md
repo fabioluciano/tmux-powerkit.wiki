@@ -6,7 +6,22 @@ Monitor WiFi connection status and signal strength in your status bar.
 
 The WiFi plugin displays your current WiFi network name (SSID) and signal strength. Useful for monitoring connectivity, especially on laptops.
 
-## Configuration
+## Configuration Options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `@theme_plugin_wifi_icon` | `󰤨` | Default icon (full signal) |
+| `@theme_plugin_wifi_icon_disconnected` | `󰤭` | Icon when disconnected |
+| `@theme_plugin_wifi_accent_color` | `blue7` | Default accent color |
+| `@theme_plugin_wifi_accent_color_icon` | `blue0` | Default icon accent color |
+| `@theme_plugin_wifi_show_ssid` | `true` | Show network name (SSID) |
+| `@theme_plugin_wifi_show_ip` | `false` | Show IP address instead of SSID |
+| `@theme_plugin_wifi_show_signal` | `false` | Show signal strength percentage |
+| `@theme_plugin_wifi_cache_ttl` | `10` | Cache time in seconds |
+
+**Note:** Signal strength automatically changes icon: `󰤯` (0-20%), `󰤟` (21-40%), `󰤢` (41-60%), `󰤥` (61-80%), `󰤨` (81-100%)
+
+## Configuration Examples
 
 ### Basic Setup
 
@@ -14,45 +29,35 @@ The WiFi plugin displays your current WiFi network name (SSID) and signal streng
 set -g @theme_plugins 'wifi'
 ```
 
-### Icon
-
-Customize the WiFi icon:
+### Show Signal Strength
 
 ```bash
-# Default
-set -g @theme_plugin_wifi_icon '直 '
-
-# Alternative icons
-set -g @theme_plugin_wifi_icon ' '
-set -g @theme_plugin_wifi_icon '󰖩 '
-set -g @theme_plugin_wifi_icon '📶 '
+# Show signal percentage
+set -g @theme_plugin_wifi_show_signal 'true'
 ```
 
-### Accent Color
-
-Change the accent color:
+### Show IP Address
 
 ```bash
-# Default: cyan
-set -g @theme_plugin_wifi_accent_color 'cyan'
+# Show IP instead of SSID
+set -g @theme_plugin_wifi_show_ip 'true'
+set -g @theme_plugin_wifi_show_ssid 'false'
+```
 
-# Other colors: red, green, yellow, blue, magenta, white
+### Custom Icons and Colors
+
+```bash
+# Custom icons
+set -g @theme_plugin_wifi_icon '󰖩'
+set -g @theme_plugin_wifi_icon_disconnected '󰖪'
 set -g @theme_plugin_wifi_accent_color 'green'
 ```
 
-### Cache TTL
-
-Adjust update frequency:
+### Update Frequency
 
 ```bash
-# Default: 5 seconds
-set -g @theme_plugin_wifi_cache_ttl 5
-
 # More frequent updates
-set -g @theme_plugin_wifi_cache_ttl 2
-
-# Less frequent (save resources)
-set -g @theme_plugin_wifi_cache_ttl 10
+set -g @theme_plugin_wifi_cache_ttl 5
 ```
 
 ## Output Format

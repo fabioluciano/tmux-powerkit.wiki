@@ -4,9 +4,28 @@ Monitor Bluetooth status in your status bar.
 
 ## Overview
 
-The Bluetooth plugin displays Bluetooth connectivity status. Useful for monitoring wireless device connections on laptops and desktops.
+The Bluetooth plugin displays Bluetooth connectivity status and connected device information. Useful for monitoring wireless device connections on laptops and desktops.
 
-## Configuration
+## Configuration Options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `@theme_plugin_bluetooth_icon` | `󰂯` | Icon when on |
+| `@theme_plugin_bluetooth_icon_off` | `󰂲` | Icon when off |
+| `@theme_plugin_bluetooth_icon_connected` | `󰂱` | Icon when device connected |
+| `@theme_plugin_bluetooth_accent_color` | `blue7` | Default accent color |
+| `@theme_plugin_bluetooth_accent_color_icon` | `blue0` | Default icon accent color |
+| `@theme_plugin_bluetooth_show_device` | `true` | Show connected device name |
+| `@theme_plugin_bluetooth_show_battery` | `true` | Show battery level if available |
+| `@theme_plugin_bluetooth_format` | `all` | Display format: `first`, `count`, or `all` |
+| `@theme_plugin_bluetooth_max_length` | `25` | Max device name length |
+| `@theme_plugin_bluetooth_cache_ttl` | `10` | Cache time in seconds |
+| `@theme_plugin_bluetooth_off_accent_color` | - | Color when off |
+| `@theme_plugin_bluetooth_off_accent_color_icon` | - | Icon color when off |
+| `@theme_plugin_bluetooth_connected_accent_color` | - | Color when connected |
+| `@theme_plugin_bluetooth_connected_accent_color_icon` | - | Icon color when connected |
+
+## Configuration Examples
 
 ### Basic Setup
 
@@ -14,45 +33,42 @@ The Bluetooth plugin displays Bluetooth connectivity status. Useful for monitori
 set -g @theme_plugins 'bluetooth'
 ```
 
-### Icon
-
-Customize the Bluetooth icon:
+### Show Device Information
 
 ```bash
-# Default
-set -g @theme_plugin_bluetooth_icon ' '
+# Show connected device name
+set -g @theme_plugin_bluetooth_show_device 'true'
 
-# Alternative icons
-set -g @theme_plugin_bluetooth_icon ' '
-set -g @theme_plugin_bluetooth_icon '🔵 '
-set -g @theme_plugin_bluetooth_icon ' '
+# Show device battery level
+set -g @theme_plugin_bluetooth_show_battery 'true'
 ```
 
-### Accent Color
-
-Change the accent color:
+### Display Format
 
 ```bash
-# Default: cyan
-set -g @theme_plugin_bluetooth_accent_color 'cyan'
+# Show first device only
+set -g @theme_plugin_bluetooth_format 'first'
 
-# Other colors: red, green, yellow, blue, magenta, white
+# Show count of connected devices
+set -g @theme_plugin_bluetooth_format 'count'
+
+# Show all devices (default)
+set -g @theme_plugin_bluetooth_format 'all'
+set -g @theme_plugin_bluetooth_max_length '30'
+```
+
+### Custom Icons and Colors
+
+```bash
+# Custom icons for different states
+set -g @theme_plugin_bluetooth_icon ''
+set -g @theme_plugin_bluetooth_icon_off ''
+set -g @theme_plugin_bluetooth_icon_connected ''
+
+# Different colors for different states
 set -g @theme_plugin_bluetooth_accent_color 'blue'
-```
-
-### Cache TTL
-
-Adjust update frequency:
-
-```bash
-# Default: 5 seconds
-set -g @theme_plugin_bluetooth_cache_ttl 5
-
-# More frequent updates
-set -g @theme_plugin_bluetooth_cache_ttl 2
-
-# Less frequent (save resources)
-set -g @theme_plugin_bluetooth_cache_ttl 10
+set -g @theme_plugin_bluetooth_connected_accent_color 'green'
+set -g @theme_plugin_bluetooth_off_accent_color 'gray'
 ```
 
 ## Output Format
@@ -78,13 +94,68 @@ This keeps your status bar clean when Bluetooth is not in use.
 
 ## Platform Support
 
-| Platform | Detection Method | Status |
-|----------|-----------------|--------|
-| macOS | `blueutil` or `system_profiler` | ✅ Full |
-| Linux | `bluetoothctl` or `hcitool` | ✅ Full |
-| BSD | `bluetooth-cli` | ⚠️ Limited |
+| Platform | Detection Method | Status | Battery Support |
+|----------|-----------------|--------|-----------------|
+| macOS | `blueutil` / `system_profiler` | ✅ Full | ⚠️ Limited* |
+| Linux | `bluetoothctl` / `hcitool` | ✅ Full | ❌ Not available |
+| BSD | Limited | ⚠️ Partial | ❌ Not available |
 
-### macOS Setup
+**\*Battery Support on macOS:**
+- **AirPods/AirPods Pro**: Full battery support (Case, Left, Right)
+- **Beats by Apple**: Full battery support
+- **Other devices**: Limited - depends on device reporting battery via Bluetooth HFP
+
+**To improve battery detection on macOS**, install `blueutil`:
+```bash
+brew install blueutil
+```
+
+**Note**: Not all Bluetooth devices report battery levels. Even if macOS shows battery in the menu bar (using private APIs), command-line tools may not have access to this information.
+
+## Battery Information
+
+The plugin can display battery levels for connected Bluetooth devices when available.
+
+### Devices That Report Battery
+
+✅ **Full Support:**
+- Apple AirPods/AirPods Pro (Case, Left, Right percentages)
+- Beats by Apple headphones
+- Apple Magic Mouse/Keyboard/Trackpad
+
+⚠️ **Limited Support:**
+- Some modern Bluetooth headphones (Sony, Bose, etc.)
+- Devices supporting Bluetooth HFP with Battery Status
+
+❌ **No Support:**
+- Older Bluetooth devices
+- Devices without battery reporting capability
+- Many third-party Bluetooth accessories
+
+### Why Some Devices Don't Show Battery
+
+**Scenario**: You see battery in macOS menu bar, but not in tmux
+
+**Reason**: macOS uses **private CoreBluetooth APIs** that aren't accessible via command-line tools like `system_profiler` or `blueutil`. The plugin can only access battery information that devices explicitly report through standard Bluetooth protocols.
+
+### Display Format
+
+When battery is available:
+
+```bash
+# Single device with battery
+󰂱 AirPods Pro (85%)
+
+# Multiple devices
+󰂱 AirPods Pro (85%), Magic Mouse (92%)
+
+# Device without battery
+󰂱 RETRO NANO
+```
+
+## Platform Setup
+
+### macOS
 
 The plugin works best with `blueutil`:
 
@@ -95,7 +166,7 @@ brew install blueutil
 
 **Fallback**: Uses `system_profiler SPBluetoothDataType` if `blueutil` not installed (slower).
 
-### Linux Requirements
+### Linux
 
 Requires BlueZ (usually pre-installed):
 

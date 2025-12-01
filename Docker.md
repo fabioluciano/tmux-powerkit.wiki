@@ -4,9 +4,20 @@ Display Docker container status in your status bar.
 
 ## Overview
 
-The Docker plugin shows the number of running Docker containers. Essential for developers and DevOps engineers monitoring containerized applications.
+The Docker plugin shows the number of running and stopped Docker containers. Essential for developers and DevOps engineers monitoring containerized applications.
 
-## Configuration
+## Configuration Options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `@theme_plugin_docker_icon` | `` | Default icon |
+| `@theme_plugin_docker_accent_color` | `blue7` | Default accent color |
+| `@theme_plugin_docker_accent_color_icon` | `blue0` | Default icon accent color |
+| `@theme_plugin_docker_cache_ttl` | `10` | Cache time in seconds |
+
+**Output format:** `running ⏹stopped`
+
+## Configuration Examples
 
 ### Basic Setup
 
@@ -14,45 +25,22 @@ The Docker plugin shows the number of running Docker containers. Essential for d
 set -g @theme_plugins 'docker'
 ```
 
-### Icon
-
-Customize the Docker icon:
+### Custom Icon and Colors
 
 ```bash
-# Default
-set -g @theme_plugin_docker_icon ' '
-
 # Alternative icons
-set -g @theme_plugin_docker_icon ' '
-set -g @theme_plugin_docker_icon '🐳 '
-set -g @theme_plugin_docker_icon '⬢ '
-```
-
-### Accent Color
-
-Change the accent color:
-
-```bash
-# Default: cyan
-set -g @theme_plugin_docker_accent_color 'cyan'
-
-# Other colors: red, green, yellow, blue, magenta, white
+set -g @theme_plugin_docker_icon '🐳'
 set -g @theme_plugin_docker_accent_color 'blue'
 ```
 
-### Cache TTL
-
-Adjust update frequency:
+### Update Frequency
 
 ```bash
-# Default: 5 seconds
+# More frequent updates
 set -g @theme_plugin_docker_cache_ttl 5
 
-# More frequent updates
-set -g @theme_plugin_docker_cache_ttl 2
-
 # Less frequent (save resources)
-set -g @theme_plugin_docker_cache_ttl 10
+set -g @theme_plugin_docker_cache_ttl 30
 ```
 
 ## Output Format
