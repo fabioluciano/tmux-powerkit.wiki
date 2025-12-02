@@ -15,7 +15,7 @@ Complete reference for all available plugins in Tokyo Night theme.
 - **[LoadAvg](LoadAvg)** - System load average (1m, 5m, 15m)
 - **[Memory](Memory)** - RAM usage (used/total)
 - **[Temperature](Temperature)** - CPU temperature (Linux only)
-- **uptime** - System uptime
+- **[Uptime](Uptime)** - System uptime
 
 ### 🌐 Network & Connectivity
 - **[Network](Network)** - Network bandwidth (upload/download)
@@ -31,15 +31,15 @@ Complete reference for all available plugins in Tokyo Night theme.
 - **[Kubernetes](Kubernetes)** - K8s context and namespace
 
 ### 📦 Package Managers
-- **packages** - Unified package manager (brew, yay, apt, dnf, pacman)
+- **[Packages](Packages)** - Unified package manager (brew, yay, apt, dnf, pacman)
 
 ### 🎵 Media & Audio
 - **[AudioDevices](AudioDevices)** - Audio device selector and status
-- **nowplaying** - Unified media player (Spotify, Music.app, playerctl, spt, osascript)
-- **volume** - System volume level
+- **[Now Playing](NowPlaying)** - Unified media player (Spotify, Music.app, playerctl, spt, osascript)
+- **[Volume](Volume)** - System volume level
 
 ### 🖥️ System Info
-- **hostname** - Current hostname
+- **[Hostname](Hostname)** - Current hostname
 
 ## Enabling Plugins
 

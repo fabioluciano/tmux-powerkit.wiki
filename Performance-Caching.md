@@ -30,6 +30,8 @@ Each plugin has its own cache file:
 /tmp/tmux-tokyo-night-cache/weather.cache
 /tmp/tmux-tokyo-night-cache/cpu.cache
 /tmp/tmux-tokyo-night-cache/git.cache
+/tmp/tmux-tokyo-night-cache/audiodevices.cache
+/tmp/tmux-tokyo-night-cache/packages.cache
 ```
 
 Cache files contain:
@@ -51,16 +53,17 @@ Cache files contain:
 | **WiFi** | 5s | Balance between updates and performance |
 | **VPN** | 5s | Connection state monitoring |
 | **Bluetooth** | 5s | State doesn't change often |
-| **Docker** | 5s | Container state monitoring |
 | **Kubernetes** | 5s | Context/namespace switches |
 | **Temperature** | 5s | Changes moderately |
 | **Uptime** | 60s | Changes very slowly |
 | **External IP** | 300s (5m) | Rarely changes, API call |
 | **Weather** | 900s (15m) | Weather changes slowly, API call |
-| **Homebrew** | 3600s (1h) | Updates check is expensive |
-| **Yay** | 3600s (1h) | Updates check is expensive |
+| **Packages** | 1800s (30m) | Updates check is expensive |
 | **Volume** | 2s | User interaction tracking |
-| **Spotify/Media** | 2s | Track changes |
+| **AudioDevices** | 5s | Device changes |
+| **Now Playing** | 5s | Track changes |
+| **Cloud** | 10s | Context switches |
+| **Brightness** | 5s | Changes moderately |
 | **Hostname** | N/A | Static, no cache needed |
 | **Datetime** | N/A | Built-in tmux function |
 
@@ -77,7 +80,7 @@ set -g @theme_plugin_cpu_cache_ttl 5
 set -g @theme_plugin_memory_cache_ttl 5
 set -g @theme_plugin_network_cache_ttl 5
 set -g @theme_plugin_git_cache_ttl 10
-set -g @theme_plugin_docker_cache_ttl 10
+set -g @theme_plugin_kubernetes_cache_ttl 10
 ```
 
 **Use when:**
@@ -93,13 +96,13 @@ Decrease cache TTL for responsive updates:
 set -g @theme_plugin_cpu_cache_ttl 1
 set -g @theme_plugin_memory_cache_ttl 1
 set -g @theme_plugin_network_cache_ttl 1
-set -g @theme_plugin_docker_cache_ttl 2
 set -g @theme_plugin_kubernetes_cache_ttl 2
+set -g @theme_plugin_cloud_cache_ttl 2
 ```
 
 **Use when:**
 - Monitoring system performance
-- Actively developing with Docker/K8s
+- Actively developing with K8s/Cloud
 - You need immediate feedback
 
 #### Balanced (Default)
@@ -113,6 +116,12 @@ Optimize only plugins you use actively:
 ```bash
 # Keep Git responsive during development
 set -g @theme_plugin_git_cache_ttl 1
+
+# Audio devices change infrequently
+set -g @theme_plugin_audiodevices_cache_ttl 10
+
+# Package updates check is expensive
+set -g @theme_plugin_packages_cache_ttl 1800  # 30 minutes
 
 # Weather doesn't need frequent updates
 set -g @theme_plugin_weather_cache_ttl 1800  # 30 minutes
@@ -168,7 +177,7 @@ Typical CPU usage with various plugin configurations (on modern hardware):
 |---------------|---------|-----------|
 | Minimal | datetime, battery | <0.1% |
 | Light | datetime, battery, cpu, memory | ~0.2% |
-| Standard | datetime, battery, cpu, memory, git, docker | ~0.5% |
+| Standard | datetime, battery, cpu, memory, git, kubernetes | ~0.5% |
 | Heavy | All plugins enabled | ~1-2% |
 | Unoptimized | All plugins, cache_ttl=1 | ~3-5% |
 
@@ -200,8 +209,8 @@ Test individual plugin performance:
 
 ```bash
 # Time a plugin execution
-time ~/.tmux/plugins/tmux-tokyo-night/src/plugin/cpu.sh
-time ~/.tmux/plugins/tmux-tokyo-night/src/plugin/git.sh
+time ~/.config/tmux/plugins/tmux-tokyo-night/src/plugin/cpu.sh
+time ~/.config/tmux/plugins/tmux-tokyo-night/src/plugin/git.sh
 ```
 
 ### Identify Slow Plugins
@@ -209,8 +218,9 @@ time ~/.tmux/plugins/tmux-tokyo-night/src/plugin/git.sh
 If tmux feels slow:
 
 1. **Disable plugins one by one** to identify culprit
-2. **Increase cache TTL** for slow plugins
-3. **Check external dependencies** (e.g., slow API responses)
+2. **Increase cache TTL** for slow plugins  
+3. **Check external dependencies** (e.g., slow network for weather/external_ip)
+4. **Monitor expensive operations** (packages updates, API calls)
 
 ## Cache Management
 
@@ -282,8 +292,9 @@ set -g @theme_plugin_weather_cache_ttl 1800
 
 ### 4. Profile Your Workflow
 
-- **Actively developing?** Lower Git/Docker cache TTL
-- **Monitoring systems?** Lower CPU/Memory cache TTL
+- **Actively developing?** Lower Git/Kubernetes/Cloud cache TTL
+- **Monitoring systems?** Lower CPU/Memory/Network cache TTL
+- **Audio production?** Lower AudioDevices/Volume cache TTL
 - **Casual use?** Use defaults or increase TTL
 
 ### 5. Respect External APIs
@@ -305,8 +316,8 @@ Excessive requests may result in rate limiting.
 1. **Identify expensive plugins**:
    ```bash
    # Test each plugin
-   time ~/.tmux/plugins/tmux-tokyo-night/src/plugin/weather.sh
-   time ~/.tmux/plugins/tmux-tokyo-night/src/plugin/homebrew.sh
+time ~/.config/tmux/plugins/tmux-tokyo-night/src/plugin/weather.sh
+time ~/.config/tmux/plugins/tmux-tokyo-night/src/plugin/packages.sh
    ```
 
 2. **Increase cache TTL** for slow plugins
@@ -359,8 +370,10 @@ set -g @theme_plugin_network_cache_ttl 2
 
 # Moderate updates (5-10s)
 set -g @theme_plugin_git_cache_ttl 5
-set -g @theme_plugin_docker_cache_ttl 5
 set -g @theme_plugin_kubernetes_cache_ttl 5
+set -g @theme_plugin_cloud_cache_ttl 5
+set -g @theme_plugin_audiodevices_cache_ttl 5
+set -g @theme_plugin_nowplaying_cache_ttl 5
 set -g @theme_plugin_battery_cache_ttl 10
 set -g @theme_plugin_disk_cache_ttl 10
 
@@ -372,7 +385,7 @@ set -g @theme_plugin_external_ip_cache_ttl 300
 set -g @theme_plugin_weather_cache_ttl 900
 
 # Very expensive (3600s)
-set -g @theme_plugin_homebrew_cache_ttl 3600
+set -g @theme_plugin_packages_cache_ttl 1800
 ```
 
 ## Related
