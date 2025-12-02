@@ -26,7 +26,7 @@ Press `prefix + I` to install, then reload: `tmux source ~/.tmux.conf`
 set -g @theme_variation 'night'
 
 # Enable your favorite plugins (comma-separated)
-set -g @theme_plugins 'datetime,weather,battery,cpu,memory,wifi'
+set -g @theme_plugins 'datetime,weather,battery,cpu,memory,wifi,camera'
 
 # Set your location for weather
 set -g @theme_plugin_weather_location 'New York'
@@ -45,7 +45,7 @@ Perfect for software development with git and cloud integration:
 
 ```bash
 set -g @theme_variation 'night'
-set -g @theme_plugins 'datetime,git,cloud,kubernetes,cpu,memory,hostname'
+set -g @theme_plugins 'datetime,git,cloud,kubernetes,cpu,memory,hostname,camera'
 ```
 
 ### System Monitor
@@ -69,7 +69,7 @@ Enable all the features:
 
 ```bash
 set -g @theme_variation 'night'
-set -g @theme_plugins 'datetime,weather,battery,cpu,memory,disk,network,git,cloud,kubernetes,wifi,bluetooth,vpn,audiodevices,nowplaying'
+set -g @theme_plugins 'datetime,weather,battery,cpu,memory,disk,network,git,cloud,kubernetes,wifi,bluetooth,vpn,audiodevices,nowplaying,camera'
 ```
 
 ## Interactive Helpers

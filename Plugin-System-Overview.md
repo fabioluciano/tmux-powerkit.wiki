@@ -33,8 +33,9 @@ Complete reference for all available plugins in Tokyo Night theme.
 ### 📦 Package Managers
 - **[Packages](Packages)** - Unified package manager (brew, yay, apt, dnf, pacman)
 
-### 🎵 Media & Audio
+### 🎵 Media & Audio  
 - **[AudioDevices](AudioDevices)** - Audio device selector and status
+- **[Camera](Camera)** - Camera activity monitor and status
 - **[Now Playing](NowPlaying)** - Unified media player (Spotify, Music.app, playerctl, spt, osascript)
 - **[Volume](Volume)** - System volume level
 
@@ -97,6 +98,7 @@ Some plugins **automatically hide** when not applicable:
 |--------|-------------|
 | **[Battery](Battery)** | No battery detected (desktop) |
 | **[Bluetooth](Bluetooth)** | Bluetooth is off |
+| **[Camera](Camera)** | Camera is inactive (default) |
 | **[Temperature](Temperature)** | macOS (not supported) |
 | **[VPN](VPN)** | VPN disconnected |
 | **[WiFi](WiFi)** | WiFi disconnected |
@@ -111,29 +113,30 @@ This keeps your status bar clean and relevant.
 
 | Plugin | Default Icon | Default Cache | Platform | Requires Internet |
 |--------|-------------|---------------|----------|-------------------|
+| AudioDevices | 🎧 | 8s | All | ❌ |
+| Battery | 󰁹 | 45s | All | ❌ |
+| Bluetooth |  | 20s | All | ❌ |
+| Brightness | ☀ | 4s | All | ❌ |
+| Camera | 📷 | 5s | All | ❌ |
+| Cloud | ☁ | 60s | All | ❌ |
+| CPU |  | 3s | All | ❌ |
 | Datetime |  | N/A | All | ❌ |
-| Battery | 󰁹 | 10s | All | ❌ |
-| CPU |  | 2s | All | ❌ |
-| Memory |  | 2s | All | ❌ |
-| Disk |  | 10s | All | ❌ |
-| LoadAvg | 󰾆 | 2s | All | ❌ |
-| Temperature | 🌡 | 5s | Linux only | ❌ |
-| Uptime | 󰅐 | 60s | All | ❌ |
-| Network | 󰛳 | 2s | All | ❌ |
-| WiFi | 直 | 5s | All | ❌ |
-| VPN | 嬨 | 5s | All | ❌ |
+| Disk |  | 120s | All | ❌ |
 | External IP | 🌐 | 300s | All | ✅ |
-| Bluetooth |  | 5s | All | ❌ |
-| Weather |  | 900s | All | ✅ |
-| Git |  | 2s | All | ❌ |
-| Kubernetes | ☸ | 5s | All | ❌ |
-| Homebrew |  | 3600s | macOS | ❌ |
-| Yay |  | 3600s | Arch | ❌ |
-| Spotify |  | 2s | All | ❌ |
-| Spt |  | 2s | All | ❌ |
-| Playerctl |  | 2s | All | ❌ |
-| Volume | 墳 | 2s | All | ❌ |
+| Git |  | 5s | All | ❌ |
 | Hostname | 󰒋 | N/A | All | ❌ |
+| Kubernetes | ☸ | 45s | All | ❌ |
+| LoadAvg | 󰾆 | 8s | All | ❌ |
+| Memory |  | 5s | All | ❌ |
+| Network | 󰛳 | 4s | All | ❌ |
+| NowPlaying |  | 5s | All | ❌ |
+| Packages |  | 3600s | All | ❌ |
+| Temperature | 🌡 | 10s | Linux only | ❌ |
+| Uptime | 󰅐 | 300s | All | ❌ |
+| VPN | 嬨 | 15s | All | ❌ |
+| Volume | 墳 | 3s | All | ❌ |
+| Weather |  | 900s | All | ✅ |
+| WiFi | 直 | 15s | All | ❌ |
 
 ## Example Configurations
 

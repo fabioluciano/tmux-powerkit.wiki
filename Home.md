@@ -37,6 +37,8 @@ Welcome to the comprehensive documentation for the Tokyo Night tmux theme!
 - **System Info & Media**
   - [Brightness Plugin](Brightness)
   - [Volume Plugin](Volume)
+  - [Camera Plugin](Camera)
+  - [AudioDevices Plugin](AudioDevices)
 - **Package Managers**
   - [Homebrew Plugin](Plugin-Homebrew)
   - [Yay Plugin](Plugin-Yay)
@@ -60,7 +62,7 @@ Welcome to the comprehensive documentation for the Tokyo Night tmux theme!
 ## 🎨 Features Overview
 
 - 🎨 Four color variations: **Night**, **Storm**, **Moon**, and **Day**
-- 🔌 Modular plugin system with 23 built-in plugins
+- 🔌 Modular plugin system with 24+ built-in plugins
 - ⚡ Performance optimized with intelligent caching
 - 🎯 Fully customizable colors, icons, and formats
 - 🖥️ Cross-platform support (macOS and Linux)
