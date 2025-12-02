@@ -2,6 +2,7 @@
 
 Welcome to the comprehensive documentation for the Tokyo Night tmux theme!
 
+
 ## 📚 Table of Contents
 
 ### Getting Started
