@@ -8,39 +8,38 @@ Complete reference for all available plugins in Tokyo Night theme.
 - **[Datetime](Datetime)** - Current date and time with customizable format
 
 ### 🌡️ System Monitoring
+- **[Battery](Battery)** - Battery percentage and status
+- **[Brightness](Brightness)** - Screen brightness level
 - **[CPU](CPU)** - CPU usage percentage
-- **[Memory](Memory)** - RAM usage (used/total)
 - **[Disk](Disk)** - Disk space usage
 - **[LoadAvg](LoadAvg)** - System load average (1m, 5m, 15m)
+- **[Memory](Memory)** - RAM usage (used/total)
 - **[Temperature](Temperature)** - CPU temperature (Linux only)
-- **[Uptime](Uptime)** - System uptime
+- **uptime** - System uptime
 
 ### 🌐 Network & Connectivity
 - **[Network](Network)** - Network bandwidth (upload/download)
 - **[WiFi](WiFi)** - WiFi SSID and signal strength
 - **[VPN](VPN)** - VPN connection status
-- **[External IP](External-IP)** - Public IP address
+- **[External IP](External_IP)** - Public IP address
 - **[Bluetooth](Bluetooth)** - Bluetooth status
 - **[Weather](Weather)** - Current weather and temperature
 
 ### 💻 Development
+- **[Cloud](Cloud)** - Cloud provider context (AWS/GCP/Azure)
 - **[Git](Git)** - Git branch and status
-- **[Docker](Docker)** - Running container count
 - **[Kubernetes](Kubernetes)** - K8s context and namespace
 
 ### 📦 Package Managers
-- **[Homebrew](Homebrew)** - Available Homebrew updates (macOS)
-- **[Yay](Yay)** - Available AUR updates (Arch Linux)
+- **packages** - Unified package manager (brew, yay, apt, dnf, pacman)
 
-### 🎵 Media
-- **[Spotify](Spotify)** - Now playing on Spotify
-- **[Spt](Spt)** - Spotify TUI integration
-- **[Playerctl](Playerctl)** - Generic media player status
-- **[Volume](Volume)** - System volume level
+### 🎵 Media & Audio
+- **[AudioDevices](AudioDevices)** - Audio device selector and status
+- **nowplaying** - Unified media player (Spotify, Music.app, playerctl, spt, osascript)
+- **volume** - System volume level
 
 ### 🖥️ System Info
-- **[Battery](Battery)** - Battery percentage and status
-- **[Hostname](Hostname)** - Current hostname
+- **hostname** - Current hostname
 
 ## Enabling Plugins
 
@@ -127,7 +126,6 @@ This keeps your status bar clean and relevant.
 | Bluetooth |  | 5s | All | ❌ |
 | Weather |  | 900s | All | ✅ |
 | Git |  | 2s | All | ❌ |
-| Docker |  | 5s | All | ❌ |
 | Kubernetes | ☸ | 5s | All | ❌ |
 | Homebrew |  | 3600s | macOS | ❌ |
 | Yay |  | 3600s | Arch | ❌ |
@@ -141,7 +139,7 @@ This keeps your status bar clean and relevant.
 
 ### Developer Setup
 ```bash
-set -g @theme_plugins 'datetime,git,docker,kubernetes,cpu,memory'
+set -g @theme_plugins 'datetime,git,kubernetes,cpu,memory'
 ```
 
 ### System Administrator
@@ -156,7 +154,7 @@ set -g @theme_plugins 'datetime,battery,wifi,bluetooth,volume'
 
 ### DevOps Engineer
 ```bash
-set -g @theme_plugins 'kubernetes,docker,git,hostname,cpu,memory'
+set -g @theme_plugins 'kubernetes,git,hostname,cpu,memory'
 ```
 
 ### Minimalist
@@ -166,7 +164,7 @@ set -g @theme_plugins 'datetime,battery'
 
 ### Power User
 ```bash
-set -g @theme_plugins 'datetime,weather,battery,cpu,memory,disk,network,wifi,vpn,git,docker,kubernetes,spotify'
+set -g @theme_plugins 'datetime,weather,battery,cpu,memory,disk,network,wifi,vpn,git,kubernetes,spotify'
 ```
 
 ## Performance Considerations
@@ -176,7 +174,7 @@ set -g @theme_plugins 'datetime,weather,battery,cpu,memory,disk,network,wifi,vpn
 | Update Need | Recommended TTL | Example Plugins |
 |-------------|-----------------|-----------------|
 | Real-time | 1-2s | CPU, Memory, Network |
-| Frequent | 2-5s | Git, Docker, WiFi |
+| Frequent | 2-5s | Git, WiFi |
 | Moderate | 5-10s | Battery, Disk, VPN |
 | Infrequent | 60-300s | Uptime, External IP |
 | Very slow | 900-3600s | Weather, Homebrew, Yay |

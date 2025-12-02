@@ -41,11 +41,11 @@ run '~/.tmux/plugins/tpm/tpm'
 ## Common Configurations
 
 ### Developer Setup
-Perfect for software development with git and docker integration:
+Perfect for software development with git and cloud integration:
 
 ```bash
 set -g @theme_variation 'night'
-set -g @theme_plugins 'datetime,git,docker,kubernetes,cpu,memory,hostname'
+set -g @theme_plugins 'datetime,git,cloud,kubernetes,cpu,memory,hostname'
 ```
 
 ### System Monitor
@@ -69,7 +69,7 @@ Enable all the features:
 
 ```bash
 set -g @theme_variation 'night'
-set -g @theme_plugins 'datetime,weather,battery,cpu,memory,disk,network,git,docker,kubernetes,wifi,bluetooth,vpn,spotify'
+set -g @theme_plugins 'datetime,weather,battery,cpu,memory,disk,network,git,cloud,kubernetes,wifi,bluetooth,vpn,audiodevices,nowplaying'
 ```
 
 ## Interactive Helpers
@@ -80,6 +80,8 @@ The theme includes built-in interactive helpers:
 |------------|-------------|
 | `prefix + ?` | Options viewer - See all available theme options |
 | `prefix + B` | Keybindings viewer - Browse all tmux keybindings |
+| `prefix + I` | Audio input device selector (if audiodevices plugin enabled) |
+| `prefix + O` | Audio output device selector (if audiodevices plugin enabled) |
 | `prefix + K` | Kubernetes context selector (if kubectl installed) |
 | `prefix + N` | Kubernetes namespace selector (if kubectl installed) |
 

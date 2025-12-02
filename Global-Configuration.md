@@ -196,7 +196,7 @@ set -g @theme_right_separator ''
 set -g @theme_session_icon 'auto'
 
 # Plugins
-set -g @theme_plugins 'datetime,weather,battery,cpu,memory,git,docker'
+set -g @theme_plugins 'datetime,weather,battery,cpu,memory,git'
 
 # Updates
 set -g @theme_status_interval 2

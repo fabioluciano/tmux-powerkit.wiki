@@ -6,6 +6,8 @@ Monitor battery charge level and charging status in your status bar.
 
 The battery plugin displays your device's battery percentage and charging status. Particularly useful for laptop users to monitor power levels while working.
 
+**🔄 Conditional Plugin**: This plugin automatically detects battery availability. On desktop computers without batteries, it will not appear in the status bar, keeping your display clean and relevant.
+
 ## Configuration Options
 
 | Option | Default | Description |

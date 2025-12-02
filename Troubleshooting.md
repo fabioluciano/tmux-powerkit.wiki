@@ -191,8 +191,8 @@ echo "    "
    # Example for Git plugin
    which git
    
-   # Example for Docker plugin
-   docker ps
+   # Example for Git plugin
+   git status
    ```
 
 ### Plugin showing incorrect data

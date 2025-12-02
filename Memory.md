@@ -199,7 +199,7 @@ Fixed in recent versions - if you see `7.2G7415M/16.0G16384M`, update to the lat
 ### Development
 Monitor memory during builds or running multiple services:
 ```bash
-set -g @theme_plugins 'cpu,memory,docker'
+set -g @theme_plugins 'cpu,memory'
 ```
 
 ### System Administration

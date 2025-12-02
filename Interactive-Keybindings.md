@@ -136,6 +136,68 @@ Interactive menu to switch namespace in current context.
 3. Press Enter to switch namespace
 4. Status bar updates automatically
 
+### Audio Input Device Selector
+
+**Keybinding**: `prefix + I`
+
+**Requires**: [AudioDevices plugin](AudioDevices) enabled
+
+Interactive menu to select audio input devices (microphones).
+
+```
+┌─ Select Audio Input Device ──────────────────────┐
+│                                                   │
+│ > Fifine K658 Microphone                         │
+│   Built-in Microphone                            │
+│   USB Headset Mic                                │
+│   Bluetooth Mic                                  │
+│                                                   │
+└───────────────────────────────────────────────────┘
+```
+
+**Features:**
+- Lists all available input devices
+- Shows current device (highlighted)
+- Cross-platform support (PulseAudio/PipeWire/macOS)
+- Real-time device switching
+
+**Usage:**
+1. Press `prefix + I`
+2. Navigate with ↑/↓ arrows
+3. Press Enter to select device
+4. Status bar updates automatically
+
+### Audio Output Device Selector
+
+**Keybinding**: `prefix + O`
+
+**Requires**: [AudioDevices plugin](AudioDevices) enabled
+
+Interactive menu to select audio output devices (speakers/headphones).
+
+```
+┌─ Select Audio Output Device ─────────────────────┐
+│                                                   │
+│ > DX3 Pro+ Headphones                            │
+│   Built-in Speakers                              │
+│   Bluetooth Headphones                           │
+│   HDMI Audio                                     │
+│                                                   │
+└───────────────────────────────────────────────────┘
+```
+
+**Features:**
+- Lists all available output devices
+- Shows current device (highlighted)
+- Cross-platform support (PulseAudio/PipeWire/macOS)
+- Real-time device switching
+
+**Usage:**
+1. Press `prefix + O`
+2. Navigate with ↑/↓ arrows
+3. Press Enter to select device
+4. Status bar updates automatically
+
 ## Default Tmux Keybindings
 
 For reference, here are standard tmux keybindings (prefix = `Ctrl+b` by default):

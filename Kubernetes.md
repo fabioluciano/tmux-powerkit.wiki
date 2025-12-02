@@ -169,7 +169,7 @@ The plugin reads from:
 
 ```bash
 # Enable Kubernetes monitoring
-set -g @theme_plugins 'datetime,git,docker,kubernetes,hostname'
+set -g @theme_plugins 'datetime,git,kubernetes,hostname'
 
 # Custom K8s icon
 set -g @theme_plugin_kubernetes_icon '⎈ '
@@ -188,7 +188,7 @@ set -g @theme_plugin_kubernetes_cache_ttl 3
 ### Multi-Cluster Management
 Switch between prod, staging, dev:
 ```bash
-set -g @theme_plugins 'kubernetes,git,docker'
+set -g @theme_plugins 'kubernetes,git'
 set -g @theme_plugin_kubernetes_cache_ttl 2  # Fast updates
 ```
 
@@ -200,7 +200,7 @@ set -g @theme_plugin_kubernetes_cache_ttl 2  # Fast updates
 ### Microservices Development
 Monitor namespace while developing:
 ```bash
-set -g @theme_plugins 'kubernetes,git,docker,cpu,memory'
+set -g @theme_plugins 'kubernetes,git,cpu,memory'
 ```
 
 ### DevOps Operations
@@ -343,7 +343,7 @@ prefix + N
 
 ## Related
 
-- [Docker Plugin](Docker) - Monitor containers
+
 - [Git Plugin](Git) - Display Git branch
 - [Hostname Plugin](Hostname) - Show current host
 - [Interactive Keybindings](Interactive-Keybindings) - Full list of interactive features

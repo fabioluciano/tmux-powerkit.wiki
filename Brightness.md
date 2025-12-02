@@ -4,6 +4,8 @@ Displays the current screen brightness level with dynamic icons.
 
 > **⚠️ Platform Support**: This plugin only works on **Linux**. macOS is not supported due to system restrictions that prevent accessing brightness information via command-line tools without special permissions.
 
+**🔄 Conditional Plugin**: This plugin automatically detects brightness control availability. On desktop computers without backlight devices, it will not appear in the status bar.
+
 ## Features
 
 - 🔆 Dynamic icons based on brightness level

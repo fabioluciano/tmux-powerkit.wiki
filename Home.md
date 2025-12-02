@@ -13,30 +13,29 @@ Welcome to the comprehensive documentation for the Tokyo Night tmux theme!
 ### Plugins Documentation
 - [Plugin System Overview](Plugin-System-Overview)
 - **Time & Date**
-  - [Datetime Plugin](Plugin-Datetime)
-  - [Weather Plugin](Plugin-Weather)
+  - [Datetime Plugin](Datetime)
+  - [Weather Plugin](Weather)
 - **System Monitoring**
-  - [Battery Plugin](Plugin-Battery)
-  - [CPU Plugin](Plugin-CPU)
-  - [Memory Plugin](Plugin-Memory)
-  - [Disk Plugin](Plugin-Disk)
-  - [Temperature Plugin](Plugin-Temperature)
+  - [Battery Plugin](Battery)
+  - [CPU Plugin](CPU)
+  - [Memory Plugin](Memory)
+  - [Disk Plugin](Disk)
+  - [Temperature Plugin](Temperature)
   - [Load Average Plugin](Plugin-LoadAvg)
   - [Uptime Plugin](Plugin-Uptime)
 - **Network**
-  - [Network Plugin](Plugin-Network)
-  - [WiFi Plugin](Plugin-WiFi)
-  - [VPN Plugin](Plugin-VPN)
-  - [External IP Plugin](Plugin-External-IP)
+  - [Network Plugin](Network)
+  - [WiFi Plugin](WiFi)
+  - [VPN Plugin](VPN)
+  - [External IP Plugin](External-IP)
 - **Connectivity**
-  - [Bluetooth Plugin](Plugin-Bluetooth)
+  - [Bluetooth Plugin](Bluetooth)
 - **Development Tools**
-  - [Git Plugin](Plugin-Git)
-  - [Docker Plugin](Plugin-Docker)
-  - [Kubernetes Plugin](Plugin-Kubernetes)
-- **System Info**
-  - [Hostname Plugin](Plugin-Hostname)
-  - [Volume Plugin](Plugin-Volume)
+  - [Git Plugin](Git)
+  - [Kubernetes Plugin](Kubernetes)
+- **System Info & Media**
+  - [Brightness Plugin](Brightness)
+  - [Volume Plugin](Volume)
 - **Package Managers**
   - [Homebrew Plugin](Plugin-Homebrew)
   - [Yay Plugin](Plugin-Yay)
@@ -60,7 +59,7 @@ Welcome to the comprehensive documentation for the Tokyo Night tmux theme!
 ## 🎨 Features Overview
 
 - 🎨 Four color variations: **Night**, **Storm**, **Moon**, and **Day**
-- 🔌 Modular plugin system with 24 built-in plugins
+- 🔌 Modular plugin system with 23 built-in plugins
 - ⚡ Performance optimized with intelligent caching
 - 🎯 Fully customizable colors, icons, and formats
 - 🖥️ Cross-platform support (macOS and Linux)
