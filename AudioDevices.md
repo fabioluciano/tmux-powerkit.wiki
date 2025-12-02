@@ -137,10 +137,33 @@ set -g @theme_plugin_audiodevices_max_length '25'
 - Commands used: `pactl`, `pw-cli` (if available)
 
 ### macOS
-- **SwitchAudioSource**: Automatically installed via Homebrew if needed
-- Falls back to system defaults if tool unavailable
+- **SwitchAudioSource**: Required dependency, must be installed manually
+- Install via Homebrew: `brew install switchaudio-osx`
+- Plugin will not display if tool is unavailable (silently disabled)
 
 ## Troubleshooting
+
+### Plugin Not Visible
+
+If the audiodevices plugin doesn't appear in your status bar:
+
+1. **Check Dependencies (macOS)**:
+   ```bash
+   # Verify SwitchAudioSource is installed
+   which SwitchAudioSource
+   
+   # Install if missing
+   brew install switchaudio-osx
+   ```
+
+2. **Check Dependencies (Linux)**:
+   ```bash
+   # Verify PulseAudio
+   which pactl
+   
+   # Verify PipeWire (alternative)
+   which pw-cli
+   ```
 
 ### No Devices Shown
 
