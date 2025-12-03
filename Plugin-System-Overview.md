@@ -107,7 +107,7 @@ Some plugins **automatically hide** when not applicable:
 | **[Temperature](Temperature)** | macOS (not supported) |
 | **[VPN](VPN)** | VPN disconnected |
 | **[WiFi](WiFi)** | WiFi disconnected |
-| **[External IP](External-IP)** | No internet connection |
+| **[External IP](External_IP)** | No internet connection |
 | **[Git](Git)** | Not in a Git repository |
 
 This keeps your status bar clean and relevant.
@@ -197,7 +197,7 @@ set -g @theme_plugins 'datetime,weather,battery,cpu,memory,disk,network,wifi,vpn
 
 ## Plugin Development
 
-Want to create your own plugin? See [Plugin Development](Plugin-Development) guide.
+Want to create your own plugin? Check the existing plugin files in `src/plugin/` for examples.
 
 ## Related
 

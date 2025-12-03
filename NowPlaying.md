@@ -196,6 +196,6 @@ set -g @theme_plugin_nowplaying_ignore_players 'firefox,chromium,chrome'
 
 ## Related Documentation
 
-- [Plugin System Overview](Plugin-System-Overview.md)
+- [Plugin System Overview](Plugin-System-Overview)
 - [Custom Colors Theming](Custom-Colors-Theming.md)
 - [Performance Caching](Performance-Caching.md)

@@ -22,30 +22,31 @@ Welcome to the comprehensive documentation for the Tokyo Night tmux theme!
   - [Memory Plugin](Memory)
   - [Disk Plugin](Disk)
   - [Temperature Plugin](Temperature)
-  - [Load Average Plugin](Plugin-LoadAvg)
-  - [Uptime Plugin](Plugin-Uptime)
+  - [Load Average Plugin](LoadAvg)
+  - [Uptime Plugin](Uptime)
 - **Network**
   - [Network Plugin](Network)
   - [WiFi Plugin](WiFi)
   - [VPN Plugin](VPN)
-  - [External IP Plugin](External-IP)
+  - [External IP Plugin](External_IP)
 - **Connectivity**
   - [Bluetooth Plugin](Bluetooth)
 - **Development Tools**
+  - [Cloud Plugin](Cloud)
   - [Git Plugin](Git)
   - [Kubernetes Plugin](Kubernetes)
+- **Security**
+  - [SmartKey Plugin](SmartKey)
 - **System Info & Media**
+  - [Hostname Plugin](Hostname)
   - [Brightness Plugin](Brightness)
   - [Volume Plugin](Volume)
   - [Camera Plugin](Camera)
+  - [Microphone Plugin](Microphone)
   - [AudioDevices Plugin](AudioDevices)
+  - [NowPlaying Plugin](NowPlaying)
 - **Package Managers**
-  - [Homebrew Plugin](Plugin-Homebrew)
-  - [Yay Plugin](Plugin-Yay)
-- **Media Players**
-  - [Spotify Plugin](Plugin-Spotify)
-  - [Spt Plugin](Plugin-Spt)
-  - [Playerctl Plugin](Plugin-Playerctl)
+  - [Packages Plugin](Packages)
 
 ### Advanced Features
 - [Interactive Keybindings](Interactive-Keybindings)
@@ -53,22 +54,21 @@ Welcome to the comprehensive documentation for the Tokyo Night tmux theme!
 - [Performance & Caching](Performance-Caching)
 - [Troubleshooting](Troubleshooting)
 
-### Contributing
-- [Development Guide](Development-Guide)
-- [Plugin Development](Plugin-Development)
+
 
 ---
 
 ## 🎨 Features Overview
 
 - 🎨 Four color variations: **Night**, **Storm**, **Moon**, and **Day**
-- 🔌 Modular plugin system with 24+ built-in plugins
-- ⚡ Performance optimized with intelligent caching
+- 🔌 Modular plugin system with 25+ built-in plugins
+- ⚡ Performance optimized with intelligent caching system
 - 🎯 Fully customizable colors, icons, and formats
 - 🖥️ Cross-platform support (macOS and Linux)
 - 🔤 Powerline-style separators with transparent mode support
 - 📊 Dynamic threshold colors for system monitoring
 - ⌨️ Interactive popup helpers and selectors
+- 🔐 Hardware security key support (YubiKey, SoloKeys, Nitrokey)
 
 ## 🚀 Quick Links
 
