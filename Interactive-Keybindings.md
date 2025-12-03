@@ -198,6 +198,34 @@ Interactive menu to select audio output devices (speakers/headphones).
 3. Press Enter to select device
 4. Status bar updates automatically
 
+### Microphone Mute Toggle
+
+**Keybinding**: `prefix + m`
+
+**Requires**: [Microphone plugin](Microphone) enabled, PulseAudio/PipeWire (Linux only)
+
+Quick toggle for microphone mute state with visual feedback.
+
+**Features:**
+- Instant mute/unmute toggle
+- Visual notification in tmux
+- Status bar updates automatically
+- Cross-platform support (Linux with PulseAudio/PipeWire)
+
+**Usage:**
+1. Press `prefix + m`
+2. Notification shows current state: "Microphone muted" or "Microphone unmuted"
+3. Status bar reflects mute status with different colors and icons
+
+**Configuration:**
+```bash
+# Change keybinding (default: 'm')
+set -g @theme_plugin_microphone_mute_key 'u'
+
+# Disable mute toggle
+set -g @theme_plugin_microphone_mute_key ''
+```
+
 ## Default Tmux Keybindings
 
 For reference, here are standard tmux keybindings (prefix = `Ctrl+b` by default):
