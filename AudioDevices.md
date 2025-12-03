@@ -11,10 +11,12 @@ The audiodevices plugin displays current audio devices in your status bar and pr
 ## Features
 
 - **Real-time Display**: Shows currently active input and output devices
-- **Interactive Switching**: Quick device selection via keybindings
-- **Cross-Platform Support**: Works with PulseAudio, PipeWire, and macOS
+- **Interactive Switching**: Quick device selection via keybindings  
+- **Full PipeWire/PulseAudio Support**: Native compatibility with modern Linux audio systems
+- **Cross-Platform Support**: Works seamlessly on Linux and macOS
 - **Smart Caching**: Optimized performance with configurable cache TTL
 - **Device Name Truncation**: Keeps status bar clean with length limits
+- **Conditional Display**: Hide plugin completely when set to 'off'
 
 ## Configuration Options
 
@@ -28,14 +30,14 @@ The audiodevices plugin displays current audio devices in your status bar and pr
 | `@theme_plugin_audiodevices_accent_color_icon` | `blue0` | Default icon accent color |
 | `@theme_plugin_audiodevices_cache_ttl` | `5` | Cache time in seconds |
 | `@theme_plugin_audiodevices_max_length` | `15` | Maximum device name length |
-| `@theme_plugin_audiodevices_input_key` | `I` | Keybinding for input device selector |
+| `@theme_plugin_audiodevices_input_key` | `J` | Keybinding for input device selector |
 | `@theme_plugin_audiodevices_output_key` | `O` | Keybinding for output device selector |
 
 ## Interactive Keybindings
 
 ### Input Device Selector
 
-**Keybinding**: `prefix + I`
+**Keybinding**: `prefix + J`
 
 Opens an interactive menu to select audio input devices (microphones).
 
@@ -189,11 +191,44 @@ If the audiodevices plugin doesn't appear in your status bar:
    tmux show-options -g | grep audiodevices
    ```
 
+### Plugin Shows Empty or No Content
+
+If the audiodevices plugin appears empty or doesn't show device names:
+
+1. **PipeWire/PulseAudio Detection**:
+   ```bash
+   # Test device detection directly
+   pactl get-default-sink
+   pactl get-default-source
+   
+   # Verify device descriptions
+   pactl list sinks | grep -A 1 "Description:"
+   pactl list sources | grep -A 1 "Description:"
+   ```
+
+2. **Plugin Configuration**:
+   ```bash
+   # Check current show setting
+   tmux show-option -g @theme_plugin_audiodevices_show
+   
+   # Reset to default if needed
+   tmux set-option -g @theme_plugin_audiodevices_show 'both'
+   ```
+
+3. **Cache Issues**:
+   ```bash
+   # Clear plugin cache
+   rm -f ~/.cache/tmux-tokyo-night/audiodevices_*
+   
+   # Force refresh with lower TTL
+   tmux set-option -g @theme_plugin_audiodevices_cache_ttl '1'
+   ```
+
 ### Keybindings Not Working
 
 1. **Verify Keybinding Registration**:
    ```bash
-   tmux list-keys | grep -E "(I|O)"
+   tmux list-keys | grep -E "(J|O)"
    ```
 
 2. **Check Helper Script**:
@@ -212,6 +247,27 @@ Increase the maximum length setting:
 set -g @theme_plugin_audiodevices_max_length '30'
 ```
 
+## System Compatibility
+
+### Linux Audio Systems
+
+**PipeWire** (Recommended):
+- Modern audio server with low latency
+- Full compatibility with plugin device detection
+- Automatic fallback from PulseAudio commands
+
+**PulseAudio**:
+- Traditional Linux audio system
+- Full support for device switching and monitoring
+- Uses `pactl` for device management
+
+### macOS Audio
+
+**Requirements**: [SwitchAudioSource](https://github.com/deweller/SwitchAudioSource)
+```bash
+brew install switchaudio-osx
+```
+
 ## Advanced Usage
 
 ### Integration with Other Tools
@@ -219,18 +275,30 @@ set -g @theme_plugin_audiodevices_max_length '30'
 The plugin works alongside other audio management tools:
 
 - **pavucontrol**: GUI volume control (Linux)
-- **Audio MIDI Setup**: System audio configuration (macOS)  
-- **qpwgraph**: PipeWire connection graph (Linux)
+- **qpwgraph**: PipeWire connection graph (Linux) 
+- **Audio MIDI Setup**: System audio configuration (macOS)
 
-### Automation Examples
+### Display Configuration Examples
 
 ```bash
-# Auto-switch to headphones when connected
-set -g @theme_plugin_audiodevices_cache_ttl '1'
+# Show only output devices (speakers/headphones)
+set -g @theme_plugin_audiodevices_show 'output'
+
+# Show only input devices (microphones)
+set -g @theme_plugin_audiodevices_show 'input'
+
+# Show both input and output (default)
+set -g @theme_plugin_audiodevices_show 'both'
+
+# Hide plugin completely
+set -g @theme_plugin_audiodevices_show 'off'
 
 # Monitor mode - show devices but disable switching
 set -g @theme_plugin_audiodevices_input_key ''
 set -g @theme_plugin_audiodevices_output_key ''
+
+# Fast refresh for real-time updates
+set -g @theme_plugin_audiodevices_cache_ttl '1'
 ```
 
 ## Plugin Architecture
