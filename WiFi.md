@@ -237,6 +237,6 @@ set -g @theme_plugin_wifi_cache_ttl 2  # Fast updates
 ## Related
 
 - [VPN Plugin](VPN) - Monitor VPN connections
-- [External IP Plugin](External-IP) - Display public IP address
+- [External IP Plugin](External_IP) - Display public IP address
 - [Network Plugin](Network) - Monitor bandwidth usage
 - [Bluetooth Plugin](Bluetooth) - Monitor Bluetooth status

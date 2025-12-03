@@ -213,7 +213,7 @@ set -g @theme_plugin_network_threshold '25600'  # 25 KB/s
 
 - [WiFi Plugin](WiFi) - WiFi connection status
 - [VPN Plugin](VPN) - VPN connection monitoring
-- [External IP Plugin](External-IP) - Public IP address
+- [External IP Plugin](External_IP) - Public IP address
 
 ## Technical Details
 

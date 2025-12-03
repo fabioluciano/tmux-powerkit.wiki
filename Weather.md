@@ -292,5 +292,5 @@ set -g @theme_plugin_weather_location 'LHR'  # London Heathrow
 
 - [Datetime Plugin](Datetime) - Display current date and time
 - [Network Plugin](Network) - Monitor network usage
-- [External IP Plugin](External-IP) - Display public IP address
+- [External IP Plugin](External_IP) - Display public IP address
 - [Performance & Caching](Performance-Caching) - Optimize cache settings

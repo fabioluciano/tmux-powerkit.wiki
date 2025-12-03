@@ -247,6 +247,6 @@ Ensure:
 ## Related
 
 - [WiFi Plugin](WiFi) - Monitor WiFi connection
-- [External IP Plugin](External-IP) - Display public IP
+- [External IP Plugin](External_IP) - Display public IP
 - [Network Plugin](Network) - Monitor bandwidth usage
 - [Bluetooth Plugin](Bluetooth) - Monitor Bluetooth status

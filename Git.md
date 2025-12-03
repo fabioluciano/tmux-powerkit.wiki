@@ -100,7 +100,7 @@ The plugin automatically detects Git repositories by:
 
 ```bash
 # Enable Git plugin for development
-set -g @theme_plugins 'datetime,git,docker,kubernetes'
+set -g @theme_plugins 'datetime,git,kubernetes'
 
 # Custom Git icon
 set -g @theme_plugin_git_icon ' '
@@ -121,9 +121,9 @@ set -g @theme_plugins 'git,datetime,cpu,memory'
 ```
 
 ### DevOps
-Combine with Docker and Kubernetes:
+Combine with Kubernetes:
 ```bash
-set -g @theme_plugins 'git,docker,kubernetes,hostname'
+set -g @theme_plugins 'git,kubernetes,hostname'
 ```
 
 ### Multiple Repositories
@@ -203,7 +203,7 @@ Fully supports Git worktrees - shows the correct branch for each worktree.
 
 ## Related
 
-- [Docker Plugin](Docker) - Monitor Docker containers
+- [Cloud Plugin](Cloud) - Monitor cloud context (AWS/GCP/Azure)
 - [Kubernetes Plugin](Kubernetes) - Display K8s context
 - [Hostname Plugin](Hostname) - Show current host
 - [Performance & Caching](Performance-Caching) - Optimize Git command frequency

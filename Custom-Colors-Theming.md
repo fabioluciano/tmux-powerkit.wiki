@@ -38,7 +38,6 @@ set -g @theme_plugin_battery_accent_color 'green'
 set -g @theme_plugin_cpu_accent_color 'red'
 set -g @theme_plugin_memory_accent_color 'yellow'
 set -g @theme_plugin_git_accent_color 'magenta'
-set -g @theme_plugin_docker_accent_color 'blue'
 ```
 
 ### Color Coding Strategy
@@ -58,7 +57,6 @@ set -g @theme_plugin_vpn_accent_color 'blue'
 
 # Development = magenta/purple
 set -g @theme_plugin_git_accent_color 'magenta'
-set -g @theme_plugin_docker_accent_color 'magenta'
 set -g @theme_plugin_kubernetes_accent_color 'magenta'
 
 # Info = green
@@ -103,9 +101,6 @@ set -g @theme_plugin_bluetooth_icon ' '
 # Git
 set -g @theme_plugin_git_icon ' '
 
-# Docker
-set -g @theme_plugin_docker_icon ' '
-
 # Kubernetes
 set -g @theme_plugin_kubernetes_icon '☸ '
 
@@ -131,7 +126,6 @@ You can use emoji (though Nerd Font icons are recommended):
 set -g @theme_plugin_battery_icon '🔋 '
 set -g @theme_plugin_wifi_icon '📶 '
 set -g @theme_plugin_git_icon '📁 '
-set -g @theme_plugin_docker_icon '🐳 '
 set -g @theme_plugin_weather_icon '☀️ '
 ```
 
@@ -244,7 +238,7 @@ set -g @theme_right_separator ''
 set -g @theme_session_icon 'auto'
 
 # Plugins
-set -g @theme_plugins 'datetime,weather,battery,cpu,memory,git,docker'
+set -g @theme_plugins 'datetime,weather,battery,cpu,memory,git'
 
 # Custom colors (meaningful color coding)
 set -g @theme_plugin_datetime_accent_color 'cyan'
@@ -253,7 +247,6 @@ set -g @theme_plugin_battery_accent_color 'green'
 set -g @theme_plugin_cpu_accent_color 'red'
 set -g @theme_plugin_memory_accent_color 'yellow'
 set -g @theme_plugin_git_accent_color 'magenta'
-set -g @theme_plugin_docker_accent_color 'blue'
 
 # Custom icons
 set -g @theme_plugin_datetime_icon '󰥔 '
@@ -262,7 +255,6 @@ set -g @theme_plugin_battery_icon ' '
 set -g @theme_plugin_cpu_icon '󰻠 '
 set -g @theme_plugin_memory_icon '󰍛 '
 set -g @theme_plugin_git_icon ' '
-set -g @theme_plugin_docker_icon ' '
 
 # TPM
 run '~/.tmux/plugins/tpm/tpm'
@@ -275,9 +267,8 @@ run '~/.tmux/plugins/tpm/tpm'
 Emphasize development tools:
 
 ```bash
-set -g @theme_plugins 'datetime,git,docker,kubernetes,cpu,memory'
+set -g @theme_plugins 'datetime,git,kubernetes,cpu,memory'
 set -g @theme_plugin_git_accent_color 'magenta'      # Highlight git
-set -g @theme_plugin_docker_accent_color 'blue'
 set -g @theme_plugin_kubernetes_accent_color 'cyan'
 ```
 

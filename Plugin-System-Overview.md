@@ -204,4 +204,4 @@ Want to create your own plugin? Check the existing plugin files in `src/plugin/`
 - [Quick Start](Quick-Start) - Get started with basic plugins
 - [Global Configuration](Global-Configuration) - Configure status bar layout
 - [Performance & Caching](Performance-Caching) - Optimize plugin performance
-- [Plugin Development](Plugin-Development) - Create custom plugins
+- [Custom Colors & Theming](Custom-Colors-Theming) - Customize plugin appearance
