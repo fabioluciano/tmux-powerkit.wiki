@@ -30,6 +30,9 @@ Complete reference for all available plugins in Tokyo Night theme.
 - **[Git](Git)** - Git branch and status
 - **[Kubernetes](Kubernetes)** - K8s context and namespace
 
+### 🔐 Security
+- **[SmartKey](SmartKey)** - Hardware security key interaction detection (YubiKey, SoloKeys, Nitrokey)
+
 ### 📦 Package Managers
 - **[Packages](Packages)** - Unified package manager (brew, yay, apt, dnf, pacman)
 
