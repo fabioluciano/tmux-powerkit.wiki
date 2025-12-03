@@ -6,6 +6,8 @@ Monitor camera activity and display current status in your status bar.
 
 The camera plugin monitors camera activity in real-time and displays the current status in your tmux status bar. It detects whether the camera is actively capturing images/video or remains idle using cross-platform detection methods.
 
+**⚠️ macOS Limitation**: This plugin is **disabled on macOS** due to privacy protection limitations and unreliable detection methods. macOS users should rely on the system's built-in orange camera indicator.
+
 **🔄 Conditional Plugin**: By default, this plugin only appears when the camera is active, showing "ON" in red colors. When inactive, it remains completely hidden to keep your status bar clean.
 
 ## Configuration Options

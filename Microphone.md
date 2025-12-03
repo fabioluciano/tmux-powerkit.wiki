@@ -2,10 +2,12 @@
 
 The **microphone** plugin displays microphone activity status, showing whether the microphone is active, muted, or inactive with visual indicators and different states.
 
+**⚠️ macOS Limitation**: This plugin is **disabled on macOS** due to privacy protection limitations and unreliable detection methods. macOS users should rely on the system's built-in orange microphone indicator in the menu bar.
+
 ## ✨ Features
 
 - **Real-time microphone status** - Detects active/muted/inactive states
-- **Cross-platform support** - Works on macOS and Linux
+- **Linux support** - Works reliably on Linux with PulseAudio/PipeWire
 - **Visual mute indicator** - Different icons and text for muted state
 - **Conditional display** - Only shows when microphone is in use or muted
 - **Intelligent caching** - Fast updates with minimal resource usage
@@ -17,7 +19,7 @@ The **microphone** plugin displays microphone activity status, showing whether t
 - **pactl** command - Usually included with PulseAudio
 
 ### macOS
-- **System processes** - Uses native macOS audio monitoring
+- **Not supported** - Plugin is disabled on macOS due to system limitations
 
 ## ⚙️ Configuration
 

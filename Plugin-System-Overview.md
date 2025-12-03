@@ -99,8 +99,8 @@ Some plugins **automatically hide** when not applicable:
 |--------|-------------|
 | **[Battery](Battery)** | No battery detected (desktop) |
 | **[Bluetooth](Bluetooth)** | Bluetooth is off |
-| **[Camera](Camera)** | Camera is inactive (default) |
-| **[Microphone](Microphone)** | Microphone is inactive (default) |
+| **[Camera](Camera)** | Camera is inactive (default) or macOS |
+| **[Microphone](Microphone)** | Microphone is inactive (default) or macOS |
 | **[Temperature](Temperature)** | macOS (not supported) |
 | **[VPN](VPN)** | VPN disconnected |
 | **[WiFi](WiFi)** | WiFi disconnected |
@@ -119,7 +119,7 @@ This keeps your status bar clean and relevant.
 | Battery | 󰁹 | 45s | All | ❌ |
 | Bluetooth |  | 20s | All | ❌ |
 | Brightness | ☀ | 4s | All | ❌ |
-| Camera | 📷 | 5s | All | ❌ |
+| Camera | 📷 | 5s | Linux only | ❌ |
 | Cloud | ☁ | 60s | All | ❌ |
 | CPU |  | 3s | All | ❌ |
 | Datetime |  | N/A | All | ❌ |
@@ -130,7 +130,7 @@ This keeps your status bar clean and relevant.
 | Kubernetes | ☸ | 45s | All | ❌ |
 | LoadAvg | 󰾆 | 8s | All | ❌ |
 | Memory |  | 5s | All | ❌ |
-| Microphone | 🎤 | 2s | Linux/macOS | ❌ |
+| Microphone | 🎤 | 2s | Linux only | ❌ |
 | Network | 󰛳 | 4s | All | ❌ |
 | NowPlaying |  | 5s | All | ❌ |
 | Packages |  | 3600s | All | ❌ |
