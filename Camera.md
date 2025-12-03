@@ -15,8 +15,9 @@ The camera plugin monitors camera activity in real-time and displays the current
 | `@theme_plugin_camera_icon` | `📷` | Icon displayed (currently not used in active state) |
 | `@theme_plugin_camera_accent_color` | `blue7` | Default accent color (when inactive) |
 | `@theme_plugin_camera_accent_color_icon` | `blue0` | Default icon accent color (when inactive) |
-| `@theme_plugin_camera_active_accent_color` | `red` | Text color when camera is active |
-| `@theme_plugin_camera_active_accent_color_icon` | `red1` | Background color when camera is active |
+| `@theme_plugin_camera_active_color` | `red` | Text and background color when camera is active |
+| `@theme_plugin_camera_active_accent_color` | `red` | Text color when camera is active (legacy) |
+| `@theme_plugin_camera_active_accent_color_icon` | `red1` | Background color when camera is active (legacy) |
 | `@theme_plugin_camera_cache_ttl` | `1` | Cache time in seconds (optimized for responsiveness) |
 | `@theme_plugin_camera_show_when_inactive` | `false` | Show plugin even when camera is off |
 
@@ -31,7 +32,10 @@ set -g @theme_plugins 'camera'
 ### Custom Active Colors
 
 ```bash
-# Change colors when camera is active (default: red background, red text)
+# Simplified active color configuration (new method)
+set -g @theme_plugin_camera_active_color 'yellow'
+
+# Or use the detailed configuration (legacy method)
 set -g @theme_plugin_camera_active_accent_color 'yellow'
 set -g @theme_plugin_camera_active_accent_color_icon 'orange'
 ```

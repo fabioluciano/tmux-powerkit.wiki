@@ -21,7 +21,9 @@ The battery plugin displays your device's battery percentage and charging status
 | `@theme_plugin_battery_cache_ttl` | `30` | Cache time in seconds |
 | `@theme_plugin_battery_display_threshold` | - | Show only when condition is met |
 | `@theme_plugin_battery_display_condition` | `always` | Condition: `le`, `lt`, `ge`, `gt`, `eq`, `ne`, `always` |
-| `@theme_plugin_battery_low_threshold` | `30` | Threshold for low state (%) |
+| `@theme_plugin_battery_warning_threshold` | `50` | Warning threshold (yellow at 50%) |
+| `@theme_plugin_battery_critical_threshold` | `30` | Critical threshold (red at 30%) |
+| `@theme_plugin_battery_low_threshold` | `30` | Legacy low threshold (use critical_threshold) |
 | `@theme_plugin_battery_low_accent_color` | `red` | Color when below low threshold |
 | `@theme_plugin_battery_low_accent_color_icon` | `red1` | Icon color when low |
 
@@ -61,10 +63,14 @@ set -g @theme_plugin_battery_display_threshold '100'
 set -g @theme_plugin_battery_display_condition 'lt'
 ```
 
-### Custom Thresholds
+### Intelligent 3-Tier Thresholds
 
 ```bash
-# Change low battery threshold to 20%
+# Modern 3-tier threshold system (recommended)
+set -g @theme_plugin_battery_warning_threshold '50'   # Yellow warning at 50%
+set -g @theme_plugin_battery_critical_threshold '30'  # Red critical at 30%
+
+# Legacy single threshold (still supported)
 set -g @theme_plugin_battery_low_threshold '20'
 set -g @theme_plugin_battery_low_accent_color 'red'
 
@@ -79,10 +85,11 @@ The plugin displays battery percentage or time remaining depending on configurat
 ### Percentage Mode (Default)
 
 ```
- 85%      # Discharging at 85%
+ 85%      # Normal level (above 50%)
+ 45%      # Warning level (50-30%, yellow)
+ 25%      # Critical level (below 30%, red)
  45% ⚡   # Charging at 45%
  100% ⚡  # Fully charged, plugged in
- 12%      # Low battery warning
 ```
 
 ### Time Mode
@@ -115,12 +122,25 @@ When plugged in and charging:
 - Charging indicator shows in percentage mode
 - Low threshold colors do not apply while charging
 
-### Low Battery
+### Intelligent 3-Tier System
 
-When battery drops below `@theme_plugin_battery_low_threshold` (default: 30%):
+The battery plugin now features an intelligent 3-tier threshold system:
+
+**Normal Level (>50%)**:
+- Default theme colors
+- No warnings
+
+**Warning Level (50-30%)**:
+- Yellow background color indicates approaching low battery
+- Triggered by `@theme_plugin_battery_warning_threshold` (default: 50%)
+
+**Critical Level (<30%)**:
+- Red background color indicates critical battery level  
 - Icon changes to `@theme_plugin_battery_icon_low` (default: `󰂃`)
-- Accent color changes to `@theme_plugin_battery_low_accent_color`
-- Visual warning to charge device
+- Triggered by `@theme_plugin_battery_critical_threshold` (default: 30%)
+- Visual urgency to charge device immediately
+
+**Legacy Support**: The old `@theme_plugin_battery_low_threshold` option is still supported for backward compatibility.
 
 ## Complete Example
 

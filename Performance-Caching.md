@@ -20,24 +20,35 @@ This dramatically reduces CPU usage, especially for expensive operations (API ca
 
 ### Cache Storage
 
-Cache files are stored in:
+Cache files are stored following XDG Base Directory Specification:
+
+**Primary location** (XDG compliant):
+```
+${XDG_CACHE_HOME}/tmux-tokyo-night/
+# Usually: ~/.cache/tmux-tokyo-night/
+```
+
+**Fallback location** (legacy systems):
 ```
 /tmp/tmux-tokyo-night-cache/
 ```
 
 Each plugin has its own cache file:
 ```
-/tmp/tmux-tokyo-night-cache/weather.cache
-/tmp/tmux-tokyo-night-cache/cpu.cache
-/tmp/tmux-tokyo-night-cache/git.cache
-/tmp/tmux-tokyo-night-cache/audiodevices.cache
-/tmp/tmux-tokyo-night-cache/packages.cache
+~/.cache/tmux-tokyo-night/weather.cache
+~/.cache/tmux-tokyo-night/cpu.cache
+~/.cache/tmux-tokyo-night/git.cache
+~/.cache/tmux-tokyo-night/audiodevices.cache
+~/.cache/tmux-tokyo-night/packages.cache
+~/.cache/tmux-tokyo-night/camera.cache
+~/.cache/tmux-tokyo-night/microphone.cache
 ```
 
 Cache files contain:
 - Last update timestamp
 - Plugin output
-- Automatically cleaned up on system reboot
+- Persist across system reboots (XDG cache)
+- Automatically managed with keybinding system
 
 ## Default Cache TTL by Plugin
 
@@ -64,6 +75,8 @@ Cache files contain:
 | **Now Playing** | 5s | Track changes |
 | **Cloud** | 10s | Context switches |
 | **Brightness** | 5s | Changes moderately |
+| **Camera** | 1s | Privacy-focused real-time monitoring |
+| **Microphone** | 2s | Audio activity detection |
 | **Hostname** | N/A | Static, no cache needed |
 | **Datetime** | N/A | Built-in tmux function |
 
@@ -224,23 +237,49 @@ If tmux feels slow:
 
 ## Cache Management
 
-### Clear All Caches
+### Interactive Cache Clearing
+
+**New Feature**: Use the built-in keybinding for instant cache clearing:
+
+```bash
+# Press prefix + Q (default)
+prefix + Q
+```
+
+**Features:**
+- Clears all plugin caches instantly
+- Immediate status bar refresh
+- XDG-compliant cache management
+- Configurable keybinding
+
+**Configuration:**
+```bash
+# Change cache clear keybinding (default: Q)
+set -g @theme_plugin_cache_clear_key 'R'   # Use prefix + R instead
+set -g @theme_plugin_cache_clear_key 'C'   # Use prefix + C instead
+```
+
+### Manual Cache Clearing
+
+#### Clear All Caches
 
 ```bash
 # Remove all cache files
+rm -rf ${XDG_CACHE_HOME:-$HOME/.cache}/tmux-tokyo-night/
+# Fallback for systems without XDG
 rm -rf /tmp/tmux-tokyo-night-cache/
 ```
 
 Caches will rebuild automatically.
 
-### Clear Specific Plugin Cache
+#### Clear Specific Plugin Cache
 
 ```bash
 # Clear CPU cache
-rm /tmp/tmux-tokyo-night-cache/cpu.cache
+rm ${XDG_CACHE_HOME:-$HOME/.cache}/tmux-tokyo-night/cpu.cache
 
-# Clear weather cache
-rm /tmp/tmux-tokyo-night-cache/weather.cache
+# Clear weather cache  
+rm ${XDG_CACHE_HOME:-$HOME/.cache}/tmux-tokyo-night/weather.cache
 ```
 
 ### Disable Caching (Not Recommended)

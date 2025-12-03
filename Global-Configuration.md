@@ -162,6 +162,21 @@ set -g @theme_status_interval 2
 
 **Note:** Individual plugins have their own cache TTLs for performance. This controls the tmux refresh rate.
 
+### Cache Management
+
+Configure the interactive cache clearing system:
+
+```bash
+# Cache clear keybinding (default: Q)
+set -g @theme_plugin_cache_clear_key 'Q'
+
+# Alternative keybindings
+set -g @theme_plugin_cache_clear_key 'R'  # prefix + R
+set -g @theme_plugin_cache_clear_key 'C'  # prefix + C
+```
+
+**Usage:** Press `prefix + Q` (or your configured key) to instantly clear all plugin caches and refresh the status bar.
+
 ### Visual Style
 
 ```bash

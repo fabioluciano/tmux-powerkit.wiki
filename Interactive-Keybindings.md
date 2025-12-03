@@ -226,6 +226,31 @@ set -g @theme_plugin_microphone_mute_key 'u'
 set -g @theme_plugin_microphone_mute_key ''
 ```
 
+### Cache Cleaner
+
+**Keybinding**: `prefix + Q` (configurable)
+
+Instantly clear all plugin caches for immediate refresh of all status bar information.
+
+**Features:**
+- Clears all plugin caches simultaneously
+- Instant refresh of status bar data
+- Configurable keybinding via `@theme_plugin_cache_clear_key`
+- XDG-compliant cache management
+- No confirmation required (immediate action)
+
+**Configuration:**
+```bash
+# Change cache clear keybinding (default: Q)
+set -g @theme_plugin_cache_clear_key 'R'   # Use prefix + R instead
+set -g @theme_plugin_cache_clear_key 'C'   # Use prefix + C instead
+```
+
+**Usage:**
+1. Press `prefix + Q` (or your configured key)
+2. All caches cleared instantly
+3. Status bar refreshes with latest data
+4. Visual confirmation in status line (brief)
 ## Default Tmux Keybindings
 
 For reference, here are standard tmux keybindings (prefix = `Ctrl+b` by default):

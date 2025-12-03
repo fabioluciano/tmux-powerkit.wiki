@@ -35,7 +35,8 @@ Complete reference for all available plugins in Tokyo Night theme.
 
 ### 🎵 Media & Audio  
 - **[AudioDevices](AudioDevices)** - Audio device selector and status
-- **[Camera](Camera)** - Camera activity monitor and status
+- **[Camera](Camera)** - Privacy-focused camera activity monitor
+- **[Microphone](Microphone)** - Microphone activity detection (Linux recommended)
 - **[Now Playing](NowPlaying)** - Unified media player (Spotify, Music.app, playerctl, spt, osascript)
 - **[Volume](Volume)** - System volume level
 
@@ -99,6 +100,7 @@ Some plugins **automatically hide** when not applicable:
 | **[Battery](Battery)** | No battery detected (desktop) |
 | **[Bluetooth](Bluetooth)** | Bluetooth is off |
 | **[Camera](Camera)** | Camera is inactive (default) |
+| **[Microphone](Microphone)** | Microphone is inactive (default) |
 | **[Temperature](Temperature)** | macOS (not supported) |
 | **[VPN](VPN)** | VPN disconnected |
 | **[WiFi](WiFi)** | WiFi disconnected |
@@ -128,6 +130,7 @@ This keeps your status bar clean and relevant.
 | Kubernetes | ☸ | 45s | All | ❌ |
 | LoadAvg | 󰾆 | 8s | All | ❌ |
 | Memory |  | 5s | All | ❌ |
+| Microphone | 🎤 | 2s | Linux/macOS | ❌ |
 | Network | 󰛳 | 4s | All | ❌ |
 | NowPlaying |  | 5s | All | ❌ |
 | Packages |  | 3600s | All | ❌ |
