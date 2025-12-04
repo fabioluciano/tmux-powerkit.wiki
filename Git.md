@@ -11,8 +11,10 @@ The Git plugin shows the current branch name and repository status. Essential fo
 | Option | Default | Description |
 |--------|---------|-------------|
 | `@theme_plugin_git_icon` | `` | Default icon |
-| `@theme_plugin_git_accent_color` | `blue7` | Default accent color |
-| `@theme_plugin_git_accent_color_icon` | `blue0` | Default icon accent color |
+| `@theme_plugin_git_accent_color` | `blue7` | Default accent color (clean repository) |
+| `@theme_plugin_git_accent_color_icon` | `blue0` | Default icon accent color (clean repository) |
+| `@theme_plugin_git_modified_accent_color` | `yellow` | Accent color when repository has modifications |
+| `@theme_plugin_git_modified_accent_color_icon` | `orange` | Icon accent color when repository has modifications |
 | `@theme_plugin_git_cache_ttl` | `5` | Cache time in seconds |
 
 **Output format:** `branch ~changed +untracked`
@@ -31,6 +33,10 @@ set -g @theme_plugins 'git'
 # Alternative icons
 set -g @theme_plugin_git_icon ''
 set -g @theme_plugin_git_accent_color 'magenta'
+
+# Custom colors for modified repositories
+set -g @theme_plugin_git_modified_accent_color 'red'
+set -g @theme_plugin_git_modified_accent_color_icon 'red1'
 ```
 
 ### Update Frequency
@@ -45,12 +51,12 @@ set -g @theme_plugin_git_cache_ttl 10
 
 ## Output Format
 
-Displays Git branch and status:
+Displays Git branch and status with dynamic colors:
 
 ```
- main           # On main branch, clean
- feature ●      # On feature branch, uncommitted changes
- develop ●●     # On develop branch, multiple changes
+ main           # On main branch, clean (blue theme)
+ feature ~2     # On feature branch, 2 modified files (yellow theme)
+ develop ~3 +1  # On develop branch, 3 modified + 1 untracked (yellow theme)
 ```
 
 ### Status Indicators
@@ -58,9 +64,16 @@ Displays Git branch and status:
 | Symbol | Meaning |
 |--------|---------|
 | (none) | Clean working directory |
-| ● | Uncommitted changes |
-| ●● | Multiple files changed |
-| ✗ | Merge conflicts |
+| `~N` | N modified files |
+| `+N` | N untracked files |
+| `~N +M` | N modified + M untracked files |
+
+### Color Indicators
+
+| Color | Meaning |
+|-------|---------|
+| Blue (default) | Clean working directory |
+| Yellow (default) | Repository has modifications (staged, unstaged, or untracked files) |
 
 ## Behavior
 
@@ -105,8 +118,13 @@ set -g @theme_plugins 'datetime,git,kubernetes'
 # Custom Git icon
 set -g @theme_plugin_git_icon ' '
 
-# Magenta accent color
-set -g @theme_plugin_git_accent_color 'magenta'
+# Clean repository colors (blue theme)
+set -g @theme_plugin_git_accent_color 'blue'
+set -g @theme_plugin_git_accent_color_icon 'blue1'
+
+# Modified repository colors (red theme for urgency)
+set -g @theme_plugin_git_modified_accent_color 'red'
+set -g @theme_plugin_git_modified_accent_color_icon 'red1'
 
 # Update every second for responsive status
 set -g @theme_plugin_git_cache_ttl 1
@@ -178,28 +196,39 @@ set -g @theme_plugin_git_cache_ttl 1  # Fast updates when switching repos
 
 ## Advanced Features
 
+### Dynamic Color Changes
+
+The plugin automatically changes colors based on repository status:
+
+- **Clean repository**: Uses default theme colors (blue)
+- **Modified repository**: Switches to warning colors (yellow/orange)
+- **Customizable**: Both color sets can be customized independently
+
+This provides immediate visual feedback about your working directory state.
+
 ### Detached HEAD
 
 When in detached HEAD state:
 ```
- (HEAD)     # Detached HEAD
+ (HEAD)     # Detached HEAD (yellow if changes, blue if clean)
 ```
 
 ### Submodules
 
-The plugin shows the branch of the current submodule if you're inside one.
+The plugin shows the branch of the current submodule if you're inside one, with appropriate color coding.
 
 ### Worktrees
 
-Fully supports Git worktrees - shows the correct branch for each worktree.
+Fully supports Git worktrees - shows the correct branch and status for each worktree.
 
 ## Tips
 
 1. **Fast updates**: Set `cache_ttl` to 1 for responsive branch tracking
 2. **Large repos**: Increase `cache_ttl` to reduce git command overhead
 3. **Branch awareness**: Helps prevent accidental commits to wrong branch
-4. **Status at a glance**: The ● indicator warns about uncommitted changes
-5. **Multi-pane workflows**: Each pane shows its own Git status
+4. **Visual status**: Color changes provide immediate feedback about repository state
+5. **Custom urgency**: Use red colors for modifications to create urgency
+6. **Multi-pane workflows**: Each pane shows its own Git status with appropriate colors
 
 ## Related
 
