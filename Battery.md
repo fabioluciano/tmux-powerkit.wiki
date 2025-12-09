@@ -1,225 +1,168 @@
 # Battery Plugin
 
-Monitor battery charge level and charging status in your status bar.
+Display battery status with intelligent thresholds and charging indicators.
 
-## Overview
+## Basic Usage
 
-The battery plugin displays your device's battery percentage and charging status. Particularly useful for laptop users to monitor power levels while working.
-
-**🔄 Conditional Plugin**: This plugin automatically detects battery availability. On desktop computers without batteries, it will not appear in the status bar, keeping your display clean and relevant.
+```bash
+set -g @powerkit_plugins 'battery'
+```
 
 ## Configuration Options
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `@theme_plugin_battery_icon` | `󰁹` | Default icon |
-| `@theme_plugin_battery_icon_charging` | `󰂄` | Icon when charging |
-| `@theme_plugin_battery_icon_low` | `󰂃` | Icon when battery is low |
-| `@theme_plugin_battery_accent_color` | `blue7` | Default accent color |
-| `@theme_plugin_battery_accent_color_icon` | `blue0` | Default icon accent color |
-| `@theme_plugin_battery_display_mode` | `percentage` | Display mode: `percentage` or `time` |
-| `@theme_plugin_battery_cache_ttl` | `30` | Cache time in seconds |
-| `@theme_plugin_battery_display_threshold` | - | Show only when condition is met |
-| `@theme_plugin_battery_display_condition` | `always` | Condition: `le`, `lt`, `ge`, `gt`, `eq`, `ne`, `always` |
-| `@theme_plugin_battery_warning_threshold` | `50` | Warning threshold (yellow at 50%) |
-| `@theme_plugin_battery_critical_threshold` | `30` | Critical threshold (red at 30%) |
-| `@theme_plugin_battery_low_threshold` | `30` | Legacy low threshold (use critical_threshold) |
-| `@theme_plugin_battery_low_accent_color` | `red` | Color when below low threshold |
-| `@theme_plugin_battery_low_accent_color_icon` | `red1` | Icon color when low |
+| `@powerkit_plugin_battery_icon` | `󰁹` | Normal battery icon |
+| `@powerkit_plugin_battery_icon_low` | `󰂃` | Low battery icon |
+| `@powerkit_plugin_battery_icon_charging` | `󰂄` | Charging icon |
+| `@powerkit_plugin_battery_accent_color` | `secondary` | Default accent color |
+| `@powerkit_plugin_battery_accent_color_icon` | `active` | Default icon accent color |
+| `@powerkit_plugin_battery_cache_ttl` | `45` | Cache time in seconds |
+| `@powerkit_plugin_battery_display_mode` | `percentage` | Display mode: `percentage`, `time` |
+| `@powerkit_plugin_battery_low_threshold` | `30` | Low battery threshold (%) |
+| `@powerkit_plugin_battery_low_accent_color` | `error` | Low battery accent color |
+| `@powerkit_plugin_battery_low_accent_color_icon` | `error-strong` | Low battery icon color |
+| `@powerkit_plugin_battery_warning_threshold` | `50` | Warning threshold (%) |
+| `@powerkit_plugin_battery_warning_accent_color` | `warning` | Warning accent color |
+| `@powerkit_plugin_battery_warning_accent_color_icon` | `warning-strong` | Warning icon color |
+| `@powerkit_plugin_battery_display_condition` | `always` | Condição para exibir o plugin (`always`, `gt`, `lt`, `le`, `ge`, `eq`, `ne`) |
+| `@powerkit_plugin_battery_display_threshold` |  | Valor de referência para a condição de exibição |
+| `@powerkit_plugin_battery_hide_when_full_and_charging` | `false` | Oculta o plugin quando estiver 100% e carregando |
 
 ## Configuration Examples
-
-### Basic Setup
-
-```bash
-set -g @theme_plugins 'battery'
-```
-
-### Custom Icons
-
-```bash
-# Alternative icons
-set -g @theme_plugin_battery_icon ' '
-set -g @theme_plugin_battery_icon_charging '⚡'
-set -g @theme_plugin_battery_icon_low ' '
-```
 
 ### Display Mode
 
 ```bash
-# Show time remaining instead of percentage
-set -g @theme_plugin_battery_display_mode 'time'
+# percentage (default) - Shows "85%"
+set -g @powerkit_plugin_battery_display_mode 'percentage'
+
+# time - Shows remaining time "2h 30m"
+set -g @powerkit_plugin_battery_display_mode 'time'
 ```
 
-### Conditional Display
+### Icons
 
 ```bash
-# Show battery only when below 50%
-set -g @theme_plugin_battery_display_threshold '50'
-set -g @theme_plugin_battery_display_condition 'le'
+# Normal battery icon
+set -g @powerkit_plugin_battery_icon '󰁹'
 
-# Show battery only when charging
-set -g @theme_plugin_battery_display_threshold '100'
-set -g @theme_plugin_battery_display_condition 'lt'
+# Low battery icon
+set -g @powerkit_plugin_battery_icon_low '󰂃'
+
+# Charging icon
+set -g @powerkit_plugin_battery_icon_charging '󰂄'
 ```
 
-### Intelligent 3-Tier Thresholds
+### Colors
 
 ```bash
-# Modern 3-tier threshold system (recommended)
-set -g @theme_plugin_battery_warning_threshold '50'   # Yellow warning at 50%
-set -g @theme_plugin_battery_critical_threshold '30'  # Red critical at 30%
+# Normal state
+set -g @powerkit_plugin_battery_accent_color 'secondary'
+set -g @powerkit_plugin_battery_accent_color_icon 'active'
 
-# Legacy single threshold (still supported)
-set -g @theme_plugin_battery_low_threshold '20'
-set -g @theme_plugin_battery_low_accent_color 'red'
+# Warning state (50% and below)
+set -g @powerkit_plugin_battery_warning_threshold '50'
+set -g @powerkit_plugin_battery_warning_accent_color 'warning'
+set -g @powerkit_plugin_battery_warning_accent_color_icon 'warning-strong'
 
-# Update frequency
-set -g @theme_plugin_battery_cache_ttl 10
+# Low/Critical state (30% and below)
+set -g @powerkit_plugin_battery_low_threshold '30'
+set -g @powerkit_plugin_battery_low_accent_color 'error'
+set -g @powerkit_plugin_battery_low_accent_color_icon 'error-strong'
 ```
 
-## Output Format
+### Cache
 
-The plugin displays battery percentage or time remaining depending on configuration:
-
-### Percentage Mode (Default)
-
-```
- 85%      # Normal level (above 50%)
- 45%      # Warning level (50-30%, yellow)
- 25%      # Critical level (below 30%, red)
- 45% ⚡   # Charging at 45%
- 100% ⚡  # Fully charged, plugged in
+```bash
+# Cache TTL in seconds (default: 45)
+set -g @powerkit_plugin_battery_cache_ttl '45'
 ```
 
-### Time Mode
+### Exemplo: Exibir apenas quando abaixo de 20%
 
+```bash
+# Só mostra o plugin quando a bateria está abaixo de 20%
+set -g @powerkit_plugin_battery_display_condition 'le'
+set -g @powerkit_plugin_battery_display_threshold '20'
 ```
- 2:30     # 2 hours 30 minutes remaining
- ...      # Calculating time
- 45m      # 45 minutes remaining
+
+### Exemplo: Ocultar quando 100% e carregando
+
+```bash
+# Não mostra o plugin se estiver 100% e ligado à energia
+set -g @powerkit_plugin_battery_hide_when_full_and_charging 'true'
 ```
+
+## Threshold Behavior
+
+The plugin uses a 3-tier threshold system:
+
+1. **Normal** (above warning threshold): Default colors
+2. **Warning** (between low and warning): Yellow/warning colors
+3. **Low/Critical** (below low threshold): Red/error colors
+
+Example with defaults:
+- 100% - 51%: Normal (secondary/active)
+- 50% - 31%: Warning (warning/warning-strong)
+- 30% - 0%: Critical (error/error-strong)
 
 ## Platform Support
 
-| Platform | Detection Method | Status |
-|----------|-----------------|--------|
-| macOS | `pmset -g batt` | ✅ Full |
-| Linux | `/sys/class/power_supply/BAT*` | ✅ Full |
-| WSL | `/sys/class/power_supply/` | ✅ Full |
-| BSD | `apm` | ✅ Full |
-| Termux | `termux-battery-status` | ✅ Full |
-| Desktop PC | No battery | ⚠️ Hidden |
+| Platform | Support | Notes |
+|----------|---------|-------|
+| Linux | ✅ | Uses `acpi` or `upower` |
+| macOS | ✅ | Uses `pmset` |
+| WSL | ✅ | Uses host battery via `/sys/class/power_supply/` |
 
-**Note**: On desktop systems without a battery, the plugin automatically hides itself.
-
-## Dynamic Behavior
-
-### Charging State
-
-When plugged in and charging:
-- Icon changes to `@theme_plugin_battery_icon_charging` (default: `󰂄`)
-- Charging indicator shows in percentage mode
-- Low threshold colors do not apply while charging
-
-### Intelligent 3-Tier System
-
-The battery plugin now features an intelligent 3-tier threshold system:
-
-**Normal Level (>50%)**:
-- Default theme colors
-- No warnings
-
-**Warning Level (50-30%)**:
-- Yellow background color indicates approaching low battery
-- Triggered by `@theme_plugin_battery_warning_threshold` (default: 50%)
-
-**Critical Level (<30%)**:
-- Red background color indicates critical battery level  
-- Icon changes to `@theme_plugin_battery_icon_low` (default: `󰂃`)
-- Triggered by `@theme_plugin_battery_critical_threshold` (default: 30%)
-- Visual urgency to charge device immediately
-
-**Legacy Support**: The old `@theme_plugin_battery_low_threshold` option is still supported for backward compatibility.
-
-## Complete Example
+### Linux Requirements
 
 ```bash
-# Enable battery plugin
-set -g @theme_plugins 'datetime,battery,wifi'
+# Install acpi (recommended)
+apt install acpi
 
-# Show battery only when below 60%
-set -g @theme_plugin_battery_display_condition 'le'
-set -g @theme_plugin_battery_display_threshold '60'
-
-# Custom icons
-set -g @theme_plugin_battery_icon ' '
-set -g @theme_plugin_battery_icon_charging '⚡'
-set -g @theme_plugin_battery_icon_low ' '
-
-# Show time remaining instead of percentage
-set -g @theme_plugin_battery_display_mode 'time'
-
-# Low battery at 15%
-set -g @theme_plugin_battery_low_threshold '15'
-set -g @theme_plugin_battery_low_accent_color 'red'
-
-# Green accent color
-set -g @theme_plugin_battery_accent_color 'green'
-
-# Update every 15 seconds
-set -g @theme_plugin_battery_cache_ttl 15
+# Or upower
+apt install upower
 ```
 
-## Troubleshooting
+## Example Configurations
 
-### Battery not showing
+### Show Time Remaining
 
-1. **Verify battery exists**:
-   ```bash
-   # macOS
-   pmset -g batt
-   
-   # Linux
-   cat /sys/class/power_supply/BAT0/capacity
-   ```
+```bash
+set -g @powerkit_plugin_battery_display_mode 'time'
+```
 
-2. **Check plugin is enabled**:
-   ```bash
-   tmux show-options -g | grep @theme_plugins
-   ```
+### Custom Thresholds
 
-3. **Test directly**:
-   ```bash
-   ~/.tmux/plugins/tmux-tokyo-night/src/plugin/battery.sh
-   ```
+```bash
+# Warning at 40%, critical at 20%
+set -g @powerkit_plugin_battery_warning_threshold '40'
+set -g @powerkit_plugin_battery_low_threshold '20'
+```
 
-### Incorrect percentage
+### High Visibility Low Battery
 
-- **Linux**: Verify the correct battery path in `/sys/class/power_supply/`
-- **macOS**: Ensure `pmset` command is available
-- **All**: Try reducing cache TTL for more frequent updates
+```bash
+set -g @powerkit_plugin_battery_low_accent_color 'error'
+set -g @powerkit_plugin_battery_low_accent_color_icon 'error-strong'
+set -g @powerkit_plugin_battery_icon_low '󰂃'
+```
 
-### Charging status not updating
+## All Options
 
-- Reduce `cache_ttl` to a lower value (e.g., 5 seconds)
-- The charging status should update within the cache window
-
-## Performance
-
-- **Update frequency**: Configurable via `cache_ttl` (default: 10s)
-- **Cache**: Cached to avoid constant system calls
-- **CPU impact**: Very low (simple file read or system command)
-
-## Tips
-
-1. **Balance updates**: 10-15 seconds is a good balance between accuracy and performance
-2. **Watch for low battery**: The red color warns you when charge is critical
-3. **Charging indicator**: The ⚡ symbol clearly shows when plugged in
-4. **Desktop users**: Plugin auto-hides on systems without batteries
-
-## Related
-
-- [Quick Start](Quick-Start) - Basic setup examples
-- [WiFi Plugin](WiFi) - Monitor network connectivity
-- [Performance & Caching](Performance-Caching) - Optimize cache settings
+| Option | Default | Description |
+|--------|---------|-------------|
+| `icon` | `󰁹` | Normal battery icon |
+| `icon_low` | `󰂃` | Low battery icon |
+| `icon_charging` | `󰂄` | Charging icon |
+| `accent_color` | `secondary` | Normal content background |
+| `accent_color_icon` | `active` | Normal icon background |
+| `display_mode` | `percentage` | `percentage` or `time` |
+| `warning_threshold` | `50` | Warning threshold (%) |
+| `warning_accent_color` | `warning` | Warning content background |
+| `warning_accent_color_icon` | `warning-strong` | Warning icon background |
+| `low_threshold` | `30` | Critical threshold (%) |
+| `low_accent_color` | `error` | Critical content background |
+| `low_accent_color_icon` | `error-strong` | Critical icon background |
+| `cache_ttl` | `45` | Cache time in seconds |

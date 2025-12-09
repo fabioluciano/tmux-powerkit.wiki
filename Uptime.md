@@ -19,42 +19,42 @@ The uptime plugin shows how long your system has been running since the last boo
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `@theme_plugin_uptime_icon` | `⏱️` | Icon for uptime display |
-| `@theme_plugin_uptime_accent_color` | `cyan` | Default accent color |
-| `@theme_plugin_uptime_accent_color_icon` | `cyan1` | Default icon accent color |
-| `@theme_plugin_uptime_cache_ttl` | `60` | Cache time in seconds |
+| `@powerkit_plugin_uptime_icon` | `` | Icon for uptime display |
+| `@powerkit_plugin_uptime_accent_color` | `secondary` | Default accent color |
+| `@powerkit_plugin_uptime_accent_color_icon` | `active` | Default icon accent color |
+| `@powerkit_plugin_uptime_cache_ttl` | `300` | Cache time in seconds (5 minutes) |
 
 ## Configuration Examples
 
 ### Basic Setup
 
 ```bash
-set -g @theme_plugins 'uptime'
+set -g @powerkit_plugins 'uptime'
 ```
 
 ### Custom Icon
 
 ```bash
 # Use different icon
-set -g @theme_plugin_uptime_icon '🕐'
+set -g @powerkit_plugin_uptime_icon '🕐'
 
 # Or use text
-set -g @theme_plugin_uptime_icon 'UP'
+set -g @powerkit_plugin_uptime_icon 'UP'
 ```
 
 ### Custom Colors
 
 ```bash
 # Green theme for uptime
-set -g @theme_plugin_uptime_accent_color 'green'
-set -g @theme_plugin_uptime_accent_color_icon 'green1'
+set -g @powerkit_plugin_uptime_accent_color 'success'
+set -g @powerkit_plugin_uptime_accent_color_icon 'success'
 ```
 
 ### Faster Updates
 
 ```bash
 # Update every 30 seconds for more precision
-set -g @theme_plugin_uptime_cache_ttl '30'
+set -g @powerkit_plugin_uptime_cache_ttl '30'
 ```
 
 ## Status Bar Display Examples
@@ -110,21 +110,21 @@ This ensures the display is always concise while providing the most relevant inf
 Track server stability and reboot frequency:
 ```bash
 # Use green for stable servers
-set -g @theme_plugin_uptime_accent_color 'green'
+set -g @powerkit_plugin_uptime_accent_color 'success'
 ```
 
 ### Development Environments
 Monitor development machine stability:
 ```bash
 # More frequent updates for development
-set -g @theme_plugin_uptime_cache_ttl '30'
+set -g @powerkit_plugin_uptime_cache_ttl '30'
 ```
 
 ### System Administration
 Quick uptime reference during maintenance:
 ```bash
 # Clear visual indicator
-set -g @theme_plugin_uptime_icon '⬆️'
+set -g @powerkit_plugin_uptime_icon '⬆️'
 ```
 
 ## Troubleshooting
@@ -145,7 +145,7 @@ set -g @theme_plugin_uptime_icon '⬆️'
 
 2. **Test plugin directly**:
    ```bash
-   ~/.config/tmux/plugins/tmux-tokyo-night/src/plugin/uptime.sh
+   ~/.config/tmux/plugins/tmux-powerkit/src/plugin/uptime.sh
    ```
 
 ### Uptime Format Issues
@@ -169,10 +169,10 @@ The plugin handles different uptime command outputs across systems. If you see p
 Adjust cache TTL based on your needs:
 ```bash
 # For servers (less frequent updates)
-set -g @theme_plugin_uptime_cache_ttl '300'  # 5 minutes
+set -g @powerkit_plugin_uptime_cache_ttl '300'  # 5 minutes
 
 # For monitoring (more frequent updates)  
-set -g @theme_plugin_uptime_cache_ttl '10'   # 10 seconds
+set -g @powerkit_plugin_uptime_cache_ttl '10'   # 10 seconds
 ```
 
 ## Advanced Usage
@@ -183,16 +183,16 @@ While the plugin doesn't have built-in threshold colors, you can create visual c
 
 ```bash
 # Different colors for different environments
-set -g @theme_plugin_uptime_accent_color 'green'  # Production (should be high)
-set -g @theme_plugin_uptime_accent_color 'yellow' # Staging
-set -g @theme_plugin_uptime_accent_color 'blue'   # Development (reboots OK)
+set -g @powerkit_plugin_uptime_accent_color 'success'  # Production (should be high)
+set -g @powerkit_plugin_uptime_accent_color 'warning' # Staging
+set -g @powerkit_plugin_uptime_accent_color 'primary'   # Development (reboots OK)
 ```
 
 ### Combined with Other System Info
 
 Uptime pairs well with other system monitoring plugins:
 ```bash
-set -g @theme_plugins 'hostname,uptime,loadavg,memory'
+set -g @powerkit_plugins 'hostname,uptime,loadavg,memory'
 ```
 
 ### Maintenance Scheduling

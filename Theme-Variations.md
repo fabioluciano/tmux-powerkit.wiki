@@ -1,111 +1,169 @@
 # Theme Variations
 
-Tokyo Night offers four beautiful theme variations to match your preference and lighting conditions.
+PowerKit supports multiple themes, each with their own color variations.
 
-## Available Variations
+## Available Themes
 
-### Night (Default)
-The classic deep, dark theme - perfect for late-night coding sessions.
+### Tokyo Night
 
-```bash
-set -g @theme_variation 'night'
-```
+The classic Tokyo Night color scheme, inspired by the VS Code theme.
 
-**Characteristics:**
-- Deep dark background
-- High contrast for extended use
-- Vibrant accent colors
-- Best for: Low-light environments, nighttime work
-
-### Storm
-A slightly lighter variation with softer contrasts.
+| Variant | Description | Background |
+|---------|-------------|------------|
+| `night` | Deep dark theme (default) | `#1a1b26` |
 
 ```bash
-set -g @theme_variation 'storm'
+set -g @powerkit_theme 'tokyo-night'
+set -g @powerkit_theme_variant 'night'
 ```
 
-**Characteristics:**
-- Medium-dark background
-- Reduced eye strain with softer contrasts
-- Muted accent colors
-- Best for: Mixed lighting, all-day use
+### Kiribyte
 
-### Moon
-A balanced theme with moderate brightness.
+A pastel-inspired dark theme with softer colors.
+
+| Variant | Description | Background |
+|---------|-------------|------------|
+| `dark` | Pastel dark theme | `#2a2b3d` |
 
 ```bash
-set -g @theme_variation 'moon'
+set -g @powerkit_theme 'kiribyte'
+set -g @powerkit_theme_variant 'dark'
 ```
 
-**Characteristics:**
-- Balanced darkness
-- Comfortable for extended sessions
-- Gentle on the eyes
-- Best for: General use, mixed environments
+## Configuration
 
-### Day
-A light theme for bright environments.
+### Setting Theme and Variant
 
 ```bash
-set -g @theme_variation 'day'
+# Theme family
+set -g @powerkit_theme 'tokyo-night'
+
+# Theme variant (optional - auto-detects first available if not set)
+set -g @powerkit_theme_variant 'night'
 ```
 
-**Characteristics:**
-- Light background
-- Dark text for readability
-- Inverted color scheme
-- Best for: Bright rooms, daytime work, sunlight
+### Auto-detection
 
-## Switching Variations
-
-To change the theme variation:
-
-1. Edit your `~/.tmux.conf`:
-   ```bash
-   set -g @theme_variation 'storm'  # Change to your preferred variation
-   ```
-
-2. Reload tmux configuration:
-   ```bash
-   tmux source ~/.tmux.conf
-   ```
-
-The theme will update immediately.
-
-## Color Palettes
-
-Each variation uses carefully selected colors from the Tokyo Night color scheme:
-
-| Element | Night | Storm | Moon | Day |
-|---------|-------|-------|------|-----|
-| Background | Deep Black | Dark Gray | Medium Dark | Light White |
-| Foreground | Bright White | Light Gray | Soft White | Dark Black |
-| Accents | Vibrant | Muted | Balanced | Inverted |
-| Contrast | High | Medium | Medium | High |
-
-## Customization
-
-All variations support the same customization options:
+If you only set `@powerkit_theme`, PowerKit will automatically use the first available variant:
 
 ```bash
-# Works with any variation
-set -g @theme_variation 'night'
-set -g @theme_left_separator ''
-set -g @theme_right_separator ''
-set -g @theme_plugins 'datetime,weather,battery'
+# Will use 'night' variant automatically
+set -g @powerkit_theme 'tokyo-night'
+
+# Will use 'dark' variant automatically  
+set -g @powerkit_theme 'kiribyte'
 ```
 
-See [Custom Colors & Theming](Custom-Colors-Theming) for advanced color customization.
+## Semantic Colors
+
+All themes define the same semantic color names, allowing plugins to work consistently across themes:
+
+### Core Colors
+| Name | Description |
+|------|-------------|
+| `background` | Main background |
+| `surface` | Surface/card background |
+| `overlay` | Overlay/modal background |
+| `text` | Primary text |
+| `text-muted` | Secondary/muted text |
+| `border` | Default border |
+
+### Semantic Colors
+| Name | Description |
+|------|-------------|
+| `primary` | Primary brand color |
+| `secondary` | Secondary color |
+| `accent` | Accent/highlight color |
+
+### Status Colors
+| Name | Description |
+|------|-------------|
+| `success` | Success state (green) |
+| `warning` | Warning state (yellow/orange) |
+| `error` | Error state (red) |
+| `info` | Informational state (blue) |
+
+### Interactive Colors
+| Name | Description |
+|------|-------------|
+| `active` | Active/selected state |
+| `disabled` | Disabled state |
+| `hover` | Hover state |
+| `focus` | Focus state |
+
+## Theme Comparison
+
+### Tokyo Night Night vs Kiribyte Dark
+
+| Color | Tokyo Night Night | Kiribyte Dark |
+|-------|-------------------|---------------|
+| Background | `#1a1b26` (deep blue-black) | `#2a2b3d` (soft purple-black) |
+| Primary | `#7aa2f7` (bright blue) | `#b8a3e8` (soft purple) |
+| Secondary | `#394b70` (muted blue) | `#687aa3` (blue-gray) |
+| Success | `#9ece6a` (lime green) | `#c7e8a8` (mint green) |
+| Warning | `#e0af68` (amber) | `#e0c49a` (beige) |
+| Error | `#f7768e` (coral red) | `#ff6b85` (rose) |
+
+## Creating Custom Themes
+
+You can create your own theme by adding files to `src/themes/<theme_name>/<variant>.sh`:
+
+```bash
+#!/usr/bin/env bash
+# My Custom Theme
+
+declare -A THEME_COLORS=(
+    # Backgrounds
+    [background]="#1e1e2e"
+    [surface]="#313244"
+    [overlay]="#45475a"
+    
+    # Text
+    [text]="#cdd6f4"
+    [text-muted]="#a6adc8"
+    [text-disabled]="#6c7086"
+    
+    # Borders
+    [border]="#45475a"
+    [border-subtle]="#313244"
+    [border-strong]="#585b70"
+    
+    # Semantic
+    [primary]="#89b4fa"
+    [secondary]="#74c7ec"
+    [accent]="#cba6f7"
+    
+    # Status
+    [success]="#a6e3a1"
+    [warning]="#f9e2af"
+    [error]="#f38ba8"
+    [info]="#89dceb"
+    
+    # Interactive
+    [active]="#89b4fa"
+    [disabled]="#6c7086"
+    [hover]="#313244"
+    [focus]="#89dceb"
+    
+    # Variants
+    [success-subtle]="#94e2d5"
+    [warning-strong]="#fab387"
+    [error-strong]="#eba0ac"
+    [info-subtle]="#74c7ec"
+    
+    # System
+    [white]="#ffffff"
+    [black]="#000000"
+    [transparent]="NONE"
+    [none]="NONE"
+)
+
+export THEME_COLORS
+```
 
 ## Tips
 
-- **Lighting matters**: Choose `day` for bright rooms, `night` for dark environments
-- **Try them all**: Each variation has a unique feel, experiment to find your favorite
-- **Consistency**: Use the same variation across all your terminal applications for a cohesive look
-- **Switch as needed**: Feel free to change variations based on time of day or environment
-
-## Related
-
-- [Global Configuration](Global-Configuration) - Configure separators, icons, and layout
-- [Custom Colors & Theming](Custom-Colors-Theming) - Override colors for any variation
-- [Quick Start](Quick-Start) - Get started with your chosen variation
+1. **Test in different lighting**: Some themes look better in different environments
+2. **Consider contrast**: Ensure text is readable against backgrounds
+3. **Match your terminal**: Choose a theme that complements your terminal colors
+4. **Try transparent mode**: Some themes look great with `@powerkit_transparent 'true'`

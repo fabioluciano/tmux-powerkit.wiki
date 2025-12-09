@@ -1,359 +1,305 @@
 # Custom Colors & Theming
 
-Advanced color customization for Tokyo Night theme.
+PowerKit uses a semantic color system that allows consistent theming across all plugins.
 
-## Theme Variations
+## Semantic Color System
 
-Tokyo Night offers four built-in variations. See [Theme Variations](Theme-Variations) for details.
+Instead of hardcoding hex colors, PowerKit uses semantic color names that are resolved by the active theme.
+
+### How It Works
+
+1. You configure plugins with semantic names:
+   ```bash
+   set -g @powerkit_plugin_cpu_accent_color 'warning'
+   ```
+
+2. The theme defines what `warning` means:
+   ```bash
+   # Tokyo Night
+   THEME_COLORS[warning]="#e0af68"
+   
+   # Kiribyte
+   THEME_COLORS[warning]="#e0c49a"
+   ```
+
+3. PowerKit resolves the color at runtime based on the active theme.
+
+**Benefits:**
+- Switch themes without reconfiguring plugins
+- Consistent colors across all plugins
+- Meaningful, memorable color names
+
+## Available Semantic Colors
+
+### Core Colors
+
+| Name | Description | Typical Use |
+|------|-------------|-------------|
+| `background` | Main background | Status bar background |
+| `background-alt` | Alternative background | Secondary areas |
+| `surface` | Surface/card background | Plugin backgrounds |
+| `overlay` | Overlay/modal background | Popups |
+
+### Text Colors
+
+| Name | Description | Typical Use |
+|------|-------------|-------------|
+| `text` | Primary text | Main content |
+| `text-muted` | Secondary text | Less important info |
+| `text-disabled` | Disabled text | Inactive items |
+| `white` | Pure white | High contrast text |
+| `black` | Pure black | High contrast backgrounds |
+
+### Border Colors
+
+| Name | Description | Typical Use |
+|------|-------------|-------------|
+| `border` | Default border | Standard borders |
+| `border-subtle` | Subtle border | Inactive items |
+| `border-strong` | Strong border | Active items |
+
+### Brand Colors
+
+| Name | Description | Typical Use |
+|------|-------------|-------------|
+| `primary` | Primary brand | Main highlights |
+| `secondary` | Secondary color | Default plugin content |
+| `accent` | Accent color | Special highlights |
+
+### Status Colors
+
+| Name | Description | Typical Use |
+|------|-------------|-------------|
+| `success` | Success state | Good values, connected |
+| `warning` | Warning state | Warning thresholds |
+| `error` | Error state | Critical thresholds, errors |
+| `info` | Informational | Neutral information |
+
+### Status Variants
+
+| Name | Description | Typical Use |
+|------|-------------|-------------|
+| `success-subtle` | Subtle success | Secondary success indicators |
+| `warning-strong` | Strong warning | Urgent warnings |
+| `error-strong` | Strong error | Critical errors |
+| `info-subtle` | Subtle info | Secondary information |
+
+### Interactive States
+
+| Name | Description | Typical Use |
+|------|-------------|-------------|
+| `active` | Active state | Selected items, icons |
+| `disabled` | Disabled state | Inactive items |
+| `hover` | Hover state | Mouse over |
+| `focus` | Focus state | Keyboard focus |
+
+### Special Values
+
+| Name | Description |
+|------|-------------|
+| `transparent` | Transparent (NONE) |
+| `none` | No color (NONE) |
+
+## Configuring Plugin Colors
+
+### Basic Configuration
 
 ```bash
-set -g @theme_variation 'night'   # Default dark
-set -g @theme_variation 'storm'   # Lighter dark
-set -g @theme_variation 'moon'    # Balanced
-set -g @theme_variation 'day'     # Light theme
+# Content background color
+set -g @powerkit_plugin_cpu_accent_color 'secondary'
+
+# Icon background color
+set -g @powerkit_plugin_cpu_accent_color_icon 'active'
 ```
 
-## Plugin Colors
+### Threshold Colors
 
-Each plugin supports accent color customization.
-
-### Available Colors
-
-All plugins accept these accent colors:
-
-- `red`
-- `green`
-- `yellow`
-- `blue`
-- `magenta`
-- `cyan` (default for most plugins)
-- `white`
-
-### Setting Plugin Colors
+For plugins with thresholds (cpu, memory, disk, etc.):
 
 ```bash
-# Individual plugin colors
-set -g @theme_plugin_datetime_accent_color 'cyan'
-set -g @theme_plugin_battery_accent_color 'green'
-set -g @theme_plugin_cpu_accent_color 'red'
-set -g @theme_plugin_memory_accent_color 'yellow'
-set -g @theme_plugin_git_accent_color 'magenta'
+# Normal state
+set -g @powerkit_plugin_cpu_accent_color 'secondary'
+set -g @powerkit_plugin_cpu_accent_color_icon 'active'
+
+# Warning state (70%+)
+set -g @powerkit_plugin_cpu_warning_threshold '70'
+set -g @powerkit_plugin_cpu_warning_accent_color 'warning'
+set -g @powerkit_plugin_cpu_warning_accent_color_icon 'warning-strong'
+
+# Critical state (90%+)
+set -g @powerkit_plugin_cpu_critical_threshold '90'
+set -g @powerkit_plugin_cpu_critical_accent_color 'error'
+set -g @powerkit_plugin_cpu_critical_accent_color_icon 'error-strong'
 ```
 
-### Color Coding Strategy
+### State-Based Colors
 
-Use colors meaningfully:
+For plugins with states (bluetooth, vpn, etc.):
 
 ```bash
-# System resources = warm colors (red, yellow, orange)
-set -g @theme_plugin_cpu_accent_color 'red'
-set -g @theme_plugin_memory_accent_color 'yellow'
-set -g @theme_plugin_disk_accent_color 'red'
+# Normal state
+set -g @powerkit_plugin_bluetooth_accent_color 'secondary'
+set -g @powerkit_plugin_bluetooth_accent_color_icon 'active'
 
-# Network = blue/cyan
-set -g @theme_plugin_network_accent_color 'cyan'
-set -g @theme_plugin_wifi_accent_color 'blue'
-set -g @theme_plugin_vpn_accent_color 'blue'
+# Connected state
+set -g @powerkit_plugin_bluetooth_connected_accent_color 'secondary'
+set -g @powerkit_plugin_bluetooth_connected_accent_color_icon 'success'
 
-# Development = magenta/purple
-set -g @theme_plugin_git_accent_color 'magenta'
-set -g @theme_plugin_kubernetes_accent_color 'magenta'
-
-# Info = green
-set -g @theme_plugin_battery_accent_color 'green'
-set -g @theme_plugin_datetime_accent_color 'green'
+# Disconnected state
+set -g @powerkit_plugin_bluetooth_off_accent_color 'disabled'
+set -g @powerkit_plugin_bluetooth_off_accent_color_icon 'disabled'
 ```
 
-## Custom Icons
+## Using Hex Colors
 
-All plugins support custom icon configuration.
-
-### Icon Configuration
+You can also use hex colors directly:
 
 ```bash
-# Datetime
-set -g @theme_plugin_datetime_icon ' '
-
-# Battery
-set -g @theme_plugin_battery_icon '󰁹 '
-
-# CPU
-set -g @theme_plugin_cpu_icon ' '
-
-# Memory
-set -g @theme_plugin_memory_icon ' '
-
-# Disk
-set -g @theme_plugin_disk_icon ' '
-
-# Network
-set -g @theme_plugin_network_icon '󰛳 '
-
-# WiFi
-set -g @theme_plugin_wifi_icon '直 '
-
-# VPN
-set -g @theme_plugin_vpn_icon '嬨 '
-
-# Bluetooth
-set -g @theme_plugin_bluetooth_icon ' '
-
-# Git
-set -g @theme_plugin_git_icon ' '
-
-# Kubernetes
-set -g @theme_plugin_kubernetes_icon '☸ '
-
-# Weather
-set -g @theme_plugin_weather_icon ' '
+set -g @powerkit_plugin_cpu_accent_color '#ff0000'
+set -g @powerkit_plugin_cpu_accent_color_icon '#cc0000'
 ```
 
-### Finding Icons
+**Note:** Hex colors won't change when switching themes.
 
-**Nerd Fonts Cheat Sheet**: https://www.nerdfonts.com/cheat-sheet
+## Default Color Scheme
 
-**Popular icon sets**:
-- **Font Awesome**: , , , 
-- **Material Design Icons**: 󰊤, 󰅀, 󰚌, 󰍉
-- **Codicons**: , , , 
-- **Devicons**: , , , 
+PowerKit uses these defaults for all plugins:
 
-### Emoji Icons
+| Purpose | Color | Icon Color |
+|---------|-------|------------|
+| Normal | `secondary` | `active` |
+| Warning | `warning` | `warning-strong` |
+| Critical | `error` | `error-strong` |
 
-You can use emoji (though Nerd Font icons are recommended):
+## Window Colors
+
+### Active Window
 
 ```bash
-set -g @theme_plugin_battery_icon '🔋 '
-set -g @theme_plugin_wifi_icon '📶 '
-set -g @theme_plugin_git_icon '📁 '
-set -g @theme_plugin_weather_icon '☀️ '
+# Number/index background
+set -g @powerkit_active_window_number_bg 'accent'
+
+# Content background
+set -g @powerkit_active_window_content_bg 'primary'
 ```
 
-## Separator Customization
-
-### Powerline Separators
-
-Classic Powerline style:
+### Inactive Window
 
 ```bash
-set -g @theme_left_separator ''
-set -g @theme_right_separator ''
+# Number/index background
+set -g @powerkit_inactive_window_number_bg 'border-subtle'
+
+# Content background
+set -g @powerkit_inactive_window_content_bg 'border'
 ```
 
-### Rounded Separators
-
-Softer appearance:
+## Pane Border Colors
 
 ```bash
-set -g @theme_left_separator ''
-set -g @theme_right_separator ''
+# Active pane border
+set -g @powerkit_active_pane_border_style 'border-strong'
+
+# Inactive pane border
+set -g @powerkit_inactive_pane_border_style 'surface'
 ```
 
-### Arrow Separators
+## Creating Custom Themes
 
-Simple arrows:
+Create a new theme file in `src/themes/<theme>/<variant>.sh`:
 
 ```bash
-set -g @theme_left_separator ''
-set -g @theme_right_separator ''
+#!/usr/bin/env bash
+# My Custom Theme
+
+declare -A THEME_COLORS=(
+    # Transparent
+    [transparent]="NONE"
+    [none]="NONE"
+    
+    # Backgrounds
+    [background]="#1e1e2e"
+    [background-alt]="#181825"
+    [surface]="#313244"
+    [overlay]="#45475a"
+    
+    # Text
+    [text]="#cdd6f4"
+    [text-muted]="#a6adc8"
+    [text-disabled]="#6c7086"
+    
+    # Borders
+    [border]="#45475a"
+    [border-subtle]="#313244"
+    [border-strong]="#585b70"
+    
+    # Brand
+    [primary]="#89b4fa"
+    [secondary]="#74c7ec"
+    [accent]="#cba6f7"
+    
+    # Status
+    [success]="#a6e3a1"
+    [warning]="#f9e2af"
+    [error]="#f38ba8"
+    [info]="#89dceb"
+    
+    # Status Variants
+    [success-subtle]="#94e2d5"
+    [warning-strong]="#fab387"
+    [error-strong]="#eba0ac"
+    [info-subtle]="#74c7ec"
+    
+    # Interactive
+    [active]="#89b4fa"
+    [disabled]="#6c7086"
+    [hover]="#313244"
+    [focus]="#89dceb"
+    
+    # System
+    [white]="#ffffff"
+    [black]="#000000"
+)
+
+export THEME_COLORS
 ```
 
-### Simple Separators
-
-No special fonts required:
+Then use it:
 
 ```bash
-set -g @theme_left_separator '|'
-set -g @theme_right_separator '|'
-```
-
-### No Separators
-
-Clean minimal look:
-
-```bash
-set -g @theme_left_separator ''
-set -g @theme_right_separator ''
-```
-
-### Mixed Separators
-
-Different left and right:
-
-```bash
-set -g @theme_left_separator ''
-set -g @theme_right_separator '|'
-```
-
-## Session Icon
-
-### Auto-Detection (Recommended)
-
-Automatically shows OS-appropriate icon:
-
-```bash
-set -g @theme_session_icon 'auto'
-```
-
-**Detected icons:**
-- macOS: 
-- Ubuntu: 
-- Debian: 
-- Arch: 
-- Fedora: 
-- CentOS: 
-- Generic Linux: 
-
-### Manual Icon
-
-Override with specific icon:
-
-```bash
-set -g @theme_session_icon ' '     # Generic computer
-set -g @theme_session_icon ' '     # Terminal
-set -g @theme_session_icon ' '     # Window
-set -g @theme_session_icon '󰒋 '     # Folder
-set -g @theme_session_icon ' '     # Custom
-```
-
-## Advanced Customization
-
-### Complete Example Configuration
-
-A fully customized theme:
-
-```bash
-# Theme variation
-set -g @theme_variation 'night'
-
-# Status bar
-set -g @theme_status_position 'bottom'
-set -g @theme_status_justify 'left'
-
-# Separators
-set -g @theme_left_separator ''
-set -g @theme_right_separator ''
-
-# Session
-set -g @theme_session_icon 'auto'
-
-# Plugins
-set -g @theme_plugins 'datetime,weather,battery,cpu,memory,git'
-
-# Custom colors (meaningful color coding)
-set -g @theme_plugin_datetime_accent_color 'cyan'
-set -g @theme_plugin_weather_accent_color 'blue'
-set -g @theme_plugin_battery_accent_color 'green'
-set -g @theme_plugin_cpu_accent_color 'red'
-set -g @theme_plugin_memory_accent_color 'yellow'
-set -g @theme_plugin_git_accent_color 'magenta'
-
-# Custom icons
-set -g @theme_plugin_datetime_icon '󰥔 '
-set -g @theme_plugin_weather_icon ' '
-set -g @theme_plugin_battery_icon ' '
-set -g @theme_plugin_cpu_icon '󰻠 '
-set -g @theme_plugin_memory_icon '󰍛 '
-set -g @theme_plugin_git_icon ' '
-
-# TPM
-run '~/.tmux/plugins/tpm/tpm'
-```
-
-## Color Schemes by Use Case
-
-### Developer Theme
-
-Emphasize development tools:
-
-```bash
-set -g @theme_plugins 'datetime,git,kubernetes,cpu,memory'
-set -g @theme_plugin_git_accent_color 'magenta'      # Highlight git
-set -g @theme_plugin_kubernetes_accent_color 'cyan'
-```
-
-### System Admin Theme
-
-Focus on system metrics:
-
-```bash
-set -g @theme_plugins 'datetime,cpu,memory,disk,network,loadavg'
-set -g @theme_plugin_cpu_accent_color 'red'          # Alert on CPU
-set -g @theme_plugin_memory_accent_color 'yellow'    # Warn on memory
-set -g @theme_plugin_disk_accent_color 'red'
-set -g @theme_plugin_network_accent_color 'cyan'
-```
-
-### Laptop User Theme
-
-Battery and connectivity focus:
-
-```bash
-set -g @theme_plugins 'datetime,battery,wifi,vpn,bluetooth'
-set -g @theme_plugin_battery_accent_color 'green'    # Good = green
-set -g @theme_plugin_wifi_accent_color 'blue'
-set -g @theme_plugin_vpn_accent_color 'cyan'
-set -g @theme_plugin_bluetooth_accent_color 'magenta'
-```
-
-### Minimalist Theme
-
-Clean and simple:
-
-```bash
-set -g @theme_plugins 'datetime,battery'
-set -g @theme_left_separator ''                      # No separators
-set -g @theme_right_separator ''
-set -g @theme_plugin_datetime_accent_color 'cyan'
-set -g @theme_plugin_battery_accent_color 'cyan'     # Same color
+set -g @powerkit_theme 'my-custom-theme'
+set -g @powerkit_theme_variant 'default'
 ```
 
 ## Tips
 
-### Consistent Color Language
+1. **Use semantic colors**: They adapt to theme changes
+2. **Be consistent**: Use the same colors for similar states
+3. **Test contrast**: Ensure text is readable
+4. **Consider colorblind users**: Don't rely on color alone
 
-Choose a color scheme and stick with it:
+## Example Configuration
 
-**Semantic colors:**
-- 🔴 Red: Alerts, high usage, critical
-- 🟡 Yellow: Warnings, moderate usage
-- 🟢 Green: OK, low usage, success
-- 🔵 Blue: Info, network, connectivity
-- 🟣 Magenta: Development, code
-- 🔵 Cyan: Data, stats
-
-**Example:**
 ```bash
-# Critical resources = red
-set -g @theme_plugin_cpu_accent_color 'red'
-set -g @theme_plugin_disk_accent_color 'red'
+# Theme
+set -g @powerkit_theme 'tokyo-night'
+set -g @powerkit_theme_variant 'night'
 
-# Warnings = yellow
-set -g @theme_plugin_memory_accent_color 'yellow'
+# CPU with custom warning colors
+set -g @powerkit_plugin_cpu_accent_color 'secondary'
+set -g @powerkit_plugin_cpu_warning_accent_color 'warning'
+set -g @powerkit_plugin_cpu_critical_accent_color 'error'
 
-# Info = cyan
-set -g @theme_plugin_datetime_accent_color 'cyan'
-set -g @theme_plugin_network_accent_color 'cyan'
+# Git with modified indicator
+set -g @powerkit_plugin_git_accent_color 'secondary'
+set -g @powerkit_plugin_git_modified_accent_color 'warning'
+
+# Battery with low battery warning
+set -g @powerkit_plugin_battery_accent_color 'secondary'
+set -g @powerkit_plugin_battery_warning_accent_color 'warning'
+set -g @powerkit_plugin_battery_low_accent_color 'error'
+
+# Window colors
+set -g @powerkit_active_window_number_bg 'accent'
+set -g @powerkit_active_window_content_bg 'primary'
+set -g @powerkit_inactive_window_number_bg 'border-subtle'
 ```
-
-### Icon Consistency
-
-Use icons from the same font family for visual harmony.
-
-### Test Before Committing
-
-Preview changes immediately:
-```bash
-tmux source ~/.tmux.conf
-```
-
-### Font Requirements
-
-Ensure your terminal uses a Nerd Font for icon support.
-
-## Related
-
-- [Theme Variations](Theme-Variations) - Built-in color schemes
-- [Global Configuration](Global-Configuration) - Layout and structure
-- [Plugin System Overview](Plugin-System-Overview) - All plugins
-- [Quick Start](Quick-Start) - Basic setup

@@ -10,14 +10,16 @@ The WiFi plugin displays your current WiFi network name (SSID) and signal streng
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `@theme_plugin_wifi_icon` | `󰤨` | Default icon (full signal) |
-| `@theme_plugin_wifi_icon_disconnected` | `󰤭` | Icon when disconnected |
-| `@theme_plugin_wifi_accent_color` | `blue7` | Default accent color |
-| `@theme_plugin_wifi_accent_color_icon` | `blue0` | Default icon accent color |
-| `@theme_plugin_wifi_show_ssid` | `true` | Show network name (SSID) |
-| `@theme_plugin_wifi_show_ip` | `false` | Show IP address instead of SSID |
-| `@theme_plugin_wifi_show_signal` | `false` | Show signal strength percentage |
-| `@theme_plugin_wifi_cache_ttl` | `10` | Cache time in seconds |
+| `@powerkit_plugin_wifi_icon` | `󰤨` | Default icon (full signal) |
+| `@powerkit_plugin_wifi_icon_disconnected` | `󰤭` | Icon when disconnected |
+| `@powerkit_plugin_wifi_accent_color` | `secondary` | Default accent color |
+| `@powerkit_plugin_wifi_accent_color_icon` | `active` | Default icon accent color |
+| `@powerkit_plugin_wifi_disconnected_accent_color` | `error` | Accent color when disconnected |
+| `@powerkit_plugin_wifi_disconnected_accent_color_icon` | `error-strong` | Icon color when disconnected |
+| `@powerkit_plugin_wifi_show_ssid` | `true` | Show network name (SSID) |
+| `@powerkit_plugin_wifi_show_ip` | `false` | Show IP address instead of SSID |
+| `@powerkit_plugin_wifi_show_signal` | `false` | Show signal strength percentage |
+| `@powerkit_plugin_wifi_cache_ttl` | `15` | Cache time in seconds |
 
 **Note:** Signal strength automatically changes icon: `󰤯` (0-20%), `󰤟` (21-40%), `󰤢` (41-60%), `󰤥` (61-80%), `󰤨` (81-100%)
 
@@ -26,38 +28,38 @@ The WiFi plugin displays your current WiFi network name (SSID) and signal streng
 ### Basic Setup
 
 ```bash
-set -g @theme_plugins 'wifi'
+set -g @powerkit_plugins 'wifi'
 ```
 
 ### Show Signal Strength
 
 ```bash
 # Show signal percentage
-set -g @theme_plugin_wifi_show_signal 'true'
+set -g @powerkit_plugin_wifi_show_signal 'true'
 ```
 
 ### Show IP Address
 
 ```bash
 # Show IP instead of SSID
-set -g @theme_plugin_wifi_show_ip 'true'
-set -g @theme_plugin_wifi_show_ssid 'false'
+set -g @powerkit_plugin_wifi_show_ip 'true'
+set -g @powerkit_plugin_wifi_show_ssid 'false'
 ```
 
 ### Custom Icons and Colors
 
 ```bash
 # Custom icons
-set -g @theme_plugin_wifi_icon '󰖩'
-set -g @theme_plugin_wifi_icon_disconnected '󰖪'
-set -g @theme_plugin_wifi_accent_color 'green'
+set -g @powerkit_plugin_wifi_icon '󰖩'
+set -g @powerkit_plugin_wifi_icon_disconnected '󰖪'
+set -g @powerkit_plugin_wifi_accent_color 'success'
 ```
 
 ### Update Frequency
 
 ```bash
 # More frequent updates
-set -g @theme_plugin_wifi_cache_ttl 5
+set -g @powerkit_plugin_wifi_cache_ttl 5
 ```
 
 ## Output Format
@@ -118,16 +120,16 @@ sudo pacman -S networkmanager
 
 ```bash
 # Enable WiFi monitoring
-set -g @theme_plugins 'datetime,wifi,vpn,external_ip'
+set -g @powerkit_plugins 'datetime,wifi,vpn,external_ip'
 
 # Custom WiFi icon
-set -g @theme_plugin_wifi_icon '󰖩 '
+set -g @powerkit_plugin_wifi_icon '󰖩 '
 
 # Green accent color
-set -g @theme_plugin_wifi_accent_color 'green'
+set -g @powerkit_plugin_wifi_accent_color 'success'
 
 # Update every 3 seconds
-set -g @theme_plugin_wifi_cache_ttl 3
+set -g @powerkit_plugin_wifi_cache_ttl 3
 ```
 
 ## Signal Strength
@@ -167,7 +169,7 @@ Some themes may show different icons based on signal strength:
 
 2. **Test plugin directly**:
    ```bash
-   ~/.tmux/plugins/tmux-tokyo-night/src/plugin/wifi.sh
+   ~/.tmux/plugins/tmux-powerkit/src/plugin/wifi.sh
    ```
 
 3. **Check WiFi interface name**:
@@ -205,19 +207,19 @@ The WiFi plugin should hide when using wired connections. If it doesn't:
 ### Mobile Work
 Monitor connectivity while moving between locations:
 ```bash
-set -g @theme_plugins 'wifi,battery,datetime'
+set -g @powerkit_plugins 'wifi,battery,datetime'
 ```
 
 ### Network Diagnostics
 Combine with network metrics:
 ```bash
-set -g @theme_plugins 'wifi,network,vpn,external_ip'
+set -g @powerkit_plugins 'wifi,network,vpn,external_ip'
 ```
 
 ### Roaming
 Track WiFi status when switching networks:
 ```bash
-set -g @theme_plugin_wifi_cache_ttl 2  # Fast updates
+set -g @powerkit_plugin_wifi_cache_ttl 2  # Fast updates
 ```
 
 ## Tips

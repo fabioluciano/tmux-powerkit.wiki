@@ -10,18 +10,15 @@ The VPN plugin displays your current VPN connection status and VPN name. Essenti
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `@theme_plugin_vpn_icon` | `󰌾` | Icon when connected |
-| `@theme_plugin_vpn_icon_disconnected` | `󰦞` | Icon when disconnected |
-| `@theme_plugin_vpn_accent_color` | `blue7` | Default accent color |
-| `@theme_plugin_vpn_accent_color_icon` | `blue0` | Default icon accent color |
-| `@theme_plugin_vpn_show_name` | `true` | Show VPN/server name |
-| `@theme_plugin_vpn_show_when_disconnected` | `false` | Show when not connected |
-| `@theme_plugin_vpn_max_length` | `20` | Max name length |
-| `@theme_plugin_vpn_cache_ttl` | `10` | Cache time in seconds |
-| `@theme_plugin_vpn_disconnected_accent_color` | - | Color when disconnected |
-| `@theme_plugin_vpn_disconnected_accent_color_icon` | - | Icon color when disconnected |
-| `@theme_plugin_vpn_connected_accent_color` | - | Color when connected |
-| `@theme_plugin_vpn_connected_accent_color_icon` | - | Icon color when connected |
+| `@powerkit_plugin_vpn_icon` | `` | Icon when connected |
+| `@powerkit_plugin_vpn_icon_disconnected` | `󰫞` | Icon when disconnected |
+| `@powerkit_plugin_vpn_accent_color` | `secondary` | Default accent color |
+| `@powerkit_plugin_vpn_accent_color_icon` | `active` | Default icon accent color |
+| `@powerkit_plugin_vpn_show_name` | `true` | Show VPN/server name |
+| `@powerkit_plugin_vpn_show_ip` | `false` | Show VPN IP address |
+| `@powerkit_plugin_vpn_show_when_disconnected` | `false` | Show when not connected |
+| `@powerkit_plugin_vpn_max_length` | `20` | Max name length |
+| `@powerkit_plugin_vpn_cache_ttl` | `15` | Cache time in seconds |
 
 **Supported VPN providers:** WireGuard, OpenVPN, Tailscale, Cloudflare WARP, FortiClient, macOS System VPN, NetworkManager VPN
 
@@ -30,34 +27,34 @@ The VPN plugin displays your current VPN connection status and VPN name. Essenti
 ### Basic Setup
 
 ```bash
-set -g @theme_plugins 'vpn'
+set -g @powerkit_plugins 'vpn'
 ```
 
 ### Show When Disconnected
 
 ```bash
 # Always show VPN status (even when disconnected)
-set -g @theme_plugin_vpn_show_when_disconnected 'true'
+set -g @powerkit_plugin_vpn_show_when_disconnected 'true'
 ```
 
 ### Show VPN Name
 
 ```bash
 # Show VPN connection name
-set -g @theme_plugin_vpn_show_name 'true'
-set -g @theme_plugin_vpn_max_length '25'
+set -g @powerkit_plugin_vpn_show_name 'true'
+set -g @powerkit_plugin_vpn_max_length '25'
 ```
 
 ### Custom Icons and Colors
 
 ```bash
 # Custom icons for different states
-set -g @theme_plugin_vpn_icon '🔒'
-set -g @theme_plugin_vpn_icon_disconnected '🔓'
+set -g @powerkit_plugin_vpn_icon '🔒'
+set -g @powerkit_plugin_vpn_icon_disconnected '🔓'
 
 # Different colors for different states
-set -g @theme_plugin_vpn_connected_accent_color 'green'
-set -g @theme_plugin_vpn_disconnected_accent_color 'red'
+set -g @powerkit_plugin_vpn_connected_accent_color 'success'
+set -g @powerkit_plugin_vpn_disconnected_accent_color 'error'
 ```
 
 ## Output Format
@@ -123,16 +120,16 @@ Returns the VPN connection name when active.
 
 ```bash
 # Enable VPN monitoring
-set -g @theme_plugins 'datetime,wifi,vpn,external_ip'
+set -g @powerkit_plugins 'datetime,wifi,vpn,external_ip'
 
 # Custom VPN icon
-set -g @theme_plugin_vpn_icon '🔒 '
+set -g @powerkit_plugin_vpn_icon '🔒 '
 
 # Green accent when connected
-set -g @theme_plugin_vpn_accent_color 'green'
+set -g @powerkit_plugin_vpn_accent_color 'success'
 
 # Check VPN status every 3 seconds
-set -g @theme_plugin_vpn_cache_ttl 3
+set -g @powerkit_plugin_vpn_cache_ttl 3
 ```
 
 ## Use Cases
@@ -140,19 +137,19 @@ set -g @theme_plugin_vpn_cache_ttl 3
 ### Remote Work
 Ensure VPN is connected before accessing corporate resources:
 ```bash
-set -g @theme_plugins 'vpn,wifi,external_ip'
+set -g @powerkit_plugins 'vpn,wifi,external_ip'
 ```
 
 ### Privacy-Conscious
 Monitor VPN status for privacy protection:
 ```bash
-set -g @theme_plugins 'vpn,wifi,network'
+set -g @powerkit_plugins 'vpn,wifi,network'
 ```
 
 ### Security Compliance
 Verify VPN connectivity for security policies:
 ```bash
-set -g @theme_plugin_vpn_cache_ttl 2  # Frequent checks
+set -g @powerkit_plugin_vpn_cache_ttl 2  # Frequent checks
 ```
 
 ## Troubleshooting
@@ -174,7 +171,7 @@ set -g @theme_plugin_vpn_cache_ttl 2  # Frequent checks
 
 2. **Test plugin directly**:
    ```bash
-   ~/.tmux/plugins/tmux-tokyo-night/src/plugin/vpn.sh
+   ~/.tmux/plugins/tmux-powerkit/src/plugin/vpn.sh
    ```
 
 3. **Check VPN type**: Some proprietary VPN clients may not be detected

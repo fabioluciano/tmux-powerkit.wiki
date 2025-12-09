@@ -1,207 +1,223 @@
 # Plugin System Overview
 
-Complete reference for all available plugins in Tokyo Night theme.
+PowerKit includes 26+ built-in plugins organized by category. Each plugin is fully customizable with semantic colors, icons, and behavior options.
+
+## Enabling Plugins
+
+Plugins are enabled via the `@powerkit_plugins` option:
+
+```bash
+set -g @powerkit_plugins 'datetime,battery,cpu,memory,git'
+```
+
+**Note:** Plugins appear in the order specified.
 
 ## Plugin Categories
 
 ### 📅 Time & Date
-- **[Datetime](Datetime)** - Current date and time with customizable format
+
+| Plugin | Description | Documentation |
+|--------|-------------|---------------|
+| `datetime` | Customizable date and time | [Datetime](Datetime) |
 
 ### 🌡️ System Monitoring
-- **[Battery](Battery)** - Battery percentage and status
-- **[Brightness](Brightness)** - Screen brightness level
-- **[CPU](CPU)** - CPU usage percentage
-- **[Disk](Disk)** - Disk space usage
-- **[LoadAvg](LoadAvg)** - System load average (1m, 5m, 15m)
-- **[Memory](Memory)** - RAM usage (used/total)
-- **[Temperature](Temperature)** - CPU temperature (Linux only)
-- **[Uptime](Uptime)** - System uptime
+
+| Plugin | Description | Documentation |
+|--------|-------------|---------------|
+| `cpu` | CPU usage with thresholds | [CPU](CPU) |
+| `memory` | RAM usage | [Memory](Memory) |
+| `disk` | Disk space | [Disk](Disk) |
+| `loadavg` | System load average | [LoadAvg](LoadAvg) |
+| `temperature` | CPU temperature | [Temperature](Temperature) |
+| `uptime` | System uptime | [Uptime](Uptime) |
+| `brightness` | Screen brightness | [Brightness](Brightness) |
 
 ### 🌐 Network & Connectivity
-- **[Network](Network)** - Network bandwidth (upload/download)
-- **[WiFi](WiFi)** - WiFi SSID and signal strength
-- **[VPN](VPN)** - VPN connection status
-- **[External IP](External_IP)** - Public IP address
-- **[Bluetooth](Bluetooth)** - Bluetooth status
-- **[Weather](Weather)** - Current weather and temperature
+
+| Plugin | Description | Documentation |
+|--------|-------------|---------------|
+| `network` | Bandwidth monitoring | [Network](Network) |
+| `wifi` | WiFi status | [WiFi](WiFi) |
+| `vpn` | VPN connection | [VPN](VPN) |
+| `external_ip` | Public IP address | [External_IP](External_IP) |
+| `bluetooth` | Bluetooth devices | [Bluetooth](Bluetooth) |
+| `weather` | Weather display | [Weather](Weather) |
 
 ### 💻 Development
-- **[Cloud](Cloud)** - Cloud provider context (AWS/GCP/Azure)
-- **[Git](Git)** - Git branch and status
-- **[Kubernetes](Kubernetes)** - K8s context and namespace
+
+| Plugin | Description | Documentation |
+|--------|-------------|---------------|
+| `git` | Git branch & status | [Git](Git) |
+| `kubernetes` | K8s context | [Kubernetes](Kubernetes) |
+| `cloud` | Cloud provider (AWS/GCP/Azure) | [Cloud](Cloud) |
 
 ### 🔐 Security
-- **[SmartKey](SmartKey)** - Hardware security key interaction detection (YubiKey, SoloKeys, Nitrokey)
+
+| Plugin | Description | Documentation |
+|--------|-------------|---------------|
+| `smartkey` | Hardware security keys | [SmartKey](SmartKey) |
+
+### 🎵 Media & Audio
+
+| Plugin | Description | Documentation |
+|--------|-------------|---------------|
+| `audiodevices` | Audio device selector | [AudioDevices](AudioDevices) |
+| `microphone` | Microphone status | [Microphone](Microphone) |
+| `nowplaying` | Media player info | [NowPlaying](NowPlaying) |
+| `volume` | Volume level | [Volume](Volume) |
+| `camera` | Camera status | [Camera](Camera) |
 
 ### 📦 Package Managers
-- **[Packages](Packages)** - Unified package manager (brew, yay, apt, dnf, pacman)
 
-### 🎵 Media & Audio  
-- **[AudioDevices](AudioDevices)** - Audio device selector and status
-- **[Camera](Camera)** - Privacy-focused camera activity monitor
-- **[Microphone](Microphone)** - Microphone activity detection (Linux recommended)
-- **[Now Playing](NowPlaying)** - Unified media player (Spotify, Music.app, playerctl, spt, osascript)
-- **[Volume](Volume)** - System volume level
+| Plugin | Description | Documentation |
+|--------|-------------|---------------|
+| `packages` | Package updates | [Packages](Packages) |
 
 ### 🖥️ System Info
-- **[Hostname](Hostname)** - Current hostname
 
-## Enabling Plugins
-
-### Basic Configuration
-
-Enable plugins with a comma-separated list:
-
-```bash
-set -g @theme_plugins 'datetime,battery,cpu,memory'
-```
-
-### Plugin Order
-
-Plugins appear in the order you list them (left to right):
-
-```bash
-# datetime | battery | cpu | memory
-set -g @theme_plugins 'datetime,battery,cpu,memory'
-
-# cpu | memory | datetime | battery
-set -g @theme_plugins 'cpu,memory,datetime,battery'
-```
+| Plugin | Description | Documentation |
+|--------|-------------|---------------|
+| `battery` | Battery status | [Battery](Battery) |
+| `hostname` | System hostname | [Hostname](Hostname) |
 
 ## Common Plugin Options
 
-All plugins support these options:
+All plugins support these common options:
 
 ### Icon
-
 ```bash
-set -g @theme_plugin_<name>_icon '<icon>'
+set -g @powerkit_plugin_<name>_icon '󰋼'
 ```
 
-### Accent Color
-
+### Colors (Semantic)
 ```bash
-set -g @theme_plugin_<name>_accent_color '<color>'
-```
+# Content background color
+set -g @powerkit_plugin_<name>_accent_color 'secondary'
 
-Available colors: `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`
+# Icon background color
+set -g @powerkit_plugin_<name>_accent_color_icon 'active'
+```
 
 ### Cache TTL
-
 ```bash
-set -g @theme_plugin_<name>_cache_ttl <seconds>
+# Cache time in seconds
+set -g @powerkit_plugin_<name>_cache_ttl '30'
 ```
 
-Higher values = less frequent updates, lower CPU usage.
+## Semantic Colors
 
-## Conditional Plugins
+Plugins use semantic color names that work across all themes:
 
-Some plugins **automatically hide** when not applicable:
+| Color | Description | Use Case |
+|-------|-------------|----------|
+| `primary` | Primary brand color | Main highlights |
+| `secondary` | Secondary color | Default plugin background |
+| `accent` | Accent color | Special highlights |
+| `active` | Active/selected state | Icon backgrounds |
+| `success` | Success state | Good values |
+| `warning` | Warning state | Warning thresholds |
+| `error` | Error state | Critical thresholds |
+| `info` | Informational | Neutral info |
+| `disabled` | Disabled state | Inactive items |
 
-| Plugin | Hidden When |
-|--------|-------------|
-| **[Battery](Battery)** | No battery detected (desktop) |
-| **[Bluetooth](Bluetooth)** | Bluetooth is off |
-| **[Camera](Camera)** | Camera is inactive (default) or macOS |
-| **[Microphone](Microphone)** | Microphone is inactive (default) or macOS |
-| **[Temperature](Temperature)** | macOS (not supported) |
-| **[VPN](VPN)** | VPN disconnected |
-| **[WiFi](WiFi)** | WiFi disconnected |
-| **[External IP](External_IP)** | No internet connection |
-| **[Git](Git)** | Not in a Git repository |
+## Threshold Colors
 
-This keeps your status bar clean and relevant.
+Many plugins support dynamic colors based on thresholds:
 
-## Plugin Reference
+```bash
+# Warning threshold (e.g., 70%)
+set -g @powerkit_plugin_cpu_warning_threshold '70'
+set -g @powerkit_plugin_cpu_warning_accent_color 'warning'
+set -g @powerkit_plugin_cpu_warning_accent_color_icon 'warning-strong'
 
-### Quick Reference Table
+# Critical threshold (e.g., 90%)
+set -g @powerkit_plugin_cpu_critical_threshold '90'
+set -g @powerkit_plugin_cpu_critical_accent_color 'error'
+set -g @powerkit_plugin_cpu_critical_accent_color_icon 'error-strong'
+```
 
-| Plugin | Default Icon | Default Cache | Platform | Requires Internet |
-|--------|-------------|---------------|----------|-------------------|
-| AudioDevices | 🎧 | 8s | All | ❌ |
-| Battery | 󰁹 | 45s | All | ❌ |
-| Bluetooth |  | 20s | All | ❌ |
-| Brightness | ☀ | 4s | All | ❌ |
-| Camera | 📷 | 5s | Linux only | ❌ |
-| Cloud | ☁ | 60s | All | ❌ |
-| CPU |  | 3s | All | ❌ |
-| Datetime |  | N/A | All | ❌ |
-| Disk |  | 120s | All | ❌ |
-| External IP | 🌐 | 300s | All | ✅ |
-| Git |  | 5s | All | ❌ |
-| Hostname | 󰒋 | N/A | All | ❌ |
-| Kubernetes | ☸ | 45s | All | ❌ |
-| LoadAvg | 󰾆 | 8s | All | ❌ |
-| Memory |  | 5s | All | ❌ |
-| Microphone | 🎤 | 2s | Linux only | ❌ |
-| Network | 󰛳 | 4s | All | ❌ |
-| NowPlaying |  | 5s | All | ❌ |
-| Packages |  | 3600s | All | ❌ |
-| Temperature | 🌡 | 10s | Linux only | ❌ |
-| Uptime | 󰅐 | 300s | All | ❌ |
-| VPN | 嬨 | 15s | All | ❌ |
-| Volume | 墳 | 3s | All | ❌ |
-| Weather |  | 900s | All | ✅ |
-| WiFi | 直 | 15s | All | ❌ |
+## Plugin Visibility
+
+Some plugins support conditional visibility:
+
+```bash
+# Show only when condition met
+set -g @powerkit_plugin_camera_show 'on'
+set -g @powerkit_plugin_camera_show_when_inactive 'false'
+
+# Show modes: on, off, both, input, output, etc.
+set -g @powerkit_plugin_audiodevices_show 'both'
+```
+
+## Interactive Keybindings
+
+Some plugins provide keybindings even when not visible in the status bar:
+
+| Plugin | Keybinding | Action |
+|--------|------------|--------|
+| `audiodevices` | `prefix + J` | Input device selector |
+| `audiodevices` | `prefix + O` | Output device selector |
+| `microphone` | `prefix + m` | Toggle mute |
+| `kubernetes` | `prefix + K` | Context selector |
+| `kubernetes` | `prefix + N` | Namespace selector |
+
+## Platform Compatibility
+
+| Plugin | Linux | macOS | WSL |
+|--------|-------|-------|-----|
+| `audiodevices` | ✅ | ✅ | ✅ |
+| `battery` | ✅ | ✅ | ✅ |
+| `bluetooth` | ✅ | ✅ | ⚠️ |
+| `brightness` | ✅ | ❌ | ✅ |
+| `camera` | ✅ | ❌ | ❌ |
+| `cloud` | ✅ | ✅ | ✅ |
+| `cpu` | ✅ | ✅ | ✅ |
+| `datetime` | ✅ | ✅ | ✅ |
+| `disk` | ✅ | ✅ | ✅ |
+| `external_ip` | ✅ | ✅ | ✅ |
+| `git` | ✅ | ✅ | ✅ |
+| `hostname` | ✅ | ✅ | ✅ |
+| `kubernetes` | ✅ | ✅ | ✅ |
+| `loadavg` | ✅ | ✅ | ✅ |
+| `memory` | ✅ | ✅ | ✅ |
+| `microphone` | ✅ | ❌ | ⚠️ |
+| `network` | ✅ | ✅ | ✅ |
+| `nowplaying` | ✅ | ✅ | ✅ |
+| `packages` | ✅ | ✅ | ✅ |
+| `smartkey` | ✅ | ✅ | ❌ |
+| `temperature` | ✅ | ⚠️ | ⚠️ |
+| `uptime` | ✅ | ✅ | ✅ |
+| `volume` | ✅ | ✅ | ⚠️ |
+| `vpn` | ✅ | ✅ | ⚠️ |
+| `weather` | ✅ | ✅ | ✅ |
+| `wifi` | ✅ | ✅ | ❌ |
+
+**Legend:** ✅ Full | ⚠️ Partial | ❌ Not supported
 
 ## Example Configurations
 
 ### Developer Setup
 ```bash
-set -g @theme_plugins 'datetime,git,kubernetes,cpu,memory'
+set -g @powerkit_plugins 'datetime,git,cloud,kubernetes,cpu,memory'
 ```
 
-### System Administrator
+### System Monitor
 ```bash
-set -g @theme_plugins 'datetime,cpu,memory,disk,network,loadavg,hostname'
+set -g @powerkit_plugins 'datetime,cpu,memory,disk,loadavg,temperature,network'
 ```
 
-### Laptop User
+### Media Setup
 ```bash
-set -g @theme_plugins 'datetime,battery,wifi,bluetooth,volume'
+set -g @powerkit_plugins 'datetime,nowplaying,volume,audiodevices,microphone'
 ```
 
-### DevOps Engineer
+### Security Focus
 ```bash
-set -g @theme_plugins 'kubernetes,git,hostname,cpu,memory'
+set -g @powerkit_plugins 'datetime,smartkey,vpn,external_ip,wifi'
 ```
 
-### Minimalist
-```bash
-set -g @theme_plugins 'datetime,battery'
-```
+## Next Steps
 
-### Power User
-```bash
-set -g @theme_plugins 'datetime,weather,battery,cpu,memory,disk,network,wifi,vpn,git,kubernetes,spotify'
-```
-
-## Performance Considerations
-
-### Cache TTL Guidelines
-
-| Update Need | Recommended TTL | Example Plugins |
-|-------------|-----------------|-----------------|
-| Real-time | 1-2s | CPU, Memory, Network |
-| Frequent | 2-5s | Git, WiFi |
-| Moderate | 5-10s | Battery, Disk, VPN |
-| Infrequent | 60-300s | Uptime, External IP |
-| Very slow | 900-3600s | Weather, Homebrew, Yay |
-
-### Optimization Tips
-
-1. **Start minimal**: Add plugins gradually
-2. **Increase cache**: Higher TTL = lower CPU usage
-3. **Remove unused**: Disable plugins you don't need
-4. **Monitor impact**: Check tmux CPU usage with many plugins
-
-## Plugin Development
-
-Want to create your own plugin? Check the existing plugin files in `src/plugin/` for examples.
-
-## Related
-
-- [Quick Start](Quick-Start) - Get started with basic plugins
-- [Global Configuration](Global-Configuration) - Configure status bar layout
+- Click on any plugin in the table above for detailed documentation
+- [Custom Colors & Theming](Custom-Colors-Theming) - Advanced color customization
 - [Performance & Caching](Performance-Caching) - Optimize plugin performance
-- [Custom Colors & Theming](Custom-Colors-Theming) - Customize plugin appearance

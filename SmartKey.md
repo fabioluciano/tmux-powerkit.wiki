@@ -17,18 +17,21 @@ The SmartKey plugin provides visual feedback when your hardware security keys (Y
 Add the SmartKey plugin to your tmux configuration:
 
 ```bash
-set -g @tokyo-night-tmux_show_smartkey 1
+set -g @powerkit_plugins 'smartkey'
 ```
 
 ### Available Options
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `@tokyo-night-tmux_show_smartkey` | `0` | Enable/disable the SmartKey plugin |
-| `@tokyo-night-tmux_smartkey_icon` | `🔑` | Icon shown when security key is inactive |
-| `@tokyo-night-tmux_smartkey_waiting_icon` | `👆` | Icon shown when waiting for touch |
-| `@tokyo-night-tmux_smartkey_accent_color` | `blue7` | Color for inactive state |
-| `@tokyo-night-tmux_smartkey_waiting_accent_color` | `red` | Color when waiting for interaction |
+| `@powerkit_plugin_smartkey_icon` | `` | Icon shown when security key is inactive |
+| `@powerkit_plugin_smartkey_waiting_icon` | `` | Icon shown when waiting for touch |
+| `@powerkit_plugin_smartkey_accent_color` | `secondary` | Accent color for inactive state |
+| `@powerkit_plugin_smartkey_accent_color_icon` | `active` | Icon accent color for inactive state |
+| `@powerkit_plugin_smartkey_waiting_accent_color` | `error` | Accent color when waiting for interaction |
+| `@powerkit_plugin_smartkey_waiting_accent_color_icon` | `error-strong` | Icon accent color when waiting |
+| `@powerkit_plugin_smartkey_cache_ttl` | `1` | Cache duration in seconds |
+| `@powerkit_plugin_smartkey_show_when_inactive` | `false` | Show when no key is detected |
 
 ## Supported Hardware
 
@@ -126,13 +129,13 @@ The plugin includes intelligent caching to minimize system overhead:
 
 ### Performance Issues
 
-1. **Adjust Cache TTL**: Increase `@tokyo-night-tmux_smartkey_cache_ttl`
-2. **Disable When Inactive**: Set `@tokyo-night-tmux_smartkey_show_when_inactive` to `false`
+1. **Adjust Cache TTL**: Increase `@powerkit_plugin_smartkey_cache_ttl`
+2. **Disable When Inactive**: Set `@powerkit_plugin_smartkey_show_when_inactive` to `false`
 3. **Check System Load**: Monitor CPU usage during security key operations
 
 ### Plugin Not Showing
 
-1. **Enable Plugin**: Set `@tokyo-night-tmux_show_smartkey 1`
+1. **Add to plugins list**: Include `smartkey` in `@powerkit_plugins`
 2. **Reload Configuration**: `tmux source-file ~/.tmux.conf`
 3. **Check Dependencies**: Verify detection tools are available
 4. **Debug Mode**: Enable tmux logging to see plugin output
@@ -201,32 +204,32 @@ The plugin includes intelligent caching to minimize system overhead:
 ### Basic Configuration
 ```bash
 # Enable SmartKey plugin with default settings
-set -g @tokyo-night-tmux_show_smartkey 1
+set -g @powerkit_plugins 'smartkey'
 ```
 
 ### Custom Styling
 ```bash
 # Custom icons and colors
-set -g @tokyo-night-tmux_show_smartkey 1
-set -g @tokyo-night-tmux_smartkey_icon "🔐"
-set -g @tokyo-night-tmux_smartkey_waiting_icon "⚡"
-set -g @tokyo-night-tmux_smartkey_accent_color "green"
-set -g @tokyo-night-tmux_smartkey_waiting_accent_color "yellow"
+set -g @powerkit_plugins 'smartkey'
+set -g @powerkit_plugin_smartkey_icon ""
+set -g @powerkit_plugin_smartkey_waiting_icon ""
+set -g @powerkit_plugin_smartkey_accent_color "success"
+set -g @powerkit_plugin_smartkey_waiting_accent_color "warning"
 ```
 
 ### Performance Tuning
 ```bash
 # Optimized for performance
-set -g @tokyo-night-tmux_show_smartkey 1
-set -g @tokyo-night-tmux_smartkey_cache_ttl 2
-set -g @tokyo-night-tmux_smartkey_show_when_inactive false
+set -g @powerkit_plugins 'smartkey'
+set -g @powerkit_plugin_smartkey_cache_ttl 2
+set -g @powerkit_plugin_smartkey_show_when_inactive false
 ```
 
 ### Hardware-Specific Configuration
 ```bash
 # Configuration for mixed security key environment
-set -g @tokyo-night-tmux_show_smartkey 1
-set -g @tokyo-night-tmux_smartkey_icon "🗝️"           # Generic key icon
-set -g @tokyo-night-tmux_smartkey_waiting_icon "👆"   # Touch indicator
-set -g @tokyo-night-tmux_smartkey_cache_ttl 1         # Fast response
+set -g @powerkit_plugins 'smartkey,datetime'
+set -g @powerkit_plugin_smartkey_icon ""
+set -g @powerkit_plugin_smartkey_waiting_icon ""
+set -g @powerkit_plugin_smartkey_cache_ttl 1
 ```

@@ -17,74 +17,40 @@ Displays the current screen brightness level with dynamic icons.
 
 ### Basic Options
 
-| Option | Description | Default |
-|--------|-------------|---------|
-| `@theme_plugin_brightness_icon` | Icon for brightness display | 🔆 |
-| `@theme_plugin_brightness_icon_low` | Icon when brightness < 30% | 🔅 |
-| `@theme_plugin_brightness_icon_medium` | Icon when brightness 30-69% | 🔆 |
-| `@theme_plugin_brightness_icon_high` | Icon when brightness ≥ 70% | ☀️ |
-| `@theme_plugin_brightness_color` | Color for brightness text | `#7aa2f7` |
-| `@theme_plugin_brightness_format` | Format string | `{icon} {level}%` |
-
-### Display Conditions
-
-| Option | Description | Values |
-|--------|-------------|--------|
-| `@theme_plugin_brightness_display_condition` | When to show the plugin | `always`, `le`, `lt`, `ge`, `gt`, `eq`, `ne` |
-| `@theme_plugin_brightness_display_threshold` | Threshold value for condition | Number (0-100) |
-
-**Condition Values:**
-- `always` - Always display (default)
-- `le` - Display when level ≤ threshold
-- `lt` - Display when level < threshold
-- `ge` - Display when level ≥ threshold
-- `gt` - Display when level > threshold
-- `eq` - Display when level = threshold
-- `ne` - Display when level ≠ threshold
-
-### Advanced Options
-
-| Option | Description | Default |
-|--------|-------------|---------|
-| `@theme_plugin_brightness_cache_ttl` | Cache duration in seconds | `2` |
+| Option | Default | Description |
+|--------|---------|-------------|
+| `@powerkit_plugin_brightness_icon` | `󰤞` | Default icon for brightness |
+| `@powerkit_plugin_brightness_icon_low` | `󰤚` | Icon when brightness < 30% |
+| `@powerkit_plugin_brightness_icon_medium` | `󰤝` | Icon when brightness 30-69% |
+| `@powerkit_plugin_brightness_icon_high` | `󰤞` | Icon when brightness ≥ 70% |
+| `@powerkit_plugin_brightness_accent_color` | `secondary` | Accent color |
+| `@powerkit_plugin_brightness_accent_color_icon` | `active` | Icon accent color |
+| `@powerkit_plugin_brightness_cache_ttl` | `4` | Cache duration in seconds |
 
 ## Examples
 
 ### Basic Usage
 
-```tmux
-set -g @theme_plugins "brightness"
+```bash
+set -g @powerkit_plugins "brightness"
 ```
 
-### Show Only When Brightness is Low
+### Custom Icons
 
-```tmux
-set -g @theme_plugins "brightness"
-set -g @theme_plugin_brightness_display_condition "lt"
-set -g @theme_plugin_brightness_display_threshold "30"
+```bash
+set -g @powerkit_plugins "brightness"
+set -g @powerkit_plugin_brightness_icon_low "🔅"
+set -g @powerkit_plugin_brightness_icon_medium "🔆"
+set -g @powerkit_plugin_brightness_icon_high "☀️"
 ```
 
-### Custom Format and Colors
+### Custom Colors
 
-```tmux
-set -g @theme_plugins "brightness"
-set -g @theme_plugin_brightness_format "☀️ {level}%"
-set -g @theme_plugin_brightness_color "#f7768e"
+```bash
+set -g @powerkit_plugins "brightness"
+set -g @powerkit_plugin_brightness_accent_color "warning"
+set -g @powerkit_plugin_brightness_accent_color_icon "warning-strong"
 ```
-
-### Alert When Brightness is Too High
-
-```tmux
-set -g @theme_plugins "brightness"
-set -g @theme_plugin_brightness_display_condition "ge"
-set -g @theme_plugin_brightness_display_threshold "90"
-set -g @theme_plugin_brightness_format "⚠️ TOO BRIGHT: {level}%"
-```
-
-## Format Placeholders
-
-- `{icon}` - Dynamic icon based on brightness level
-- `{level}` - Current brightness percentage (0-100)
 
 ## Detection Methods
 

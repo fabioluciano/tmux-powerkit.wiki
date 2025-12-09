@@ -14,60 +14,57 @@ The camera plugin monitors camera activity in real-time and displays the current
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `@theme_plugin_camera_icon` | `📷` | Icon displayed (currently not used in active state) |
-| `@theme_plugin_camera_accent_color` | `blue7` | Default accent color (when inactive) |
-| `@theme_plugin_camera_accent_color_icon` | `blue0` | Default icon accent color (when inactive) |
-| `@theme_plugin_camera_active_color` | `red` | Text and background color when camera is active |
-| `@theme_plugin_camera_active_accent_color` | `red` | Text color when camera is active (legacy) |
-| `@theme_plugin_camera_active_accent_color_icon` | `red1` | Background color when camera is active (legacy) |
-| `@theme_plugin_camera_cache_ttl` | `1` | Cache time in seconds (optimized for responsiveness) |
-| `@theme_plugin_camera_show_when_inactive` | `false` | Show plugin even when camera is off |
+| `@powerkit_plugin_camera_icon` | `` | Camera icon |
+| `@powerkit_plugin_camera_accent_color` | `secondary` | Default accent color (when inactive) |
+| `@powerkit_plugin_camera_accent_color_icon` | `active` | Default icon accent color (when inactive) |
+| `@powerkit_plugin_camera_active_accent_color` | `error` | Accent color when camera is active |
+| `@powerkit_plugin_camera_active_accent_color_icon` | `error-strong` | Icon color when camera is active |
+| `@powerkit_plugin_camera_show` | `on` | Show mode |
+| `@powerkit_plugin_camera_cache_ttl` | `1` | Cache time in seconds |
+| `@powerkit_plugin_camera_show_when_inactive` | `false` | Show plugin even when camera is off |
 
 ## Configuration Examples
 
 ### Basic Setup
 
 ```bash
-set -g @theme_plugins 'camera'
+set -g @powerkit_plugins 'camera'
 ```
 
 ### Custom Active Colors
 
 ```bash
-# Simplified active color configuration (new method)
-set -g @theme_plugin_camera_active_color 'yellow'
-
-# Or use the detailed configuration (legacy method)
-set -g @theme_plugin_camera_active_accent_color 'yellow'
-set -g @theme_plugin_camera_active_accent_color_icon 'orange'
+# Custom colors when camera is active
+set -g @powerkit_plugin_camera_active_accent_color 'warning'
+set -g @powerkit_plugin_camera_active_accent_color_icon 'warning-strong'
 ```
 
 ### Always Visible
 
 ```bash
 # Show camera status even when inactive (shows icon)
-set -g @theme_plugin_camera_show_when_inactive 'true'
+set -g @powerkit_plugin_camera_show_when_inactive 'true'
 ```
 
 ### Custom Inactive Colors
 
 ```bash
 # Custom colors when camera is inactive (only if show_when_inactive=true)
-set -g @theme_plugin_camera_accent_color 'green'
-set -g @theme_plugin_camera_accent_color_icon 'green1'
+set -g @powerkit_plugin_camera_accent_color 'success'
+set -g @powerkit_plugin_camera_accent_color_icon 'success'
 ```
 
 ### Performance Tuning
 
 ```bash
 # Ultra-fast updates (more responsive, more CPU usage)
-set -g @theme_plugin_camera_cache_ttl 1
+set -g @powerkit_plugin_camera_cache_ttl 1
 
 # Balanced updates (default - good performance)
-set -g @theme_plugin_camera_cache_ttl 2
+set -g @powerkit_plugin_camera_cache_ttl 2
 
 # Slower updates (less CPU usage) 
-set -g @theme_plugin_camera_cache_ttl 5
+set -g @powerkit_plugin_camera_cache_ttl 5
 ```
 
 ## Output Format
@@ -109,21 +106,21 @@ Multiple detection methods for comprehensive coverage:
 
 ```bash
 # Enable camera plugin
-set -g @theme_plugins 'datetime,camera,wifi'
+set -g @powerkit_plugins 'datetime,camera,wifi'
 
 # Custom active colors (when camera is ON)
-set -g @theme_plugin_camera_active_accent_color 'yellow'
-set -g @theme_plugin_camera_active_accent_color_icon 'orange'
+set -g @powerkit_plugin_camera_active_accent_color 'warning'
+set -g @powerkit_plugin_camera_active_accent_color_icon 'warning-strong'
 
 # Show camera icon even when inactive
-set -g @theme_plugin_camera_show_when_inactive 'true'
+set -g @powerkit_plugin_camera_show_when_inactive 'true'
 
 # Custom inactive colors (when show_when_inactive=true)
-set -g @theme_plugin_camera_accent_color 'green'
-set -g @theme_plugin_camera_accent_color_icon 'green1'
+set -g @powerkit_plugin_camera_accent_color 'success'
+set -g @powerkit_plugin_camera_accent_color_icon 'success'
 
 # Ultra-responsive updates
-set -g @theme_plugin_camera_cache_ttl 1
+set -g @powerkit_plugin_camera_cache_ttl 1
 ```
 
 ## Troubleshooting
@@ -132,7 +129,7 @@ set -g @theme_plugin_camera_cache_ttl 1
 
 1. **Test camera detection directly**:
    ```bash
-   ~/.config/tmux/plugins/tmux-tokyo-night/src/plugin/camera.sh
+   ~/.config/tmux/plugins/tmux-powerkit/src/plugin/camera.sh
    ```
 
 2. **macOS - Check processes**:
@@ -150,13 +147,13 @@ set -g @theme_plugin_camera_cache_ttl 1
 
 1. **Verify plugin is enabled**:
    ```bash
-   tmux show-options -g | grep @theme_plugins
+   tmux show-options -g | grep @powerkit_plugins
    ```
 
 2. **Check if camera is active** (default hides when inactive):
    ```bash
    # Enable always-visible mode to test
-   set -g @theme_plugin_camera_show_when_inactive 'true'
+   set -g @powerkit_plugin_camera_show_when_inactive 'true'
    ```
 
 3. **Check permissions** (Linux):

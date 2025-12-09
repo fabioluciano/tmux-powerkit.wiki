@@ -1,77 +1,54 @@
-# 🌃 Tokyo Night for tmux - Wiki
+# PowerKit for tmux
 
-Welcome to the comprehensive documentation for the Tokyo Night tmux theme!
+Welcome to the PowerKit documentation! PowerKit is a powerful, modular tmux status bar framework with 26+ built-in plugins.
 
+> **📢 Note:** This project was formerly known as `tmux-tokyo-night`. See [Migration Guide](Migration-Guide) for upgrade instructions.
 
-## 📚 Table of Contents
+## Quick Links
 
 ### Getting Started
-- [Installation](Installation)
-- [Quick Start](Quick-Start)
-- [Theme Variations](Theme-Variations)
-- [Global Configuration](Global-Configuration)
+- [Installation](Installation) - Setup with TPM or manual installation
+- [Quick Start](Quick-Start) - Get up and running in minutes
+- [Migration Guide](Migration-Guide) - Upgrade from tmux-tokyo-night
 
-### Plugins Documentation
-- [Plugin System Overview](Plugin-System-Overview)
-- **Time & Date**
-  - [Datetime Plugin](Datetime)
-  - [Weather Plugin](Weather)
-- **System Monitoring**
-  - [Battery Plugin](Battery)
-  - [CPU Plugin](CPU)
-  - [Memory Plugin](Memory)
-  - [Disk Plugin](Disk)
-  - [Temperature Plugin](Temperature)
-  - [Load Average Plugin](LoadAvg)
-  - [Uptime Plugin](Uptime)
-- **Network**
-  - [Network Plugin](Network)
-  - [WiFi Plugin](WiFi)
-  - [VPN Plugin](VPN)
-  - [External IP Plugin](External_IP)
-- **Connectivity**
-  - [Bluetooth Plugin](Bluetooth)
-- **Development Tools**
-  - [Cloud Plugin](Cloud)
-  - [Git Plugin](Git)
-  - [Kubernetes Plugin](Kubernetes)
-- **Security**
-  - [SmartKey Plugin](SmartKey)
-- **System Info & Media**
-  - [Hostname Plugin](Hostname)
-  - [Brightness Plugin](Brightness)
-  - [Volume Plugin](Volume)
-  - [Camera Plugin](Camera)
-  - [Microphone Plugin](Microphone)
-  - [AudioDevices Plugin](AudioDevices)
-  - [NowPlaying Plugin](NowPlaying)
-- **Package Managers**
-  - [Packages Plugin](Packages)
+### Customization
+- [Theme Variations](Theme-Variations) - Explore Tokyo Night and Kiribyte themes
+- [Global Configuration](Global-Configuration) - Status bar, separators, and icons
+- [Custom Colors & Theming](Custom-Colors-Theming) - Semantic color system
 
-### Advanced Features
-- [Interactive Keybindings](Interactive-Keybindings)
-- [Custom Colors & Theming](Custom-Colors-Theming)
-- [Performance & Caching](Performance-Caching)
-- [Troubleshooting](Troubleshooting)
+### Features
+- [Plugin System Overview](Plugin-System-Overview) - All 26+ available plugins
+- [Interactive Keybindings](Interactive-Keybindings) - Popup helpers and selectors
+- [Performance & Caching](Performance-Caching) - Optimize for your workflow
 
+### Help
+- [Troubleshooting](Troubleshooting) - Common issues and solutions
 
+## Available Plugins
 
----
+### 📅 Time & Date
+- [Datetime](Datetime)
 
-## 🎨 Features Overview
+### 🌡️ System Monitoring
+- [CPU](CPU) | [Memory](Memory) | [Disk](Disk) | [LoadAvg](LoadAvg)
+- [Temperature](Temperature) | [Uptime](Uptime) | [Brightness](Brightness)
 
-- 🎨 Four color variations: **Night**, **Storm**, **Moon**, and **Day**
-- 🔌 Modular plugin system with 25+ built-in plugins
-- ⚡ Performance optimized with intelligent caching system
-- 🎯 Fully customizable colors, icons, and formats
-- 🖥️ Cross-platform support (macOS and Linux)
-- 🔤 Powerline-style separators with transparent mode support
-- 📊 Dynamic threshold colors for system monitoring
-- ⌨️ Interactive popup helpers and selectors
-- 🔐 Hardware security key support (YubiKey, SoloKeys, Nitrokey)
+### 🌐 Network & Connectivity
+- [Network](Network) | [WiFi](WiFi) | [VPN](VPN)
+- [External IP](External_IP) | [Bluetooth](Bluetooth) | [Weather](Weather)
 
-## 🚀 Quick Links
+### 💻 Development
+- [Git](Git) | [Kubernetes](Kubernetes) | [Cloud](Cloud)
 
-- [GitHub Repository](https://github.com/fabioluciano/tmux-tokyo-night)
-- [Report Issues](https://github.com/fabioluciano/tmux-tokyo-night/issues)
-- [Changelog](https://github.com/fabioluciano/tmux-tokyo-night/blob/main/CHANGELOG.md)
+### 🔐 Security
+- [SmartKey](SmartKey)
+
+### 🎵 Media & Audio
+- [AudioDevices](AudioDevices) | [Microphone](Microphone)
+- [NowPlaying](NowPlaying) | [Volume](Volume) | [Camera](Camera)
+
+### 📦 Package Managers
+- [Packages](Packages)
+
+### 🖥️ System Info
+- [Battery](Battery) | [Hostname](Hostname)

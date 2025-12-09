@@ -1,6 +1,6 @@
 # Quick Start
 
-Get up and running with Tokyo Night in minutes!
+Get up and running with PowerKit in minutes!
 
 ## Minimal Configuration
 
@@ -10,8 +10,8 @@ Add this to your `~/.tmux.conf`:
 # Enable TPM
 set -g @plugin 'tmux-plugins/tpm'
 
-# Install Tokyo Night theme
-set -g @plugin 'fabioluciano/tmux-tokyo-night'
+# Install PowerKit
+set -g @plugin 'fabioluciano/tmux-powerkit'
 
 # Run TPM
 run '~/.tmux/plugins/tpm/tpm'
@@ -22,20 +22,35 @@ Press `prefix + I` to install, then reload: `tmux source ~/.tmux.conf`
 ## Basic Customization
 
 ```bash
-# Choose theme variation (night, storm, moon, day)
-set -g @theme_variation 'night'
+# Choose theme and variant
+set -g @powerkit_theme 'tokyo-night'
+set -g @powerkit_theme_variant 'night'
 
 # Enable your favorite plugins (comma-separated)
-set -g @theme_plugins 'datetime,weather,battery,cpu,memory,wifi,camera'
+set -g @powerkit_plugins 'datetime,weather,battery,cpu,memory,wifi'
 
 # Set your location for weather
-set -g @theme_plugin_weather_location 'New York'
+set -g @powerkit_plugin_weather_location 'New York'
 
 # Auto-detect OS icon
-set -g @theme_session_icon 'auto'
+set -g @powerkit_session_icon 'auto'
 
 # Run TPM
 run '~/.tmux/plugins/tpm/tpm'
+```
+
+## Available Themes
+
+### Tokyo Night
+```bash
+set -g @powerkit_theme 'tokyo-night'
+set -g @powerkit_theme_variant 'night'   # or: storm, moon, day
+```
+
+### Kiribyte
+```bash
+set -g @powerkit_theme 'kiribyte'
+set -g @powerkit_theme_variant 'dark'
 ```
 
 ## Common Configurations
@@ -44,32 +59,36 @@ run '~/.tmux/plugins/tpm/tpm'
 Perfect for software development with git and cloud integration:
 
 ```bash
-set -g @theme_variation 'night'
-set -g @theme_plugins 'datetime,git,cloud,kubernetes,cpu,memory,hostname,camera'
+set -g @powerkit_theme 'tokyo-night'
+set -g @powerkit_theme_variant 'night'
+set -g @powerkit_plugins 'datetime,git,cloud,kubernetes,cpu,memory,hostname'
 ```
 
 ### System Monitor
 Focus on system metrics and performance:
 
 ```bash
-set -g @theme_variation 'storm'
-set -g @theme_plugins 'datetime,cpu,memory,disk,network,loadavg,temperature'
+set -g @powerkit_theme 'tokyo-night'
+set -g @powerkit_theme_variant 'storm'
+set -g @powerkit_plugins 'datetime,cpu,memory,disk,network,loadavg,temperature'
 ```
 
 ### Minimal Setup
 Keep it simple with just the essentials:
 
 ```bash
-set -g @theme_variation 'moon'
-set -g @theme_plugins 'datetime,battery,wifi'
+set -g @powerkit_theme 'kiribyte'
+set -g @powerkit_theme_variant 'dark'
+set -g @powerkit_plugins 'datetime,battery,wifi'
 ```
 
 ### Power User
 Enable all the features:
 
 ```bash
-set -g @theme_variation 'night'
-set -g @theme_plugins 'datetime,weather,battery,cpu,memory,disk,network,git,cloud,kubernetes,wifi,bluetooth,vpn,audiodevices,nowplaying,camera'
+set -g @powerkit_theme 'tokyo-night'
+set -g @powerkit_theme_variant 'night'
+set -g @powerkit_plugins 'datetime,weather,battery,cpu,memory,disk,network,git,cloud,kubernetes,wifi,bluetooth,vpn,audiodevices,nowplaying,camera,smartkey'
 ```
 
 ## Interactive Helpers
@@ -78,23 +97,48 @@ The theme includes built-in interactive helpers:
 
 | Keybinding | Description |
 |------------|-------------|
-| `prefix + ?` | Options viewer - See all available theme options |
+| `prefix + ?` | Options viewer - See all available options |
 | `prefix + B` | Keybindings viewer - Browse all tmux keybindings |
-| `prefix + I` | Audio input device selector (if audiodevices plugin enabled) |
-| `prefix + O` | Audio output device selector (if audiodevices plugin enabled) |
-| `prefix + K` | Kubernetes context selector (if kubectl installed) |
-| `prefix + N` | Kubernetes namespace selector (if kubectl installed) |
+| `prefix + J` | Audio input device selector |
+| `prefix + O` | Audio output device selector |
+| `prefix + K` | Kubernetes context selector |
+| `prefix + N` | Kubernetes namespace selector |
+| `prefix + Q` | Clear all plugin caches |
+
+## Transparent Mode
+
+For a floating status bar look:
+
+```bash
+set -g @powerkit_transparent 'true'
+```
+
+## Custom Separators
+
+```bash
+# Powerline style (default)
+set -g @powerkit_left_separator ''
+set -g @powerkit_right_separator ''
+
+# Rounded
+set -g @powerkit_left_separator ''
+set -g @powerkit_right_separator ''
+
+# No separators
+set -g @powerkit_left_separator ''
+set -g @powerkit_right_separator ''
+```
 
 ## Next Steps
 
 - [Theme Variations](Theme-Variations) - Explore different color schemes
 - [Global Configuration](Global-Configuration) - Customize status bar, separators, and icons
-- [Plugin System Overview](Plugin-System-Overview) - Learn about available plugins
+- [Plugin System Overview](Plugin-System-Overview) - Learn about all 26+ plugins
 - [Interactive Keybindings](Interactive-Keybindings) - Discover interactive features
 
 ## Tips
 
 1. **Start simple**: Begin with a few plugins and add more as needed
-2. **Check performance**: Each plugin adds a small overhead, balance features with performance
-3. **Use cache wisely**: Adjust cache TTL for plugins you use frequently
-4. **Explore keybindings**: Press `prefix + B` to discover all available shortcuts
+2. **Check performance**: Each plugin adds a small overhead
+3. **Use cache wisely**: Adjust cache TTL for frequently updated plugins
+4. **Explore keybindings**: Press `prefix + B` to discover all shortcuts

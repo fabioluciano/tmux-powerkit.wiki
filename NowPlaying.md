@@ -32,58 +32,58 @@ The nowplaying plugin is a unified media player display that automatically detec
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `@theme_plugin_nowplaying_icon` | `🎵` | Icon for media display |
-| `@theme_plugin_nowplaying_accent_color` | `green` | Default accent color |
-| `@theme_plugin_nowplaying_accent_color_icon` | `green1` | Default icon accent color |
-| `@theme_plugin_nowplaying_format` | `%artist% - %track%` | Display format |
-| `@theme_plugin_nowplaying_max_length` | `30` | Maximum display length (0 = no limit) |
-| `@theme_plugin_nowplaying_not_playing` | `` | What to show when not playing (empty = hide) |
-| `@theme_plugin_nowplaying_backend` | `auto` | Preferred backend (`auto`, `osascript`, `playerctl`, `spotify`, `spt`) |
-| `@theme_plugin_nowplaying_ignore_players` | `firefox` | Players to ignore with playerctl (comma-separated) |
-| `@theme_plugin_nowplaying_cache_ttl` | `5` | Cache time in seconds |
+| `@powerkit_plugin_nowplaying_icon` | `󰝚` | Icon for media display |
+| `@powerkit_plugin_nowplaying_accent_color` | `secondary` | Default accent color |
+| `@powerkit_plugin_nowplaying_accent_color_icon` | `active` | Default icon accent color |
+| `@powerkit_plugin_nowplaying_format` | `%artist% - %track%` | Display format |
+| `@powerkit_plugin_nowplaying_max_length` | `40` | Maximum display length (0 = no limit) |
+| `@powerkit_plugin_nowplaying_not_playing` | `` | What to show when not playing (empty = hide) |
+| `@powerkit_plugin_nowplaying_backend` | `auto` | Preferred backend (`auto`, `osascript`, `playerctl`, `spotify`, `spt`) |
+| `@powerkit_plugin_nowplaying_ignore_players` | `IGNORE` | Players to ignore with playerctl (comma-separated) |
+| `@powerkit_plugin_nowplaying_cache_ttl` | `3` | Cache time in seconds |
 
 ## Configuration Examples
 
 ### Basic Setup
 
 ```bash
-set -g @theme_plugins 'nowplaying'
+set -g @powerkit_plugins 'nowplaying'
 ```
 
 ### Custom Format
 
 ```bash
 # Show only track name
-set -g @theme_plugin_nowplaying_format '%track%'
+set -g @powerkit_plugin_nowplaying_format '%track%'
 
 # Show album and track
-set -g @theme_plugin_nowplaying_format '%album%: %track%'
+set -g @powerkit_plugin_nowplaying_format '%album%: %track%'
 
 # Full format with custom separator
-set -g @theme_plugin_nowplaying_format '%artist% • %track% (%album%)'
+set -g @powerkit_plugin_nowplaying_format '%artist% • %track% (%album%)'
 ```
 
 ### Backend Selection
 
 ```bash
 # Force specific backend
-set -g @theme_plugin_nowplaying_backend 'playerctl'
+set -g @powerkit_plugin_nowplaying_backend 'playerctl'
 
 # Ignore certain players
-set -g @theme_plugin_nowplaying_ignore_players 'firefox,chromium'
+set -g @powerkit_plugin_nowplaying_ignore_players 'firefox,chromium'
 ```
 
 ### Custom Icons and Length
 
 ```bash
 # Custom icon
-set -g @theme_plugin_nowplaying_icon '♫'
+set -g @powerkit_plugin_nowplaying_icon '♫'
 
 # Longer display
-set -g @theme_plugin_nowplaying_max_length '50'
+set -g @powerkit_plugin_nowplaying_max_length '50'
 
 # Show something when not playing
-set -g @theme_plugin_nowplaying_not_playing 'No music'
+set -g @powerkit_plugin_nowplaying_not_playing 'No music'
 ```
 
 ## Format Placeholders
@@ -148,7 +148,7 @@ set -g @theme_plugin_nowplaying_not_playing 'No music'
 2. **Test backend manually**:
    ```bash
    # Test the plugin directly
-   ~/.config/tmux/plugins/tmux-tokyo-night/src/plugin/nowplaying.sh
+   ~/.config/tmux/plugins/tmux-powerkit/src/plugin/nowplaying.sh
    ```
 
 3. **Check ignored players**:
@@ -161,14 +161,14 @@ set -g @theme_plugin_nowplaying_not_playing 'No music'
 
 Force a specific backend:
 ```bash
-set -g @theme_plugin_nowplaying_backend 'playerctl'
+set -g @powerkit_plugin_nowplaying_backend 'playerctl'
 ```
 
 ### Information Too Long
 
 Reduce the maximum length:
 ```bash
-set -g @theme_plugin_nowplaying_max_length '20'
+set -g @powerkit_plugin_nowplaying_max_length '20'
 ```
 
 ## Advanced Usage
@@ -191,7 +191,7 @@ When multiple players are active, the plugin will show information from the firs
 
 ```bash
 # Prioritize Spotify over browser players
-set -g @theme_plugin_nowplaying_ignore_players 'firefox,chromium,chrome'
+set -g @powerkit_plugin_nowplaying_ignore_players 'firefox,chromium,chrome'
 ```
 
 ## Related Documentation

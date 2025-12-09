@@ -20,23 +20,29 @@ The temperature plugin displays CPU temperature with intelligent color coding ba
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `@theme_plugin_temperature_icon` | `🌡️` | Temperature icon |
-| `@theme_plugin_temperature_accent_color` | `blue7` | Normal temperature color |
-| `@theme_plugin_temperature_accent_color_icon` | `blue0` | Normal temperature icon color |
-| `@theme_plugin_temperature_warning_color` | `yellow` | Warning temperature color |
-| `@theme_plugin_temperature_critical_color` | `red` | Critical temperature color |
-| `@theme_plugin_temperature_cache_ttl` | `5` | Cache time in seconds |
-| `@theme_plugin_temperature_format` | `{icon} {temp}°C` | Display format |
+| `@powerkit_plugin_temperature_icon` | `` | Temperature icon |
+| `@powerkit_plugin_temperature_icon_hot` | `` | Hot temperature icon |
+| `@powerkit_plugin_temperature_accent_color` | `secondary` | Normal temperature color |
+| `@powerkit_plugin_temperature_accent_color_icon` | `active` | Normal temperature icon color |
+| `@powerkit_plugin_temperature_unit` | `C` | Temperature unit: `C` or `F` |
+| `@powerkit_plugin_temperature_source` | `cpu` | Temperature source |
+| `@powerkit_plugin_temperature_cache_ttl` | `10` | Cache time in seconds |
+| `@powerkit_plugin_temperature_warning_threshold` | `60` | Warning temperature threshold |
+| `@powerkit_plugin_temperature_critical_threshold` | `80` | Critical temperature threshold |
+| `@powerkit_plugin_temperature_warning_accent_color` | `warning` | Warning temperature color |
+| `@powerkit_plugin_temperature_warning_accent_color_icon` | `warning-strong` | Warning icon color |
+| `@powerkit_plugin_temperature_critical_accent_color` | `error` | Critical temperature color |
+| `@powerkit_plugin_temperature_critical_accent_color_icon` | `error-strong` | Critical icon color |
 
 ## Temperature Thresholds
 
-The plugin uses climate-optimized thresholds designed for tropical environments:
+The plugin uses configurable thresholds:
 
-- **Normal**: < 75°C (Blue)
-- **Warning**: 75°C - 84°C (Yellow)
-- **Critical**: ≥ 85°C (Red)
+- **Normal**: < 60°C (default accent color)
+- **Warning**: 60°C - 79°C (warning color)
+- **Critical**: ≥ 80°C (error color)
 
-These thresholds are higher than typical defaults to account for higher ambient temperatures in tropical climates.
+You can customize these thresholds based on your environment:
 
 ## Configuration Examples
 
@@ -44,27 +50,27 @@ These thresholds are higher than typical defaults to account for higher ambient 
 
 ```bash
 # Enable temperature plugin
-set -g @theme_plugins 'temperature'
+set -g @powerkit_plugins 'temperature'
 ```
 
 ### Custom Thresholds (Advanced)
 
 ```bash
 # Custom temperature display
-set -g @theme_plugin_temperature_icon '🔥'
-set -g @theme_plugin_temperature_format '{icon} {temp}°'
+set -g @powerkit_plugin_temperature_icon '🔥'
+set -g @powerkit_plugin_temperature_format '{icon} {temp}°'
 
 # Custom colors
-set -g @theme_plugin_temperature_accent_color 'cyan'
-set -g @theme_plugin_temperature_warning_color 'orange'
-set -g @theme_plugin_temperature_critical_color 'red1'
+set -g @powerkit_plugin_temperature_accent_color 'info'
+set -g @powerkit_plugin_temperature_warning_color 'warning-strong'
+set -g @powerkit_plugin_temperature_critical_color 'error-strong'
 ```
 
 ### Performance Tuning
 
 ```bash
 # Update every 10 seconds instead of 5
-set -g @theme_plugin_temperature_cache_ttl '10'
+set -g @powerkit_plugin_temperature_cache_ttl '10'
 ```
 
 ## Platform Support
@@ -100,7 +106,7 @@ The plugin automatically detects available temperature sensors:
 3. **Check plugin type**:
    ```bash
    # Plugin should be conditional
-   tmux show-option -g @theme_plugins
+   tmux show-option -g @powerkit_plugins
    ```
 
 ### High Temperature Warnings
@@ -126,19 +132,19 @@ If you're consistently seeing warning/critical colors:
 ### With System Monitoring
 
 ```bash
-set -g @theme_plugins 'cpu,memory,temperature,loadavg'
+set -g @powerkit_plugins 'cpu,memory,temperature,loadavg'
 ```
 
 ### Minimal Setup
 
 ```bash
-set -g @theme_plugins 'datetime,temperature,hostname'
+set -g @powerkit_plugins 'datetime,temperature,hostname'
 ```
 
 ### Development Environment
 
 ```bash
-set -g @theme_plugins 'git,temperature,cpu,memory'
+set -g @powerkit_plugins 'git,temperature,cpu,memory'
 ```
 
 ## Related Plugins

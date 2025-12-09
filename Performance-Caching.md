@@ -1,434 +1,265 @@
 # Performance & Caching
 
-Optimize Tokyo Night theme for best performance with smart caching strategies.
+PowerKit is optimized for performance with intelligent caching. This guide explains how to tune performance for your setup.
 
-## Overview
-
-The theme uses an intelligent caching system to minimize CPU usage while keeping information current. Understanding cache behavior helps you balance responsiveness with performance.
-
-## Cache System
+## Caching System
 
 ### How Caching Works
 
-Each plugin caches its output for a configurable time (TTL - Time To Live):
+1. Plugins compute their output (CPU usage, git branch, etc.)
+2. Results are stored in cache files with timestamps
+3. Subsequent calls return cached value if TTL hasn't expired
+4. After TTL expires, plugin recomputes and updates cache
 
-1. **First call**: Plugin executes, output is cached with timestamp
-2. **Subsequent calls**: Cached value returned if TTL not expired
-3. **After TTL**: Plugin executes again, cache refreshed
+**Cache location:** `~/.cache/tmux-powerkit/` (or `$XDG_CACHE_HOME/tmux-powerkit/`)
 
-This dramatically reduces CPU usage, especially for expensive operations (API calls, system queries).
+### Cache TTL (Time To Live)
 
-### Cache Storage
-
-Cache files are stored following XDG Base Directory Specification:
-
-**Primary location** (XDG compliant):
-```
-${XDG_CACHE_HOME}/tmux-tokyo-night/
-# Usually: ~/.cache/tmux-tokyo-night/
-```
-
-**Fallback location** (legacy systems):
-```
-/tmp/tmux-tokyo-night-cache/
-```
-
-Each plugin has its own cache file:
-```
-~/.cache/tmux-tokyo-night/weather.cache
-~/.cache/tmux-tokyo-night/cpu.cache
-~/.cache/tmux-tokyo-night/git.cache
-~/.cache/tmux-tokyo-night/audiodevices.cache
-~/.cache/tmux-tokyo-night/packages.cache
-~/.cache/tmux-tokyo-night/camera.cache
-~/.cache/tmux-tokyo-night/microphone.cache
-```
-
-Cache files contain:
-- Last update timestamp
-- Plugin output
-- Persist across system reboots (XDG cache)
-- Automatically managed with keybinding system
-
-## Default Cache TTL by Plugin
-
-| Plugin | Default TTL | Rationale |
-|--------|-------------|-----------|
-| **CPU** | 2s | Frequent updates for monitoring |
-| **Memory** | 2s | Frequent updates for monitoring |
-| **Network** | 2s | Real-time bandwidth tracking |
-| **LoadAvg** | 2s | System load monitoring |
-| **Git** | 2s | Branch changes during development |
-| **Disk** | 10s | Changes slowly |
-| **Battery** | 10s | Changes slowly |
-| **WiFi** | 5s | Balance between updates and performance |
-| **VPN** | 5s | Connection state monitoring |
-| **Bluetooth** | 5s | State doesn't change often |
-| **Kubernetes** | 5s | Context/namespace switches |
-| **Temperature** | 5s | Changes moderately |
-| **Uptime** | 60s | Changes very slowly |
-| **External IP** | 300s (5m) | Rarely changes, API call |
-| **Weather** | 900s (15m) | Weather changes slowly, API call |
-| **Packages** | 1800s (30m) | Updates check is expensive |
-| **Volume** | 2s | User interaction tracking |
-| **AudioDevices** | 5s | Device changes |
-| **Now Playing** | 5s | Track changes |
-| **Cloud** | 10s | Context switches |
-| **Brightness** | 5s | Changes moderately |
-| **Camera** | 1s | Privacy-focused real-time monitoring |
-| **Microphone** | 2s | Audio activity detection |
-| **Hostname** | N/A | Static, no cache needed |
-| **Datetime** | N/A | Built-in tmux function |
-
-## Optimization Strategies
-
-### For Different Use Cases
-
-#### High Performance (Minimal CPU)
-
-Increase cache TTL across the board:
+Each plugin has a configurable TTL in seconds:
 
 ```bash
-set -g @theme_plugin_cpu_cache_ttl 5
-set -g @theme_plugin_memory_cache_ttl 5
-set -g @theme_plugin_network_cache_ttl 5
-set -g @theme_plugin_git_cache_ttl 10
-set -g @theme_plugin_kubernetes_cache_ttl 10
+# CPU updates every 3 seconds
+set -g @powerkit_plugin_cpu_cache_ttl '3'
+
+# Weather updates every 15 minutes
+set -g @powerkit_plugin_weather_cache_ttl '900'
 ```
 
-**Use when:**
-- Running on low-power devices
-- Battery life is critical
-- You don't need real-time updates
+### Default TTLs
 
-#### Real-Time Monitoring
+| Plugin | Default TTL | Reason |
+|--------|-------------|--------|
+| `camera` | 1s | Privacy-sensitive, needs quick detection |
+| `microphone` | 1s | Privacy-sensitive |
+| `smartkey` | 1s | Security-sensitive |
+| `nowplaying` | 3s | User expects quick updates |
+| `cpu` | 3s | Fast-changing metric |
+| `volume` | 3s | User changes frequently |
+| `brightness` | 4s | Changes less frequently |
+| `network` | 4s | Bandwidth monitoring |
+| `memory` | 5s | Changes moderately |
+| `git` | 5s | Branch changes occasionally |
+| `loadavg` | 8s | Changes slowly |
+| `audiodevices` | 8s | Devices change rarely |
+| `temperature` | 10s | Changes slowly |
+| `wifi` | 15s | Connection stable |
+| `vpn` | 15s | Connection stable |
+| `bluetooth` | 20s | Devices stable |
+| `battery` | 45s | Changes very slowly |
+| `kubernetes` | 45s | Context changes rarely |
+| `disk` | 60s | Changes very slowly |
+| `cloud` | 60s | Context changes rarely |
+| `external_ip` | 300s | Changes rarely |
+| `uptime` | 300s | Changes very slowly |
+| `weather` | 900s | API rate limiting |
+| `packages` | 3600s | Updates are rare |
 
-Decrease cache TTL for responsive updates:
+## Tuning Performance
+
+### Reduce Update Frequency
+
+For low-power or remote systems:
 
 ```bash
-set -g @theme_plugin_cpu_cache_ttl 1
-set -g @theme_plugin_memory_cache_ttl 1
-set -g @theme_plugin_network_cache_ttl 1
-set -g @theme_plugin_kubernetes_cache_ttl 2
-set -g @theme_plugin_cloud_cache_ttl 2
+# Increase status interval
+set -g @powerkit_status_interval '10'
+
+# Increase cache TTLs
+set -g @powerkit_plugin_cpu_cache_ttl '10'
+set -g @powerkit_plugin_memory_cache_ttl '15'
+set -g @powerkit_plugin_network_cache_ttl '10'
 ```
 
-**Use when:**
-- Monitoring system performance
-- Actively developing with K8s/Cloud
-- You need immediate feedback
+### Increase Responsiveness
 
-#### Balanced (Default)
-
-Use default values - already optimized for most use cases.
-
-### Selective Optimization
-
-Optimize only plugins you use actively:
+For fast systems with many cores:
 
 ```bash
-# Keep Git responsive during development
-set -g @theme_plugin_git_cache_ttl 1
+# Decrease status interval
+set -g @powerkit_status_interval '2'
 
-# Audio devices change infrequently
-set -g @theme_plugin_audiodevices_cache_ttl 10
-
-# Package updates check is expensive
-set -g @theme_plugin_packages_cache_ttl 1800  # 30 minutes
-
-# Weather doesn't need frequent updates
-set -g @theme_plugin_weather_cache_ttl 1800  # 30 minutes
-
-# Battery updates can be slower
-set -g @theme_plugin_battery_cache_ttl 30
-
-# Default values for everything else
+# Decrease cache TTLs
+set -g @powerkit_plugin_cpu_cache_ttl '1'
+set -g @powerkit_plugin_memory_cache_ttl '2'
+set -g @powerkit_plugin_nowplaying_cache_ttl '1'
 ```
 
-## tmux Refresh Rate
+### Minimize Plugin Count
 
-### Status Interval
-
-The theme respects tmux's global status interval:
+Each plugin adds some overhead. Enable only what you need:
 
 ```bash
-# Default: 2 seconds
-set -g status-interval 2
+# Minimal set for low-power systems
+set -g @powerkit_plugins 'datetime,battery'
 
-# Faster refresh (higher CPU)
-set -g status-interval 1
+# Standard set
+set -g @powerkit_plugins 'datetime,cpu,memory,git,battery'
 
-# Slower refresh (lower CPU)
-set -g status-interval 5
+# Power user (more overhead)
+set -g @powerkit_plugins 'datetime,cpu,memory,disk,network,git,kubernetes,cloud,battery,wifi,vpn'
 ```
 
-**Important**: Plugin cache TTL is independent of `status-interval`. Even with `status-interval 1`, a plugin with `cache_ttl 10` only updates every 10 seconds.
+## Clearing Cache
 
-### Relationship
+### Manual Clear (`prefix + Q`)
 
-```
-status-interval = How often tmux refreshes the status bar
-cache_ttl = How often plugin executes its command
+Press `prefix + Q` to clear all plugin caches:
+- Forces immediate refresh
+- Useful after system changes
+- Helpful for troubleshooting
 
-Effective update rate = MAX(status-interval, cache_ttl)
-```
+### Automatic Clear
 
-**Example:**
+Cache is automatically cleared:
+- When ttmux restarts
+- When plugin configuration changes
+- After cache directory cleanup
+
+### Clearing from Terminal
+
 ```bash
-set -g status-interval 2
-set -g @theme_plugin_cpu_cache_ttl 10
+# Clear all PowerKit caches
+rm -rf ~/.cache/tmux-powerkit/*
+
+# Clear specific plugin cache
+rm ~/.cache/tmux-powerkit/cpu
 ```
-Result: CPU plugin updates every 10 seconds (limited by cache TTL)
 
-## Performance Metrics
+## Performance Tips
 
-### CPU Impact
+### 1. Disable Unused Plugins
 
-Typical CPU usage with various plugin configurations (on modern hardware):
+```bash
+# Only enable what you use
+set -g @powerkit_plugins 'datetime,cpu,memory,git'
+```
 
-| Configuration | Plugins | CPU Usage |
-|---------------|---------|-----------|
-| Minimal | datetime, battery | <0.1% |
-| Light | datetime, battery, cpu, memory | ~0.2% |
-| Standard | datetime, battery, cpu, memory, git, kubernetes | ~0.5% |
-| Heavy | All plugins enabled | ~1-2% |
-| Unoptimized | All plugins, cache_ttl=1 | ~3-5% |
+### 2. Increase TTL for Slow-Changing Data
 
-**Note**: Impact varies based on system, plugin combination, and cache settings.
+```bash
+# Weather doesn't change every second
+set -g @powerkit_plugin_weather_cache_ttl '1800'  # 30 minutes
 
-### Memory Impact
+# Battery changes slowly
+set -g @powerkit_plugin_battery_cache_ttl '60'  # 1 minute
+```
 
-- **Base theme**: ~1-2 MB
-- **With all plugins**: ~5-10 MB
-- **Cache files**: ~100 KB total
+### 3. Use Show Conditions
 
-Memory impact is negligible on modern systems.
+Some plugins can be hidden when not relevant:
+
+```bash
+# Only show camera when active
+set -g @powerkit_plugin_camera_show_when_inactive 'false'
+
+# Only show smartkey when waiting
+set -g @powerkit_plugin_smartkey_show_when_inactive 'false'
+
+# Only show VPN when connected
+set -g @powerkit_plugin_vpn_show_when_disconnected 'false'
+```
+
+### 4. Reduce Status Bar Length
+
+Shorter strings = faster rendering:
+
+```bash
+# Shorter hostname
+set -g @powerkit_plugin_hostname_format 'short'
+
+# Shorter datetime
+set -g @powerkit_plugin_datetime_format 'time'
+
+# Shorter kubernetes
+set -g @powerkit_plugin_kubernetes_show_namespace 'false'
+```
+
+### 5. Disable Expensive Features
+
+Some features are computationally expensive:
+
+```bash
+# Disable bluetooth battery (requires extra calls)
+set -g @powerkit_plugin_bluetooth_show_battery 'false'
+
+# Disable wifi signal strength
+set -g @powerkit_plugin_wifi_show_signal 'false'
+
+# Use connectivity display mode for kubernetes (cheaper than always)
+set -g @powerkit_plugin_kubernetes_display_mode 'connected'
+```
 
 ## Monitoring Performance
+
+### Check Cache Status
+
+```bash
+# List cache files and ages
+ls -la ~/.cache/tmux-powerkit/
+```
+
+### Profile Plugin Execution
+
+```bash
+# Time a specific plugin
+time ~/.tmux/plugins/tmux-powerkit/src/plugin/cpu.sh
+```
 
 ### Check tmux CPU Usage
 
 ```bash
-# Check tmux process CPU
-ps aux | grep tmux
-
-# More detailed
+# Watch tmux resource usage
 top -p $(pgrep tmux)
 ```
 
-### Check Plugin Execution Time
+## Recommended Configurations
 
-Test individual plugin performance:
-
-```bash
-# Time a plugin execution
-time ~/.config/tmux/plugins/tmux-tokyo-night/src/plugin/cpu.sh
-time ~/.config/tmux/plugins/tmux-tokyo-night/src/plugin/git.sh
-```
-
-### Identify Slow Plugins
-
-If tmux feels slow:
-
-1. **Disable plugins one by one** to identify culprit
-2. **Increase cache TTL** for slow plugins  
-3. **Check external dependencies** (e.g., slow network for weather/external_ip)
-4. **Monitor expensive operations** (packages updates, API calls)
-
-## Cache Management
-
-### Interactive Cache Clearing
-
-**New Feature**: Use the built-in keybinding for instant cache clearing:
+### Low-Power / SSH Sessions
 
 ```bash
-# Press prefix + Q (default)
-prefix + Q
+set -g @powerkit_status_interval '15'
+set -g @powerkit_plugins 'datetime,hostname'
 ```
 
-**Features:**
-- Clears all plugin caches instantly
-- Immediate status bar refresh
-- XDG-compliant cache management
-- Configurable keybinding
-
-**Configuration:**
-```bash
-# Change cache clear keybinding (default: Q)
-set -g @theme_plugin_cache_clear_key 'R'   # Use prefix + R instead
-set -g @theme_plugin_cache_clear_key 'C'   # Use prefix + C instead
-```
-
-### Manual Cache Clearing
-
-#### Clear All Caches
+### Standard Desktop
 
 ```bash
-# Remove all cache files
-rm -rf ${XDG_CACHE_HOME:-$HOME/.cache}/tmux-tokyo-night/
-# Fallback for systems without XDG
-rm -rf /tmp/tmux-tokyo-night-cache/
+set -g @powerkit_status_interval '5'
+set -g @powerkit_plugins 'datetime,cpu,memory,git,battery'
 ```
 
-Caches will rebuild automatically.
-
-#### Clear Specific Plugin Cache
+### Developer Workstation
 
 ```bash
-# Clear CPU cache
-rm ${XDG_CACHE_HOME:-$HOME/.cache}/tmux-tokyo-night/cpu.cache
-
-# Clear weather cache  
-rm ${XDG_CACHE_HOME:-$HOME/.cache}/tmux-tokyo-night/weather.cache
+set -g @powerkit_status_interval '3'
+set -g @powerkit_plugins 'datetime,git,kubernetes,cloud,cpu,memory,disk'
 ```
 
-### Disable Caching (Not Recommended)
-
-Set cache TTL to 0 to disable caching:
+### Media / Streaming
 
 ```bash
-set -g @theme_plugin_cpu_cache_ttl 0
+set -g @powerkit_status_interval '2'
+set -g @powerkit_plugins 'datetime,nowplaying,volume,audiodevices,microphone,camera'
+set -g @powerkit_plugin_nowplaying_cache_ttl '1'
 ```
 
-**Warning**: This significantly increases CPU usage. Only do this for debugging.
+## Troubleshooting Performance
 
-## Best Practices
+### Status Bar Lag
 
-### 1. Start Conservative
-
-Begin with default cache values, increase if needed:
-
-```bash
-# Start with defaults
-set -g @theme_plugins 'datetime,battery,cpu,memory'
-
-# If CPU usage is high, increase TTL
-set -g @theme_plugin_cpu_cache_ttl 5
-set -g @theme_plugin_memory_cache_ttl 5
-```
-
-### 2. Match TTL to Update Needs
-
-| Data Type | Typical TTL |
-|-----------|-------------|
-| Real-time metrics | 1-2s |
-| Moderate updates | 5-10s |
-| Slow-changing data | 30-60s |
-| API calls | 300-900s |
-| Very expensive operations | 1800-3600s |
-
-### 3. Consider Battery Life
-
-On laptops, longer cache TTL extends battery life:
-
-```bash
-# Battery-optimized configuration
-set -g @theme_plugin_cpu_cache_ttl 10
-set -g @theme_plugin_memory_cache_ttl 10
-set -g @theme_plugin_network_cache_ttl 10
-set -g @theme_plugin_weather_cache_ttl 1800
-```
-
-### 4. Profile Your Workflow
-
-- **Actively developing?** Lower Git/Kubernetes/Cloud cache TTL
-- **Monitoring systems?** Lower CPU/Memory/Network cache TTL
-- **Audio production?** Lower AudioDevices/Volume cache TTL
-- **Casual use?** Use defaults or increase TTL
-
-### 5. Respect External APIs
-
-For plugins using external services (Weather, External IP):
-
-```bash
-# Be kind to free APIs
-set -g @theme_plugin_weather_cache_ttl 900      # 15 min minimum
-set -g @theme_plugin_external_ip_cache_ttl 300  # 5 min minimum
-```
-
-Excessive requests may result in rate limiting.
-
-## Troubleshooting
+1. Reduce number of plugins
+2. Increase cache TTLs
+3. Increase status interval
+4. Check for slow network plugins (weather, external_ip)
 
 ### High CPU Usage
 
-1. **Identify expensive plugins**:
-   ```bash
-   # Test each plugin
-time ~/.config/tmux/plugins/tmux-tokyo-night/src/plugin/weather.sh
-time ~/.config/tmux/plugins/tmux-tokyo-night/src/plugin/packages.sh
-   ```
-
-2. **Increase cache TTL** for slow plugins
-3. **Disable unused plugins**
-4. **Check external dependencies** (slow network, unresponsive APIs)
+1. Check if plugins are caching properly
+2. Increase status interval
+3. Disable expensive plugins (kubernetes connectivity check, etc.)
 
 ### Stale Data
 
-If data seems outdated:
-
-1. **Check cache TTL**: May be too high
-2. **Verify plugin works**: Test directly
-3. **Clear cache**: `rm -rf /tmp/tmux-tokyo-night-cache/`
-4. **Reload tmux**: `tmux source ~/.tmux.conf`
-
-### Cache Not Working
-
-1. **Check /tmp directory**: Ensure writable
-2. **Verify cache files created**:
-   ```bash
-   ls -la /tmp/tmux-tokyo-night-cache/
-   ```
-3. **Check timestamps**:
-   ```bash
-   stat /tmp/tmux-tokyo-night-cache/cpu.cache
-   ```
-
-## Advanced Configuration
-
-### Conditional Cache TTL
-
-Different TTL based on environment:
-
-```bash
-# In ~/.tmux.conf
-if-shell "[ $HOSTNAME = 'laptop' ]" \
-  "set -g @theme_plugin_cpu_cache_ttl 10" \
-  "set -g @theme_plugin_cpu_cache_ttl 2"
-```
-
-### Plugin-Specific Tuning
-
-Example optimized configuration:
-
-```bash
-# Real-time monitoring (1-2s)
-set -g @theme_plugin_cpu_cache_ttl 2
-set -g @theme_plugin_memory_cache_ttl 2
-set -g @theme_plugin_network_cache_ttl 2
-
-# Moderate updates (5-10s)
-set -g @theme_plugin_git_cache_ttl 5
-set -g @theme_plugin_kubernetes_cache_ttl 5
-set -g @theme_plugin_cloud_cache_ttl 5
-set -g @theme_plugin_audiodevices_cache_ttl 5
-set -g @theme_plugin_nowplaying_cache_ttl 5
-set -g @theme_plugin_battery_cache_ttl 10
-set -g @theme_plugin_disk_cache_ttl 10
-
-# Infrequent updates (60s+)
-set -g @theme_plugin_uptime_cache_ttl 60
-
-# External APIs (300-900s)
-set -g @theme_plugin_external_ip_cache_ttl 300
-set -g @theme_plugin_weather_cache_ttl 900
-
-# Very expensive (3600s)
-set -g @theme_plugin_packages_cache_ttl 1800
-```
-
-## Related
-
-- [Plugin System Overview](Plugin-System-Overview) - All available plugins
-- [Global Configuration](Global-Configuration) - Theme settings
-- [Quick Start](Quick-Start) - Getting started
+1. Reduce cache TTL for affected plugin
+2. Press `prefix + Q` to clear cache
+3. Check if plugin is erroring (falls back to cache)

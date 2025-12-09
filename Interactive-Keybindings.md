@@ -1,380 +1,258 @@
 # Interactive Keybindings
 
-Tokyo Night includes powerful interactive features accessible via keybindings.
+PowerKit includes several interactive features accessible via keybindings.
 
-## Built-in Interactive Features
+## Available Keybindings
 
-### Options Viewer
+| Keybinding | Feature | Plugin |
+|------------|---------|--------|
+| `prefix + ?` | Options viewer | Core |
+| `prefix + B` | Keybindings viewer | Core |
+| `prefix + Q` | Clear all caches | Core |
+| `prefix + J` | Audio input selector | audiodevices |
+| `prefix + O` | Audio output selector | audiodevices |
+| `prefix + m` | Microphone mute toggle | microphone |
+| `prefix + K` | Kubernetes context selector | kubernetes |
+| `prefix + N` | Kubernetes namespace selector | kubernetes |
 
-**Keybinding**: `prefix + ?`
+## Core Features
 
-Browse all available theme options and their current values.
+### Options Viewer (`prefix + ?`)
 
-```
-┌─ Tokyo Night Theme Options ──────────────────────┐
-│                                                   │
-│ @theme_variation              night              │
-│ @theme_plugins                datetime,battery   │
-│ @theme_status_position        bottom             │
-│ @theme_left_separator                           │
-│ @theme_right_separator                          │
-│ @theme_session_icon           auto               │
-│                                                   │
-│ [Plugin Options]                                 │
-│ @theme_plugin_datetime_format %b %d %H:%M       │
-│ @theme_plugin_battery_icon    󰁹                 │
-│                                                   │
-└───────────────────────────────────────────────────┘
-```
+Browse all available PowerKit options in a searchable popup:
 
-**Features:**
-- View all theme settings
-- See current plugin configuration
-- Check default values
-- Scrollable interface
+- Shows all `@powerkit_*` options
+- Displays current values
+- Filterable with fzf
 
-**Usage:**
-1. Press `prefix + ?`
-2. Scroll with arrow keys or Page Up/Down
-3. Press `q` to close
-
-### Keybindings Viewer
-
-**Keybinding**: `prefix + B`
-
-Browse all tmux keybindings (not just theme-specific).
-
-```
-┌─ Tmux Keybindings ───────────────────────────────┐
-│                                                   │
-│ prefix + c        Create new window              │
-│ prefix + ,        Rename window                  │
-│ prefix + &        Kill window                    │
-│ prefix + %        Split horizontally             │
-│ prefix + "        Split vertically               │
-│ prefix + ?        Options viewer                 │
-│ prefix + B        Keybindings viewer (this)      │
-│ prefix + K        Kubernetes context selector    │
-│ prefix + N        Kubernetes namespace selector  │
-│                                                   │
-└───────────────────────────────────────────────────┘
+**Configuration:**
+```bash
+set -g @powerkit_options_key '?'
+set -g @powerkit_options_width '80%'
+set -g @powerkit_options_height '80%'
 ```
 
-**Features:**
-- Complete keybinding reference
-- Searchable/scrollable
-- Includes custom and default bindings
-- Updates based on your configuration
+### Keybindings Viewer (`prefix + B`)
 
-**Usage:**
-1. Press `prefix + B`
-2. Scroll through bindings
-3. Press `q` to close
+View all tmux keybindings in a searchable popup:
 
-### Kubernetes Context Selector
+- Shows prefix and non-prefix bindings
+- Filterable with fzf
+- Color-coded by category
 
-**Keybinding**: `prefix + K`
-
-**Requires**: [Kubernetes plugin](Kubernetes) enabled and kubectl installed
-
-Interactive menu to switch kubectl contexts.
-
-```
-┌─ Select Kubernetes Context ──────────────────────┐
-│                                                   │
-│ > production                                     │
-│   staging                                        │
-│   development                                    │
-│   minikube                                       │
-│   docker-desktop                                 │
-│                                                   │
-└───────────────────────────────────────────────────┘
+**Configuration:**
+```bash
+set -g @powerkit_keybindings_key 'B'
+set -g @powerkit_keybindings_width '80%'
+set -g @powerkit_keybindings_height '80%'
 ```
 
-**Features:**
-- Lists all contexts from kubeconfig
-- Shows current context (highlighted)
-- Arrow key navigation
-- Enter to select, `q` to cancel
+### Cache Cleaner (`prefix + Q`)
 
-**Usage:**
-1. Press `prefix + K`
-2. Navigate with ↑/↓ arrows
-3. Press Enter to switch context
-4. Status bar updates automatically
+Instantly clear all plugin caches for a fresh status update:
 
-### Kubernetes Namespace Selector
+- Removes all cached data
+- Forces immediate refresh
+- Useful after system changes
 
-**Keybinding**: `prefix + N`
-
-**Requires**: [Kubernetes plugin](Kubernetes) enabled and kubectl installed
-
-Interactive menu to switch namespace in current context.
-
-```
-┌─ Select Kubernetes Namespace ────────────────────┐
-│                                                   │
-│ > default                                        │
-│   kube-system                                    │
-│   kube-public                                    │
-│   app                                            │
-│   monitoring                                     │
-│   logging                                        │
-│                                                   │
-└───────────────────────────────────────────────────┘
+**Configuration:**
+```bash
+set -g @powerkit_plugin_cache_clear_key 'Q'
 ```
 
-**Features:**
-- Lists all namespaces in current context
-- Shows current namespace (highlighted)
-- Arrow key navigation
-- Enter to select, `q` to cancel
+## Audio Device Selection
 
-**Usage:**
-1. Press `prefix + N`
-2. Navigate with ↑/↓ arrows
-3. Press Enter to switch namespace
-4. Status bar updates automatically
+### Input Device Selector (`prefix + J`)
 
-### Audio Input Device Selector
+Select audio input device (microphone):
 
-**Keybinding**: `prefix + I`
-
-**Requires**: [AudioDevices plugin](AudioDevices) enabled
-
-Interactive menu to select audio input devices (microphones).
-
-```
-┌─ Select Audio Input Device ──────────────────────┐
-│                                                   │
-│ > Fifine K658 Microphone                         │
-│   Built-in Microphone                            │
-│   USB Headset Mic                                │
-│   Bluetooth Mic                                  │
-│                                                   │
-└───────────────────────────────────────────────────┘
-```
-
-**Features:**
 - Lists all available input devices
-- Shows current device (highlighted)
-- Cross-platform support (PulseAudio/PipeWire/macOS)
-- Real-time device switching
+- Shows current selection
+- Instant switch on selection
 
-**Usage:**
-1. Press `prefix + I`
-2. Navigate with ↑/↓ arrows
-3. Press Enter to select device
-4. Status bar updates automatically
+**Requirements:**
+- Linux: `pactl` (PulseAudio)
+- macOS: `SwitchAudioSource`
 
-### Audio Output Device Selector
-
-**Keybinding**: `prefix + O`
-
-**Requires**: [AudioDevices plugin](AudioDevices) enabled
-
-Interactive menu to select audio output devices (speakers/headphones).
-
-```
-┌─ Select Audio Output Device ─────────────────────┐
-│                                                   │
-│ > DX3 Pro+ Headphones                            │
-│   Built-in Speakers                              │
-│   Bluetooth Headphones                           │
-│   HDMI Audio                                     │
-│                                                   │
-└───────────────────────────────────────────────────┘
+**Configuration:**
+```bash
+set -g @powerkit_plugin_audiodevices_input_key 'J'
 ```
 
-**Features:**
+### Output Device Selector (`prefix + O`)
+
+Select audio output device (speakers/headphones):
+
 - Lists all available output devices
-- Shows current device (highlighted)
-- Cross-platform support (PulseAudio/PipeWire/macOS)
-- Real-time device switching
-
-**Usage:**
-1. Press `prefix + O`
-2. Navigate with ↑/↓ arrows
-3. Press Enter to select device
-4. Status bar updates automatically
-
-### Microphone Mute Toggle
-
-**Keybinding**: `prefix + m`
-
-**Requires**: [Microphone plugin](Microphone) enabled, PulseAudio/PipeWire (Linux only)
-
-Quick toggle for microphone mute state with visual feedback.
-
-**Features:**
-- Instant mute/unmute toggle
-- Visual notification in tmux
-- Status bar updates automatically
-- Cross-platform support (Linux with PulseAudio/PipeWire)
-
-**Usage:**
-1. Press `prefix + m`
-2. Notification shows current state: "Microphone muted" or "Microphone unmuted"
-3. Status bar reflects mute status with different colors and icons
+- Shows current selection
+- Instant switch on selection
 
 **Configuration:**
 ```bash
-# Change keybinding (default: 'm')
-set -g @theme_plugin_microphone_mute_key 'u'
-
-# Disable mute toggle
-set -g @theme_plugin_microphone_mute_key ''
+set -g @powerkit_plugin_audiodevices_output_key 'O'
 ```
 
-### Cache Cleaner
+**Note:** Audio keybindings work even when `@powerkit_plugin_audiodevices_show 'off'`.
 
-**Keybinding**: `prefix + Q` (configurable)
+## Microphone Control
 
-Instantly clear all plugin caches for immediate refresh of all status bar information.
+### Mute Toggle (`prefix + m`)
 
-**Features:**
-- Clears all plugin caches simultaneously
-- Instant refresh of status bar data
-- Configurable keybinding via `@theme_plugin_cache_clear_key`
-- XDG-compliant cache management
-- No confirmation required (immediate action)
+Toggle microphone mute state:
+
+- Mutes/unmutes default input device
+- Visual feedback in status bar (if microphone plugin enabled)
+- Works system-wide
+
+**Requirements:**
+- Linux: `pactl` (PulseAudio)
 
 **Configuration:**
 ```bash
-# Change cache clear keybinding (default: Q)
-set -g @theme_plugin_cache_clear_key 'R'   # Use prefix + R instead
-set -g @theme_plugin_cache_clear_key 'C'   # Use prefix + C instead
+set -g @powerkit_plugin_microphone_mute_key 'm'
 ```
 
-**Usage:**
-1. Press `prefix + Q` (or your configured key)
-2. All caches cleared instantly
-3. Status bar refreshes with latest data
-4. Visual confirmation in status line (brief)
-## Default Tmux Keybindings
+## Kubernetes Navigation
 
-For reference, here are standard tmux keybindings (prefix = `Ctrl+b` by default):
+### Context Selector (`prefix + K`)
 
-### Windows
+Switch Kubernetes contexts:
 
-| Keybinding | Action |
-|------------|--------|
-| `prefix + c` | Create new window |
-| `prefix + ,` | Rename current window |
-| `prefix + &` | Kill current window |
-| `prefix + n` | Next window |
-| `prefix + p` | Previous window |
-| `prefix + 0-9` | Switch to window 0-9 |
-| `prefix + w` | List windows |
+- Lists all available contexts from kubeconfig
+- Shows current context
+- Instant switch on selection
 
-### Panes
+**Requirements:**
+- `kubectl` installed
+- Valid kubeconfig
 
-| Keybinding | Action |
-|------------|--------|
-| `prefix + %` | Split horizontally |
-| `prefix + "` | Split vertically |
-| `prefix + o` | Switch to next pane |
-| `prefix + ;` | Toggle last pane |
-| `prefix + x` | Kill current pane |
-| `prefix + z` | Toggle pane zoom |
-| `prefix + {` | Move pane left |
-| `prefix + }` | Move pane right |
-| `prefix + ↑↓←→` | Resize pane |
+**Configuration:**
+```bash
+set -g @powerkit_plugin_kubernetes_context_selector_key 'K'
+set -g @powerkit_plugin_kubernetes_context_selector_width '50%'
+set -g @powerkit_plugin_kubernetes_context_selector_height '50%'
+```
 
-### Sessions
+### Namespace Selector (`prefix + N`)
 
-| Keybinding | Action |
-|------------|--------|
-| `prefix + $` | Rename session |
-| `prefix + d` | Detach from session |
-| `prefix + (` | Previous session |
-| `prefix + )` | Next session |
-| `prefix + s` | List sessions |
+Switch Kubernetes namespaces:
 
-### Misc
+- Lists namespaces in current context
+- Shows current namespace
+- Requires cluster connectivity
 
-| Keybinding | Action |
-|------------|--------|
-| `prefix + ?` | List keybindings |
-| `prefix + :` | Command prompt |
-| `prefix + [` | Enter copy mode |
-| `prefix + ]` | Paste buffer |
-| `prefix + t` | Show clock |
+**Note:** Shows error message if cluster is unreachable.
 
-## Custom Keybindings
+**Configuration:**
+```bash
+set -g @powerkit_plugin_kubernetes_namespace_selector_key 'N'
+set -g @powerkit_plugin_kubernetes_namespace_selector_width '50%'
+set -g @powerkit_plugin_kubernetes_namespace_selector_height '50%'
+```
 
-### Add Your Own
+## Customizing Keybindings
 
-You can add custom keybindings in your `~/.tmux.conf`:
+### Changing Keys
+
+To change any keybinding, set the corresponding option:
 
 ```bash
-# Example: prefix + r to reload config
-bind r source-file ~/.tmux.conf \; display "Config reloaded!"
+# Change options viewer to 'h' instead of '?'
+set -g @powerkit_options_key 'h'
 
-# Example: prefix + h/l for window navigation
-bind h previous-window
-bind l next-window
-
-# Example: Vim-style pane navigation
-bind -n M-h select-pane -L
-bind -n M-l select-pane -R
-bind -n M-k select-pane -U
-bind -n M-j select-pane -D
+# Change kubernetes context to 'C-k' (Ctrl+k)
+set -g @powerkit_plugin_kubernetes_context_selector_key 'C-k'
 ```
 
-### Overriding Theme Keybindings
+### Disabling Keybindings
 
-Theme keybindings can be overridden:
+Set the key to empty string to disable:
 
 ```bash
-# Change options viewer keybinding
-unbind ?
-bind O run-shell "~/.tmux/plugins/tmux-tokyo-night/src/helpers/options_viewer.sh"
+# Disable options viewer keybinding
+set -g @powerkit_options_key ''
 
-# Change Kubernetes context selector
-unbind K
-bind k run-shell "~/.tmux/plugins/tmux-tokyo-night/src/helpers/k8s_context_selector.sh"
+# Disable microphone mute toggle
+set -g @powerkit_plugin_microphone_mute_key ''
 ```
 
-## Tips
+### Popup Dimensions
 
-1. **Learn gradually**: Start with basic bindings, add more as needed
-2. **Customize prefix**: Many users change prefix from `Ctrl+b` to `Ctrl+a`:
-   ```bash
-   unbind C-b
-   set -g prefix C-a
-   bind C-a send-prefix
-   ```
-3. **Mouse support**: Enable mouse for clicking/scrolling:
-   ```bash
-   set -g mouse on
-   ```
-4. **Cheat sheet**: Keep the keybindings viewer (`prefix + B`) handy
-5. **Muscle memory**: Use keybindings regularly to build muscle memory
+Adjust popup size for your terminal:
+
+```bash
+# Wider popups
+set -g @powerkit_options_width '90%'
+set -g @powerkit_options_height '90%'
+
+# Smaller kubernetes selectors
+set -g @powerkit_plugin_kubernetes_context_selector_width '40%'
+set -g @powerkit_plugin_kubernetes_context_selector_height '40%'
+```
+
+## Dependencies
+
+| Feature | Linux | macOS |
+|---------|-------|-------|
+| Options/Keybindings viewer | `fzf` | `fzf` |
+| Audio device selector | `pactl`, `fzf` | `SwitchAudioSource`, `fzf` |
+| Microphone mute | `pactl` | N/A |
+| Kubernetes selectors | `kubectl`, `fzf` | `kubectl`, `fzf` |
+
+### Installing fzf
+
+```bash
+# macOS
+brew install fzf
+
+# Ubuntu/Debian
+apt install fzf
+
+# Arch
+pacman -S fzf
+
+# Fedora
+dnf install fzf
+```
 
 ## Troubleshooting
 
-### Keybinding not working
+### Popup Not Appearing
 
-1. **Check prefix**: Ensure you're pressing prefix first
-2. **List bindings**: Use `tmux list-keys` to verify
-3. **Conflicts**: Check for conflicting bindings
-4. **Reload config**: `tmux source ~/.tmux.conf`
+1. Ensure tmux version supports `display-popup` (3.2+)
+2. Check if `fzf` is installed
+3. Verify keybinding isn't conflicting with another binding
 
-### Interactive viewers not showing
+### Audio Selector Not Working
 
-1. **Verify files exist**:
-   ```bash
-   ls ~/.tmux/plugins/tmux-tokyo-night/src/helpers/
-   ```
-2. **Check permissions**: Ensure scripts are executable
-3. **Test directly**:
-   ```bash
-   ~/.tmux/plugins/tmux-tokyo-night/src/helpers/options_viewer.sh
-   ```
+1. Check if required tool is installed (`pactl` or `SwitchAudioSource`)
+2. Verify audio service is running
+3. Check `prefix + ?` to see current key binding
 
-## Related
+### Kubernetes Selector Shows Error
 
-- [Kubernetes Plugin](Kubernetes) - K8s integration details
-- [Global Configuration](Global-Configuration) - Theme settings
-- [Quick Start](Quick-Start) - Basic setup
+1. Ensure `kubectl` is installed
+2. Check kubeconfig is valid: `kubectl config get-contexts`
+3. For namespace selector, verify cluster is reachable
+
+## Example Configuration
+
+```bash
+# Core keybindings
+set -g @powerkit_options_key '?'
+set -g @powerkit_keybindings_key 'B'
+set -g @powerkit_plugin_cache_clear_key 'Q'
+
+# Audio controls
+set -g @powerkit_plugin_audiodevices_input_key 'J'
+set -g @powerkit_plugin_audiodevices_output_key 'O'
+set -g @powerkit_plugin_microphone_mute_key 'm'
+
+# Kubernetes navigation
+set -g @powerkit_plugin_kubernetes_context_selector_key 'K'
+set -g @powerkit_plugin_kubernetes_namespace_selector_key 'N'
+
+# Popup sizes
+set -g @powerkit_options_width '80%'
+set -g @powerkit_options_height '80%'
+```

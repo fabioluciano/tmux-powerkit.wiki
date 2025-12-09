@@ -20,57 +20,57 @@ The volume plugin displays your system's current volume percentage with dynamic 
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `@theme_plugin_volume_icon` | `󰕾` | Default volume icon |
-| `@theme_plugin_volume_icon_muted` | `󰖁` | Icon when muted |
-| `@theme_plugin_volume_icon_low` | `󰕿` | Icon for low volume |
-| `@theme_plugin_volume_icon_medium` | `󰖀` | Icon for medium volume |
-| `@theme_plugin_volume_accent_color` | `blue7` | Default accent color |
-| `@theme_plugin_volume_accent_color_icon` | `blue0` | Default icon accent color |
-| `@theme_plugin_volume_muted_accent_color` | `red` | Color when muted |
-| `@theme_plugin_volume_muted_accent_color_icon` | `red1` | Icon color when muted |
-| `@theme_plugin_volume_cache_ttl` | `2` | Cache time in seconds |
-| `@theme_plugin_volume_low_threshold` | `30` | Below this = low icon (%) |
-| `@theme_plugin_volume_medium_threshold` | `70` | Below this = medium icon (%) |
+| `@powerkit_plugin_volume_icon` | `󰕾` | Default volume icon |
+| `@powerkit_plugin_volume_icon_muted` | `` | Icon when muted |
+| `@powerkit_plugin_volume_icon_low` | `󰕿` | Icon for low volume |
+| `@powerkit_plugin_volume_icon_medium` | `󰖀` | Icon for medium volume |
+| `@powerkit_plugin_volume_accent_color` | `secondary` | Default accent color |
+| `@powerkit_plugin_volume_accent_color_icon` | `active` | Default icon accent color |
+| `@powerkit_plugin_volume_muted_accent_color` | `error` | Color when muted |
+| `@powerkit_plugin_volume_muted_accent_color_icon` | `error-strong` | Icon color when muted |
+| `@powerkit_plugin_volume_cache_ttl` | `3` | Cache time in seconds |
+| `@powerkit_plugin_volume_low_threshold` | `30` | Below this = low icon (%) |
+| `@powerkit_plugin_volume_medium_threshold` | `70` | Below this = medium icon (%) |
 
 ## Configuration Examples
 
 ### Basic Setup
 
 ```bash
-set -g @theme_plugins 'volume'
+set -g @powerkit_plugins 'volume'
 ```
 
 ### Custom Icons
 
 ```bash
 # Use emoji icons
-set -g @theme_plugin_volume_icon '🔊'
-set -g @theme_plugin_volume_icon_muted '🔇'
-set -g @theme_plugin_volume_icon_low '🔈'
-set -g @theme_plugin_volume_icon_medium '🔉'
+set -g @powerkit_plugin_volume_icon '🔊'
+set -g @powerkit_plugin_volume_icon_muted '🔇'
+set -g @powerkit_plugin_volume_icon_low '🔈'
+set -g @powerkit_plugin_volume_icon_medium '🔉'
 ```
 
 ### Custom Thresholds
 
 ```bash
 # More sensitive thresholds
-set -g @theme_plugin_volume_low_threshold '20'
-set -g @theme_plugin_volume_medium_threshold '60'
+set -g @powerkit_plugin_volume_low_threshold '20'
+set -g @powerkit_plugin_volume_medium_threshold '60'
 ```
 
 ### Custom Colors
 
 ```bash
 # Green for normal, red for muted
-set -g @theme_plugin_volume_accent_color 'green'
-set -g @theme_plugin_volume_muted_accent_color 'red'
+set -g @powerkit_plugin_volume_accent_color 'success'
+set -g @powerkit_plugin_volume_muted_accent_color 'error'
 ```
 
 ### Fast Updates
 
 ```bash
 # Update every second for real-time feedback
-set -g @theme_plugin_volume_cache_ttl '1'
+set -g @powerkit_plugin_volume_cache_ttl '1'
 ```
 
 ## Status Bar Display Examples
@@ -102,8 +102,8 @@ The plugin uses configurable thresholds to determine which icon to display:
 | Volume Range | Default Icon | Threshold Setting |
 |--------------|--------------|-------------------|
 | 0% (Muted) | `󰖁` | Always when muted |
-| 1-30% | `󰕿` | `@theme_plugin_volume_low_threshold` |
-| 31-70% | `󰖀` | `@theme_plugin_volume_medium_threshold` |
+| 1-30% | `󰕿` | `@powerkit_plugin_volume_low_threshold` |
+| 31-70% | `󰖀` | `@powerkit_plugin_volume_medium_threshold` |
 | 71-100% | `󰕾` | Above medium threshold |
 
 ## System Requirements
@@ -153,7 +153,7 @@ sudo dnf install pulseaudio-utils
 
 2. **Test plugin directly**:
    ```bash
-   ~/.config/tmux/plugins/tmux-tokyo-night/src/plugin/volume.sh
+   ~/.config/tmux/plugins/tmux-powerkit/src/plugin/volume.sh
    ```
 
 ### Wrong Volume Displayed
@@ -176,7 +176,7 @@ sudo dnf install pulseaudio-utils
 
 Reduce cache TTL for faster updates:
 ```bash
-set -g @theme_plugin_volume_cache_ttl '1'
+set -g @powerkit_plugin_volume_cache_ttl '1'
 ```
 
 ### Icons Not Displaying
@@ -184,8 +184,8 @@ set -g @theme_plugin_volume_cache_ttl '1'
 Make sure your terminal supports the required font icons or use emoji alternatives:
 ```bash
 # Use emoji instead of Nerd Font icons
-set -g @theme_plugin_volume_icon '🔊'
-set -g @theme_plugin_volume_icon_muted '🔇'
+set -g @powerkit_plugin_volume_icon '🔊'
+set -g @powerkit_plugin_volume_icon_muted '🔇'
 ```
 
 ## Advanced Usage

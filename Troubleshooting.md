@@ -1,511 +1,356 @@
 # Troubleshooting
 
-Common issues and solutions for Tokyo Night theme.
+Common issues and solutions for PowerKit.
 
 ## Installation Issues
 
-### Theme not loading
+### Plugin Not Loading
 
-**Symptoms**: Tmux looks default, no Tokyo Night colors
+**Symptoms:** Status bar looks default, no PowerKit styling
 
-**Solutions**:
+**Solutions:**
 
-1. **Verify TPM installation**:
+1. Verify TPM is installed:
    ```bash
    ls ~/.tmux/plugins/tpm
    ```
-   If missing, install TPM first (see [Installation](Installation)).
 
-2. **Check tmux.conf syntax**:
+2. Check plugin is in tmux.conf:
    ```bash
-   # Ensure this is in ~/.tmux.conf
-   set -g @plugin 'fabioluciano/tmux-tokyo-night'
-   
-   # TPM must be at the end
-   run '~/.tmux/plugins/tpm/tpm'
+   grep 'powerkit' ~/.tmux.conf
    ```
 
-3. **Install plugins**:
-   Press `prefix + I` (capital i) to install plugins
+3. Install/update plugins:
+   - Press `prefix + I` to install
+   - Press `prefix + U` to update
 
-4. **Reload tmux**:
+4. Reload configuration:
    ```bash
    tmux source ~/.tmux.conf
    ```
 
-5. **Check installation**:
+### Icons Not Displaying
+
+**Symptoms:** Boxes, question marks, or garbled characters instead of icons
+
+**Solutions:**
+
+1. Install a [Nerd Font](https://www.nerdfonts.com/)
+2. Configure your terminal to use the Nerd Font
+3. Verify font is working:
    ```bash
-   ls ~/.tmux/plugins/tmux-tokyo-night
+   echo -e "\ue0b0 \ue0b2 \uf489"  # Should show powerline arrows
    ```
 
-### TPM error messages
+### Colors Wrong
 
-**Error**: `/opt/homebrew/opt/tpm/share/tpm/tpm returned 1`
+**Symptoms:** Wrong colors, no colors, or colors look washed out
 
-**Solution**: This is usually due to incorrect configuration. Ensure:
+**Solutions:**
 
-```bash
-# In ~/.tmux.conf, use the correct TPM path
-run '~/.tmux/plugins/tpm/tpm'
-
-# NOT these:
-# run '/opt/homebrew/opt/tpm/share/tpm/tpm'  # Wrong
-# run '/usr/share/tmux-plugin-manager/tpm'  # Wrong
-```
-
-**Error**: `Plugin 'fabioluciano/tmux-tokyo-night' not found`
-
-**Solution**:
-```bash
-# Check ~/.tmux.conf has correct plugin name
-set -g @plugin 'fabioluciano/tmux-tokyo-night'
-
-# Press prefix + I to install
-# Check for errors in tmux command prompt
-```
-
-## Display Issues
-
-### Colors look wrong
-
-**Symptoms**: Colors don't match Tokyo Night palette
-
-**Solutions**:
-
-1. **Check terminal color support**:
-   ```bash
-   echo $TERM
-   # Should be: tmux-256color or screen-256color
-   ```
-
-2. **Set correct TERM in tmux.conf**:
+1. Enable true color in tmux:
    ```bash
    set -g default-terminal "tmux-256color"
-   set -ga terminal-overrides ",*256col*:Tc"
+   set -ag terminal-overrides ",xterm-256color:RGB"
    ```
 
-3. **Verify terminal emulator** supports 256 colors:
-   - iTerm2: ✅ Full support
-   - Alacritty: ✅ Full support
-   - Kitty: ✅ Full support
-   - Terminal.app: ⚠️ Limited (use iTerm2 instead)
-   - Windows Terminal: ✅ Full support
-
-4. **Test colors**:
+2. Verify terminal supports true color:
    ```bash
-   # Run color test
-   for i in {0..255}; do
-     printf "\x1b[48;5;%sm%3d\e[0m " "$i" "$i"
-     if (( i == 15 )) || (( i > 15 )) && (( (i-15) % 6 == 0 )); then
-       printf "\n";
-     fi
-   done
+   echo $TERM
+   # Should be xterm-256color or similar
    ```
 
-### Powerline separators not showing
-
-**Symptoms**: Seeing �, , or boxes instead of  
-
-**Solutions**:
-
-1. **Install a Nerd Font**:
+3. Check theme is set correctly:
    ```bash
-   # macOS
-   brew tap homebrew/cask-fonts
-   brew install --cask font-hack-nerd-font
-   brew install --cask font-fira-code-nerd-font
-   brew install --cask font-jetbrains-mono-nerd-font
+   tmux show-option -gv @powerkit_theme
+   tmux show-option -gv @powerkit_theme_variant
    ```
 
-2. **Configure terminal to use Nerd Font**:
-   - iTerm2: Preferences → Profiles → Text → Font
-   - Alacritty: Edit `~/.config/alacritty/alacritty.yml`:
-     ```yaml
-     font:
-       normal:
-         family: "Hack Nerd Font"
-     ```
+## Theme Issues
 
-3. **Alternative**: Use simple separators:
+### Theme Not Applying
+
+**Symptoms:** Colors from wrong theme or default colors
+
+**Solutions:**
+
+1. Ensure both options are set:
    ```bash
-   set -g @theme_left_separator '|'
-   set -g @theme_right_separator '|'
+   set -g @powerkit_theme 'tokyo-night'
+   set -g @powerkit_theme_variant 'night'
    ```
 
-### Icons not displaying
+2. Check theme exists:
+   ```bash
+   ls ~/.tmux/plugins/tmux-powerkit/src/themes/
+   ```
 
-**Symptoms**: Seeing boxes or question marks instead of icons
+3. Verify variant exists for theme:
+   ```bash
+   ls ~/.tmux/plugins/tmux-powerkit/src/themes/tokyo-night/
+   # Should show: night.sh storm.sh moon.sh day.sh
+   ```
 
-**Solution**: Same as Powerline separators - install a Nerd Font.
+### Wrong Color After Migration
 
-**Verify Nerd Font**:
-```bash
-echo "    "
-# Should show actual icons, not boxes
-```
+**Symptoms:** Using old `@theme_*` options, colors not working
+
+**Solutions:**
+
+1. Update all options from `@theme_*` to `@powerkit_*`
+2. Update `@powerkit_theme_variant` to `@powerkit_theme_variant`
+3. See [Migration Guide](Migration-Guide) for complete mapping
 
 ## Plugin Issues
 
-### Plugin not showing
+### Plugin Not Showing
 
-**Symptoms**: Plugin enabled but not visible in status bar
+**Symptoms:** Plugin enabled but not visible in status bar
 
-**Troubleshooting steps**:
+**Solutions:**
 
-1. **Verify plugin is enabled**:
+1. Check plugin is in list:
    ```bash
-   tmux show-options -g | grep @theme_plugins
+   tmux show-option -gv @powerkit_plugins
    ```
 
-2. **Check plugin name spelling**:
+2. Verify plugin name is correct (no typos)
+
+3. Check if plugin has show condition:
    ```bash
-   # Correct
-   set -g @theme_plugins 'datetime,battery,cpu'
+   # Some plugins hide when inactive
+   set -g @powerkit_plugin_camera_show_when_inactive 'true'
+   set -g @powerkit_plugin_vpn_show_when_disconnected 'true'
+   ```
+
+4. Clear cache and reload:
+   - Press `prefix + Q`
+   - Reload: `tmux source ~/.tmux.conf`
+
+### Plugin Shows Error or Empty
+
+**Symptoms:** Plugin shows nothing or error text
+
+**Solutions:**
+
+1. Check dependencies are installed:
+   - `cpu/memory/disk`: Native (no deps)
+   - `git`: `git` command
+   - `kubernetes`: `kubectl`
+   - `weather`: Internet connection
+   - `wifi`: `nmcli` (Linux) or `airport` (macOS)
+   - `bluetooth`: `bluetoothctl` (Linux)
+   - `audiodevices`: `pactl` (Linux) or `SwitchAudioSource` (macOS)
+
+2. Run plugin manually to see errors:
+   ```bash
+   bash ~/.tmux/plugins/tmux-powerkit/src/plugin/wifi.sh
+   ```
+
+3. Check plugin-specific requirements in wiki documentation
+
+### Stale Plugin Data
+
+**Symptoms:** Plugin shows old data, doesn't update
+
+**Solutions:**
+
+1. Clear cache: `prefix + Q`
+
+2. Reduce cache TTL:
+   ```bash
+   set -g @powerkit_plugin_<name>_cache_ttl '5'
+   ```
+
+3. Check cache files:
+   ```bash
+   ls -la ~/.cache/tmux-powerkit/
+   ```
+
+## Keybinding Issues
+
+### Keybinding Not Working
+
+**Symptoms:** Pressing keybinding does nothing
+
+**Solutions:**
+
+1. Check keybinding is set:
+   ```bash
+   tmux show-option -gv @powerkit_options_key
+   ```
+
+2. Verify no conflict with other bindings:
+   ```bash
+   tmux list-keys | grep "your-key"
+   ```
+
+3. Check tmux version supports feature:
+   ```bash
+   tmux -V
+   # Popups require tmux 3.2+
+   ```
+
+4. Verify `fzf` is installed (required for selectors)
+
+### Popup Not Appearing
+
+**Symptoms:** Keybinding works but no popup
+
+**Solutions:**
+
+1. Upgrade tmux to 3.2+:
+   ```bash
+   tmux -V
+   ```
+
+2. Install fzf:
+   ```bash
+   # macOS
+   brew install fzf
    
-   # Wrong - typo in plugin name
-   set -g @theme_plugins 'datetime,batery,cpu'
+   # Ubuntu/Debian
+   apt install fzf
    ```
 
-3. **Test plugin directly**:
+3. Check popup dimensions aren't too large:
    ```bash
-   ~/.tmux/plugins/tmux-tokyo-night/src/plugin/battery.sh
-   # Should output battery info
+   set -g @powerkit_options_width '60%'
+   set -g @powerkit_options_height '60%'
    ```
-
-4. **Check conditional plugins**:
-   Some plugins hide automatically:
-   - **Battery**: Hidden on desktop (no battery)
-   - **WiFi**: Hidden when disconnected
-   - **VPN**: Hidden when not connected
-   - **Bluetooth**: Hidden when off
-   - **Git**: Hidden outside Git repos
-
-5. **Clear cache**:
-   ```bash
-   rm -rf /tmp/tmux-tokyo-night-cache/
-   tmux source ~/.tmux.conf
-   ```
-
-6. **Check dependencies**:
-   ```bash
-   # Example for Git plugin
-   which git
-   
-   # Example for Git plugin
-   git status
-   ```
-
-### Plugin showing incorrect data
-
-**Symptoms**: Plugin displays but shows wrong/stale information
-
-**Solutions**:
-
-1. **Reduce cache TTL**:
-   ```bash
-   set -g @theme_plugin_cpu_cache_ttl 1
-   ```
-
-2. **Clear cache**:
-   ```bash
-   rm -rf /tmp/tmux-tokyo-night-cache/
-   ```
-
-3. **Test plugin output**:
-   ```bash
-   # Test directly
-   ~/.tmux/plugins/tmux-tokyo-night/src/plugin/cpu.sh
-   
-   # Clear cache and test again
-   rm /tmp/tmux-tokyo-night-cache/cpu.cache
-   ~/.tmux/plugins/tmux-tokyo-night/src/plugin/cpu.sh
-   ```
-
-4. **Check system command**:
-   ```bash
-   # For CPU plugin
-   ps -A -o %cpu | awk '{s+=$1} END {print s}'
-   
-   # For Memory plugin
-   cat /proc/meminfo  # Linux
-   vm_stat  # macOS
-   ```
-
-### Weather plugin not working
-
-**Specific troubleshooting**:
-
-1. **Check internet connection**:
-   ```bash
-   curl wttr.in/London?format=3
-   ```
-
-2. **Verify location**:
-   ```bash
-   tmux show-options -g | grep weather_location
-   ```
-
-3. **Test API directly**:
-   ```bash
-   location="New York"
-   curl "wttr.in/${location}?format=3"
-   ```
-
-4. **Check firewall**: Some networks block wttr.in
 
 ## Performance Issues
 
-### High CPU usage
+### Status Bar Slow/Laggy
 
-**Symptoms**: tmux consuming significant CPU
+**Solutions:**
 
-**Solutions**:
-
-1. **Identify expensive plugins**:
+1. Reduce number of plugins
+2. Increase status interval:
    ```bash
-   # Time each plugin
-   time ~/.tmux/plugins/tmux-tokyo-night/src/plugin/cpu.sh
-   time ~/.tmux/plugins/tmux-tokyo-night/src/plugin/weather.sh
-   time ~/.tmux/plugins/tmux-tokyo-night/src/plugin/homebrew.sh
+   set -g @powerkit_status_interval '10'
+   ```
+3. Increase cache TTLs
+4. See [Performance & Caching](Performance-Caching)
+
+### High CPU Usage
+
+**Solutions:**
+
+1. Check which plugins are expensive:
+   ```bash
+   time ~/.tmux/plugins/tmux-powerkit/src/plugin/<name>.sh
    ```
 
-2. **Increase cache TTL**:
+2. Disable expensive features:
    ```bash
-   # Increase TTL for all plugins
-   set -g @theme_plugin_cpu_cache_ttl 5
-   set -g @theme_plugin_memory_cache_ttl 5
-   set -g @theme_plugin_network_cache_ttl 5
+   set -g @powerkit_plugin_kubernetes_display_mode 'connected'
+   set -g @powerkit_plugin_bluetooth_show_battery 'false'
    ```
 
-3. **Reduce status-interval**:
-   ```bash
-   # Default is 2 seconds, increase to 5
-   set -g status-interval 5
-   ```
+3. Increase cache TTLs
 
-4. **Disable unused plugins**:
-   ```bash
-   # Only enable what you need
-   set -g @theme_plugins 'datetime,battery,cpu'
-   ```
+## Platform-Specific Issues
 
-5. **Check for zombie processes**:
-   ```bash
-   ps aux | grep tmux
-   killall -9 tmux  # Nuclear option - closes all sessions
-   ```
+### Linux
 
-### Slow startup
-
-**Symptoms**: tmux takes long to start or reload
-
-**Solutions**:
-
-1. **Disable expensive plugins during startup**:
-   Weather and package manager plugins are slow on first run
-
-2. **Check plugin dependencies**:
-   Ensure all required commands are installed
-
-3. **Profile startup**:
-   ```bash
-   time tmux source ~/.tmux.conf
-   ```
-
-## Configuration Issues
-
-### Changes not applying
-
-**Symptoms**: Modified tmux.conf but nothing changed
-
-**Solutions**:
-
-1. **Reload configuration**:
-   ```bash
-   tmux source ~/.tmux.conf
-   ```
-   Or press: `prefix + :` then type `source ~/.tmux.conf`
-
-2. **Check for syntax errors**:
-   ```bash
-   tmux source ~/.tmux.conf
-   # Look for error messages
-   ```
-
-3. **Verify file location**:
-   ```bash
-   # Should exist
-   ls -la ~/.tmux.conf
-   
-   # Make sure you're editing the right file
-   echo $HOME/.tmux.conf
-   ```
-
-4. **Kill and restart tmux**:
-   ```bash
-   tmux kill-server
-   tmux
-   ```
-
-### Color customization not working
-
-**Symptoms**: Set custom colors but seeing defaults
-
-**Solution**: Ensure you're setting colors BEFORE loading the plugin:
-
+**WiFi not working:**
 ```bash
-# CORRECT order:
-set -g @theme_variation 'night'
-set -g @theme_plugin_cpu_accent_color 'red'
-set -g @plugin 'fabioluciano/tmux-tokyo-night'
-run '~/.tmux/plugins/tpm/tpm'
-
-# WRONG order:
-set -g @plugin 'fabioluciano/tmux-tokyo-night'
-run '~/.tmux/plugins/tpm/tpm'
-set -g @theme_plugin_cpu_accent_color 'red'  # Too late!
+# Install nmcli
+apt install network-manager
 ```
 
-## Interactive Features Issues
+**Audio not working:**
+```bash
+# Install PulseAudio tools
+apt install pulseaudio-utils
+```
 
-### Keybindings not working
+**Temperature not working:**
+```bash
+# Check sensors
+apt install lm-sensors
+sensors
+```
 
-**Symptoms**: `prefix + ?` or `prefix + K` doesn't work
+### macOS
 
-**Solutions**:
+**Audio device selector not working:**
+```bash
+# Install SwitchAudioSource
+brew install switchaudio-osx
+```
 
-1. **Check scripts exist**:
-   ```bash
-   ls ~/.tmux/plugins/tmux-tokyo-night/src/helpers/
-   ```
+**Microphone plugin not working:**
+- macOS has privacy restrictions that prevent reading microphone state
+- Plugin is disabled on macOS by design
 
-2. **Verify permissions**:
-   ```bash
-   chmod +x ~/.tmux/plugins/tmux-tokyo-night/src/helpers/*.sh
-   ```
+### WSL
 
-3. **Test directly**:
-   ```bash
-   ~/.tmux/plugins/tmux-tokyo-night/src/helpers/options_viewer.sh
-   ```
-
-4. **Check for conflicts**:
-   ```bash
-   tmux list-keys | grep ?
-   ```
-
-### Kubernetes selectors not working
-
-**Requirements**:
-- Kubernetes plugin enabled
-- kubectl installed and configured
-- Valid kubeconfig at ~/.kube/config
-
-**Solutions**:
-
-1. **Verify kubectl**:
-   ```bash
-   which kubectl
-   kubectl config view
-   ```
-
-2. **Test commands**:
-   ```bash
-   kubectl config get-contexts
-   kubectl get namespaces
-   ```
+**Many plugins don't work:**
+- WSL has limited access to Windows hardware
+- Use only supported plugins: datetime, cpu, memory, git, hostname
 
 ## Getting Help
 
-### Debugging Steps
+### Debug Information
 
-1. **Enable tmux verbose mode**:
-   ```bash
-   tmux -v
-   ```
+When reporting issues, include:
 
-2. **Check tmux version**:
-   ```bash
-   tmux -V
-   # Recommended: 3.0+
-   ```
+```bash
+# tmux version
+tmux -V
 
-3. **Verify plugin installation**:
-   ```bash
-   ls -la ~/.tmux/plugins/tmux-tokyo-night/
-   ```
+# Plugin version
+cd ~/.tmux/plugins/tmux-powerkit && git rev-parse HEAD
 
-4. **Check logs**:
-   ```bash
-   # Check for errors
-   tmux show-messages
-   ```
+# Current options
+tmux show-options -g | grep powerkit
 
-5. **Test with minimal config**:
-   Create `~/.tmux-test.conf`:
-   ```bash
-   set -g @plugin 'tmux-plugins/tpm'
-   set -g @plugin 'fabioluciano/tmux-tokyo-night'
-   set -g @theme_plugins 'datetime'
-   run '~/.tmux/plugins/tpm/tpm'
-   ```
-   
-   Test:
-   ```bash
-   tmux -f ~/.tmux-test.conf
-   ```
+# OS info
+uname -a
+```
 
 ### Reporting Issues
 
-When reporting bugs, include:
+1. Check existing issues: [GitHub Issues](https://github.com/fabioluciano/tmux-powerkit/issues)
+2. Include debug information above
+3. Describe steps to reproduce
+4. Include relevant tmux.conf configuration
 
-1. **tmux version**: `tmux -V`
-2. **OS and version**: `uname -a`
-3. **Terminal emulator**: (iTerm2, Alacritty, etc.)
-4. **Your tmux.conf**: Relevant sections
-5. **Error messages**: Exact output
-6. **Steps to reproduce**: What you did
-7. **Expected vs actual**: What should happen vs what happens
+## Quick Fixes
 
-**GitHub Issues**: https://github.com/fabioluciano/tmux-tokyo-night/issues
+### Reset Everything
 
-## Common Mistakes
-
-### ❌ TPM not at the end
 ```bash
+# Clear cache
+rm -rf ~/.cache/tmux-powerkit/
+
+# Kill tmux server
+tmux kill-server
+
+# Start fresh
+tmux
+```
+
+### Minimal Config Test
+
+Create a minimal config to isolate issues:
+
+```bash
+# ~/.tmux.conf.test
+set -g default-terminal "tmux-256color"
+
+set -g @powerkit_theme 'tokyo-night'
+set -g @powerkit_theme_variant 'night'
+set -g @powerkit_plugins 'datetime'
+
+set -g @plugin 'tmux-plugins/tpm'
+set -g @plugin 'fabioluciano/tmux-powerkit'
 run '~/.tmux/plugins/tpm/tpm'
-set -g @plugin 'fabioluciano/tmux-tokyo-night'  # Too late!
 ```
 
-### ✅ Correct order
 ```bash
-set -g @plugin 'fabioluciano/tmux-tokyo-night'
-run '~/.tmux/plugins/tpm/tpm'  # Always last
+# Test with minimal config
+tmux -f ~/.tmux.conf.test
 ```
-
-### ❌ Typo in plugin name
-```bash
-set -g @theme_plugins 'datetime,batery'  # "batery" typo
-```
-
-### ✅ Correct spelling
-```bash
-set -g @theme_plugins 'datetime,battery'
-```
-
-### ❌ Wrong quote style
-```bash
-set -g @theme_plugins "datetime,battery"  # Works but not recommended
-```
-
-### ✅ Single quotes
-```bash
-set -g @theme_plugins 'datetime,battery'
-```
-
-## Related
-
-- [Installation](Installation) - Setup guide
-- [Quick Start](Quick-Start) - Getting started
-- [Performance & Caching](Performance-Caching) - Optimize performance
-- [Plugin System Overview](Plugin-System-Overview) - All plugins

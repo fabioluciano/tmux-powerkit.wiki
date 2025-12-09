@@ -1,15 +1,51 @@
 # Global Configuration
 
-Configure the overall appearance and behavior of your Tokyo Night status bar.
+Configure the overall appearance and behavior of your PowerKit status bar.
 
-## Status Bar Layout
+## Core Options Reference
 
-### Plugin Selection
+| Option | Default | Description |
+|--------|---------|-------------|
+| `@powerkit_theme` | `tokyo-night` | Theme family |
+| `@powerkit_theme_variant` | `night` | Theme variant |
+| `@powerkit_plugins` | `datetime,hostname,git,battery,cpu,memory` | Active plugins (comma-separated) |
+| `@powerkit_transparent` | `false` | Enable transparent status bar |
+| `@powerkit_bar_layout` | `single` | Status bar layout |
+| `@powerkit_disable_plugins` | `0` | Disable all plugins |
+| `@powerkit_status_left_length` | `100` | Left status max length |
+| `@powerkit_status_right_length` | `1000` | Right status max length |
+| `@powerkit_left_separator` | `` | Left separator character |
+| `@powerkit_right_separator` | `` | Right separator character |
+| `@powerkit_left_separator_inverse` | `` | Inverse left separator |
+| `@powerkit_right_separator_inverse` | `` | Inverse right separator |
+| `@powerkit_session_icon` | `auto` | Session icon (or `auto` for OS detection) |
+| `@powerkit_active_window_icon` | `` | Active window icon |
+| `@powerkit_inactive_window_icon` | `` | Inactive window icon |
+| `@powerkit_zoomed_window_icon` | `` | Zoomed window icon |
+| `@powerkit_pane_synchronized_icon` | `✵` | Synchronized panes icon |
+
+## Theme Selection
+
+### Theme and Variant
+
+### Theme and Variant
+
+```bash
+# Theme family (tokyo-night, kiribyte)
+set -g @powerkit_theme 'tokyo-night'
+
+# Theme variant (night, storm, moon, day for tokyo-night; dark for kiribyte)
+set -g @powerkit_theme_variant 'night'
+```
+
+See [Theme Variations](Theme-Variations) for all available themes.
+
+## Plugin Selection
 
 Choose which plugins to display (comma-separated list):
 
 ```bash
-set -g @theme_plugins 'datetime,weather,battery,cpu,memory'
+set -g @powerkit_plugins 'datetime,weather,battery,cpu,memory'
 ```
 
 **Tips:**
@@ -19,49 +55,54 @@ set -g @theme_plugins 'datetime,weather,battery,cpu,memory'
 
 See [Plugin System Overview](Plugin-System-Overview) for all available plugins.
 
-### Status Bar Position
+## Transparency
 
-Control status bar placement and visibility:
+Enable transparent status bar for a floating look:
 
 ```bash
-# Show/hide status bar (on, off, 2, 3, 4, 5)
-set -g @theme_status 'on'
-
-# Status bar position (top, bottom)
-set -g @theme_status_position 'bottom'
-
-# Status bar alignment (left, centre, right)
-set -g @theme_status_justify 'left'
+set -g @powerkit_transparent 'true'
 ```
+
+When enabled:
+- Status bar background becomes transparent
+- Inverse separators are used between plugins
+- Plugins appear to float on your terminal background
 
 ## Separators
 
 Customize the separator characters between status elements.
 
-### Left Separator
+### Available Separators
 
 ```bash
 # Powerline style (default)
-set -g @theme_left_separator ''
+set -g @powerkit_left_separator ''
+set -g @powerkit_right_separator ''
 
-# Alternative styles
-set -g @theme_left_separator ''  # Rounded
-set -g @theme_left_separator ''  # Arrow
-set -g @theme_left_separator '|'   # Simple pipe
-set -g @theme_left_separator ''    # No separator
+# Rounded
+set -g @powerkit_left_separator ''
+set -g @powerkit_right_separator ''
+
+# Arrow
+set -g @powerkit_left_separator ''
+set -g @powerkit_right_separator ''
+
+# Simple pipe
+set -g @powerkit_left_separator '|'
+set -g @powerkit_right_separator '|'
+
+# No separator
+set -g @powerkit_left_separator ''
+set -g @powerkit_right_separator ''
 ```
 
-### Right Separator
+### Inverse Separators
+
+Used in transparent mode for proper visual appearance:
 
 ```bash
-# Powerline style (default)
-set -g @theme_right_separator ''
-
-# Alternative styles
-set -g @theme_right_separator ''  # Rounded
-set -g @theme_right_separator ''  # Arrow
-set -g @theme_right_separator '|'   # Simple pipe
-set -g @theme_right_separator ''    # No separator
+set -g @powerkit_left_separator_inverse ''
+set -g @powerkit_right_separator_inverse ''
 ```
 
 **Note:** Powerline separators require a [Nerd Font](https://www.nerdfonts.com/) to display correctly.
@@ -74,17 +115,16 @@ The session icon appears in the left status bar:
 
 ```bash
 # Auto-detect OS icon (default)
-set -g @theme_session_icon 'auto'
+set -g @powerkit_session_icon 'auto'
 
 # Manual icons
-set -g @theme_session_icon ''  # macOS
-set -g @theme_session_icon ''  # Linux
-set -g @theme_session_icon ''  # Windows
-set -g @theme_session_icon ''  # Custom
+set -g @powerkit_session_icon ''  # macOS
+set -g @powerkit_session_icon ''  # Linux
+set -g @powerkit_session_icon ''  # Custom
 ```
 
 **Auto-detection** (recommended):
-When set to `auto`, the theme detects your OS and shows the appropriate icon:
+When set to `auto`, PowerKit detects your OS and shows the appropriate icon:
 - macOS: 
 - Ubuntu: 
 - Debian: 
@@ -93,18 +133,32 @@ When set to `auto`, the theme detects your OS and shows the appropriate icon:
 - CentOS: 
 - Generic Linux: 
 
-The detected icon is cached for 24 hours for performance.
+## Window Configuration
 
-### Window Status
-
-Configure how windows are displayed:
+### Window Icons
 
 ```bash
-# Current window format
-set -g @theme_window_status_current_format '#I #W'
+# Active window icon
+set -g @powerkit_active_window_icon ''
 
-# Inactive window format
-set -g @theme_window_status_format '#I #W'
+# Inactive window icon  
+set -g @powerkit_inactive_window_icon ''
+
+# Zoomed window icon
+set -g @powerkit_zoomed_window_icon ''
+
+# Synchronized panes icon
+set -g @powerkit_pane_synchronized_icon '✵'
+```
+
+### Window Titles
+
+```bash
+# Active window title format
+set -g @powerkit_active_window_title '#W '
+
+# Inactive window title format
+set -g @powerkit_inactive_window_title '#W '
 ```
 
 **Format placeholders:**
@@ -112,117 +166,121 @@ set -g @theme_window_status_format '#I #W'
 - `#W` - Window name
 - `#F` - Window flags (*, -, Z)
 
-## Date & Time Format
+### Window Colors
 
-### Left Status (Session info)
-
-```bash
-# Default: shows session name and window info
-set -g @theme_status_left '#S'
-
-# Custom format with icons
-set -g @theme_status_left ' #S  #I:#W'
-```
-
-### Right Status (Plugins)
-
-The right status is automatically built from enabled plugins, but you can override:
+Using semantic color names:
 
 ```bash
-# Manual override (not recommended)
-set -g @theme_status_right 'Custom status here'
+# Active window number background
+set -g @powerkit_active_window_number_bg 'accent'
+
+# Active window content background
+set -g @powerkit_active_window_content_bg 'primary'
+
+# Inactive window number background
+set -g @powerkit_inactive_window_number_bg 'border-subtle'
+
+# Inactive window content background
+set -g @powerkit_inactive_window_content_bg 'border'
 ```
 
-**Recommendation:** Use `@theme_plugins` instead for proper plugin integration.
+### Window Styles
 
-## Length Limits
+```bash
+# Style for windows with activity
+set -g @powerkit_window_with_activity_style 'italics'
+
+# Bell style
+set -g @powerkit_status_bell_style 'bold'
+```
+
+## Pane Borders
+
+```bash
+# Active pane border color
+set -g @powerkit_active_pane_border_style 'border-strong'
+
+# Inactive pane border color
+set -g @powerkit_inactive_pane_border_style 'surface'
+```
+
+## Status Bar Lengths
 
 Control the maximum length of status sections:
 
 ```bash
 # Left status max length
-set -g @theme_status_left_length 100
+set -g @powerkit_status_left_length '100'
 
 # Right status max length  
-set -g @theme_status_right_length 100
+set -g @powerkit_status_right_length '1000'
 ```
 
 Increase if your status gets truncated with many plugins.
 
-## Display Settings
+Lower values = more responsive but higher CPU usage.
 
-### Intervals
+## Helper Keybindings
 
-Update frequency for the entire status bar:
+### Options Viewer
 
 ```bash
-# Update interval in seconds (default: 2)
-set -g @theme_status_interval 2
+# Key to open options viewer (prefix + key)
+set -g @powerkit_options_key '?'
+set -g @powerkit_options_width '80%'
+set -g @powerkit_options_height '80%'
 ```
 
-**Note:** Individual plugins have their own cache TTLs for performance. This controls the tmux refresh rate.
-
-### Cache Management
-
-Configure the interactive cache clearing system:
+### Keybindings Viewer
 
 ```bash
-# Cache clear keybinding (default: Q)
-set -g @theme_plugin_cache_clear_key 'Q'
-
-# Alternative keybindings
-set -g @theme_plugin_cache_clear_key 'R'  # prefix + R
-set -g @theme_plugin_cache_clear_key 'C'  # prefix + C
+# Key to open keybindings viewer
+set -g @powerkit_keybindings_key 'B'
+set -g @powerkit_keybindings_width '80%'
+set -g @powerkit_keybindings_height '80%'
 ```
 
-**Usage:** Press `prefix + Q` (or your configured key) to instantly clear all plugin caches and refresh the status bar.
-
-### Visual Style
+### Cache Clear
 
 ```bash
-# Enable/disable activity monitoring
-set -g @theme_monitor_activity on
-
-# Bell action
-set -g @theme_bell_action any
-
-# Visual bell
-set -g @theme_visual_bell off
+# Key to clear all plugin caches
+set -g @powerkit_plugin_cache_clear_key 'Q'
 ```
 
 ## Complete Example
 
-A full configuration example:
-
 ```bash
-# Theme variation
-set -g @theme_variation 'night'
+# ~/.tmux.conf
 
-# Status bar
-set -g @theme_status 'on'
-set -g @theme_status_position 'bottom'
-set -g @theme_status_justify 'left'
+# Theme
+set -g @powerkit_theme 'tokyo-night'
+set -g @powerkit_theme_variant 'night'
 
-# Separators
-set -g @theme_left_separator ''
-set -g @theme_right_separator ''
-
-# Session
-set -g @theme_session_icon 'auto'
+# Transparency
+set -g @powerkit_transparent 'false'
 
 # Plugins
-set -g @theme_plugins 'datetime,weather,battery,cpu,memory,git'
+set -g @powerkit_plugins 'datetime,git,kubernetes,cpu,memory,battery'
 
-# Updates
-set -g @theme_status_interval 2
+# Session
+set -g @powerkit_session_icon 'auto'
 
-# TPM
+# Separators
+set -g @powerkit_left_separator ''
+set -g @powerkit_right_separator ''
+
+# Status lengths
+set -g @powerkit_status_left_length '100'
+set -g @powerkit_status_right_length '1000'
+
+# Load TPM
+set -g @plugin 'tmux-plugins/tpm'
+set -g @plugin 'fabioluciano/tmux-powerkit'
 run '~/.tmux/plugins/tpm/tpm'
 ```
 
-## Related
+## Next Steps
 
-- [Plugin System Overview](Plugin-System-Overview) - Available plugins and their options
+- [Plugin System Overview](Plugin-System-Overview) - Configure individual plugins
 - [Custom Colors & Theming](Custom-Colors-Theming) - Advanced color customization
-- [Performance & Caching](Performance-Caching) - Optimize update intervals
-- [Quick Start](Quick-Start) - Basic setup examples
+- [Interactive Keybindings](Interactive-Keybindings) - Learn about interactive features

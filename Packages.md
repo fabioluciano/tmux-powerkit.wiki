@@ -31,53 +31,53 @@ The packages plugin is a unified package manager monitor that automatically dete
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `@theme_plugin_packages_icon` | `📦` | Icon for package display |
-| `@theme_plugin_packages_accent_color` | `yellow` | Default accent color |
-| `@theme_plugin_packages_accent_color_icon` | `yellow1` | Default icon accent color |
-| `@theme_plugin_packages_backend` | `auto` | Preferred backend (`auto`, `brew`, `yay`, `apt`, `dnf`, `pacman`) |
-| `@theme_plugin_packages_brew_options` | `` | Additional options for brew command |
-| `@theme_plugin_packages_cache_ttl` | `1800` | Cache time in seconds (30 minutes) |
+| `@powerkit_plugin_packages_icon` | `` | Icon for package display |
+| `@powerkit_plugin_packages_accent_color` | `secondary` | Default accent color |
+| `@powerkit_plugin_packages_accent_color_icon` | `active` | Default icon accent color |
+| `@powerkit_plugin_packages_backend` | `auto` | Preferred backend (`auto`, `brew`, `yay`, `apt`, `dnf`, `pacman`) |
+| `@powerkit_plugin_packages_brew_options` | `--greedy` | Additional options for brew command |
+| `@powerkit_plugin_packages_cache_ttl` | `3600` | Cache time in seconds (1 hour) |
 
 ## Configuration Examples
 
 ### Basic Setup
 
 ```bash
-set -g @theme_plugins 'packages'
+set -g @powerkit_plugins 'packages'
 ```
 
 ### Force Specific Backend
 
 ```bash
 # Force Homebrew even if other managers are present
-set -g @theme_plugin_packages_backend 'brew'
+set -g @powerkit_plugin_packages_backend 'brew'
 
 # Force yay on Arch systems
-set -g @theme_plugin_packages_backend 'yay'
+set -g @powerkit_plugin_packages_backend 'yay'
 ```
 
 ### Custom Icon and Colors
 
 ```bash
 # Custom package icon
-set -g @theme_plugin_packages_icon '⬆️'
+set -g @powerkit_plugin_packages_icon '⬆️'
 
 # Orange theme for updates
-set -g @theme_plugin_packages_accent_color 'orange'
+set -g @powerkit_plugin_packages_accent_color 'warning-strong'
 ```
 
 ### Brew-Specific Options
 
 ```bash
 # Include cask updates for Homebrew
-set -g @theme_plugin_packages_brew_options '--greedy'
+set -g @powerkit_plugin_packages_brew_options '--greedy'
 ```
 
 ### Faster Updates
 
 ```bash
 # Check for updates every 10 minutes instead of 30
-set -g @theme_plugin_packages_cache_ttl '600'
+set -g @powerkit_plugin_packages_cache_ttl '600'
 ```
 
 ## Status Bar Display Examples
@@ -147,12 +147,12 @@ sudo pacman -S yay
 
 2. **Test plugin directly**:
    ```bash
-   ~/.config/tmux/plugins/tmux-tokyo-night/src/plugin/packages.sh
+   ~/.config/tmux/plugins/tmux-powerkit/src/plugin/packages.sh
    ```
 
 3. **Force specific backend**:
    ```bash
-   set -g @theme_plugin_packages_backend 'brew'
+   set -g @powerkit_plugin_packages_backend 'brew'
    ```
 
 ### Updates Not Detected
@@ -175,7 +175,7 @@ sudo pacman -S yay
 2. **Check cache timing**:
    ```bash
    # Reduce cache TTL for faster updates
-   set -g @theme_plugin_packages_cache_ttl '300'  # 5 minutes
+   set -g @powerkit_plugin_packages_cache_ttl '300'  # 5 minutes
    ```
 
 ### Wrong Package Manager Used
@@ -183,10 +183,10 @@ sudo pacman -S yay
 Force the correct backend:
 ```bash
 # If you prefer yay over pacman on Arch
-set -g @theme_plugin_packages_backend 'yay'
+set -g @powerkit_plugin_packages_backend 'yay'
 
 # If you want to use APT instead of other managers
-set -g @theme_plugin_packages_backend 'apt'
+set -g @powerkit_plugin_packages_backend 'apt'
 ```
 
 ## Advanced Usage

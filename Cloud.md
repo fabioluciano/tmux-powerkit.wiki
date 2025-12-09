@@ -15,20 +15,22 @@ Display current cloud provider context (AWS, GCP, Azure) to prevent deploying to
 
 ### Basic Options
 
-| Option | Description | Default |
-|--------|-------------|---------|
-| `@theme_plugin_cloud_icon` | Default cloud icon | ☁️ |
-| `@theme_plugin_cloud_icon_aws` | AWS-specific icon |  |
-| `@theme_plugin_cloud_icon_gcp` | GCP-specific icon | 󱇶 |
-| `@theme_plugin_cloud_icon_azure` | Azure-specific icon | 󰠅 |
-| `@theme_plugin_cloud_icon_multi` | Multiple providers icon | ☁️ |
-| `@theme_plugin_cloud_color` | Color for cloud text | `#7aa2f7` |
+| Option | Default | Description |
+|--------|---------|-------------|
+| `@powerkit_plugin_cloud_icon` | `` | Default cloud icon |
+| `@powerkit_plugin_cloud_icon_aws` | `` | AWS-specific icon |
+| `@powerkit_plugin_cloud_icon_gcp` | `` | GCP-specific icon |
+| `@powerkit_plugin_cloud_icon_azure` | `` | Azure-specific icon |
+| `@powerkit_plugin_cloud_icon_multi` | `☁️` | Multiple providers icon |
+| `@powerkit_plugin_cloud_accent_color` | `secondary` | Default accent color |
+| `@powerkit_plugin_cloud_accent_color_icon` | `active` | Default icon accent color |
+| `@powerkit_plugin_cloud_prod_accent_color` | `error` | Production warning accent color |
 
 ### Provider Selection
 
 | Option | Description | Default |
 |--------|-------------|---------|
-| `@theme_plugin_cloud_providers` | Which providers to check | `all` |
+| `@powerkit_plugin_cloud_providers` | Which providers to check | `all` |
 
 **Provider Values:**
 - `all` - Check all providers (default)
@@ -41,11 +43,11 @@ Display current cloud provider context (AWS, GCP, Azure) to prevent deploying to
 
 | Option | Description | Default |
 |--------|-------------|---------|
-| `@theme_plugin_cloud_format` | Display format | `short` |
-| `@theme_plugin_cloud_show_account` | Show account/project ID | `false` |
-| `@theme_plugin_cloud_show_region` | Show region | `true` |
-| `@theme_plugin_cloud_max_length` | Maximum display length | `40` |
-| `@theme_plugin_cloud_separator` | Separator between providers | ` \| ` |
+| `@powerkit_plugin_cloud_format` | Display format | `short` |
+| `@powerkit_plugin_cloud_show_account` | Show account/project ID | `false` |
+| `@powerkit_plugin_cloud_show_region` | Show region | `true` |
+| `@powerkit_plugin_cloud_max_length` | Maximum display length | `40` |
+| `@powerkit_plugin_cloud_separator` | Separator between providers | ` \| ` |
 
 **Format Values:**
 - `short` - Clean format without provider prefix (e.g., `my-profile@us-east-1`)
@@ -56,22 +58,21 @@ Display current cloud provider context (AWS, GCP, Azure) to prevent deploying to
 
 | Option | Description | Default |
 |--------|-------------|---------|
-| `@theme_plugin_cloud_warn_on_prod` | Highlight production environments | `true` |
-| `@theme_plugin_cloud_prod_keywords` | Keywords to detect production | `prod,production,prd` |
-| `@theme_plugin_cloud_prod_accent_color` | Color for production warning | `red` |
+| `@powerkit_plugin_cloud_warn_on_prod` | Highlight production environments | `true` |
+| `@powerkit_plugin_cloud_prod_keywords` | Keywords to detect production | `prod,production,prd` |
 
 ### Advanced Options
 
-| Option | Description | Default |
-|--------|-------------|---------|
-| `@theme_plugin_cloud_cache_ttl` | Cache duration in seconds | `30` |
+| Option | Default | Description |
+|--------|---------|-------------|
+| `@powerkit_plugin_cloud_cache_ttl` | `60` | Cache duration in seconds |
 
 ## Examples
 
 ### Basic Usage - All Providers
 
 ```tmux
-set -g @theme_plugins "cloud"
+set -g @powerkit_plugins "cloud"
 ```
 
 Shows all detected cloud contexts:
@@ -82,10 +83,10 @@ Shows all detected cloud contexts:
 ### AWS Only with Full Details
 
 ```tmux
-set -g @theme_plugins "cloud"
-set -g @theme_plugin_cloud_providers "aws"
-set -g @theme_plugin_cloud_format "full"
-set -g @theme_plugin_cloud_show_account "true"
+set -g @powerkit_plugins "cloud"
+set -g @powerkit_plugin_cloud_providers "aws"
+set -g @powerkit_plugin_cloud_format "full"
+set -g @powerkit_plugin_cloud_show_account "true"
 ```
 
 Shows: `aws:my-profile@us-west-2:1234***`
@@ -93,9 +94,9 @@ Shows: `aws:my-profile@us-west-2:1234***`
 ### Production Warning (Recommended)
 
 ```tmux
-set -g @theme_plugins "cloud"
-set -g @theme_plugin_cloud_warn_on_prod "true"
-set -g @theme_plugin_cloud_prod_keywords "prod,production,live,prd"
+set -g @powerkit_plugins "cloud"
+set -g @powerkit_plugin_cloud_warn_on_prod "true"
+set -g @powerkit_plugin_cloud_prod_keywords "prod,production,live,prd"
 ```
 
 **Highlights in red** when any of these keywords appear in:
@@ -107,8 +108,8 @@ set -g @theme_plugin_cloud_prod_keywords "prod,production,live,prd"
 ### Compact Icon-Only Mode
 
 ```tmux
-set -g @theme_plugins "cloud"
-set -g @theme_plugin_cloud_format "icon-only"
+set -g @powerkit_plugins "cloud"
+set -g @powerkit_plugin_cloud_format "icon-only"
 ```
 
 Shows only the provider icon (AWS: , GCP: 󱇶, Azure: 󰠅)
@@ -116,11 +117,11 @@ Shows only the provider icon (AWS: , GCP: 󱇶, Azure: 󰠅)
 ### Multiple Providers with Custom Icons
 
 ```tmux
-set -g @theme_plugins "cloud"
-set -g @theme_plugin_cloud_providers "aws,gcp"
-set -g @theme_plugin_cloud_icon_aws "🔶"
-set -g @theme_plugin_cloud_icon_gcp "🔷"
-set -g @theme_plugin_cloud_separator " • "
+set -g @powerkit_plugins "cloud"
+set -g @powerkit_plugin_cloud_providers "aws,gcp"
+set -g @powerkit_plugin_cloud_icon_aws "🔶"
+set -g @powerkit_plugin_cloud_icon_gcp "🔷"
+set -g @powerkit_plugin_cloud_separator " • "
 ```
 
 ## Cloud Provider Detection
@@ -201,9 +202,9 @@ Works on all platforms (Linux, macOS, WSL) as it reads from:
 ### 1. Prevent Production Accidents
 
 ```tmux
-set -g @theme_plugins "cloud"
-set -g @theme_plugin_cloud_warn_on_prod "true"
-set -g @theme_plugin_cloud_prod_accent_color "red"
+set -g @powerkit_plugins "cloud"
+set -g @powerkit_plugin_cloud_warn_on_prod "true"
+set -g @powerkit_plugin_cloud_prod_accent_color "red"
 ```
 
 Visual warning when working with production environments.
@@ -211,9 +212,9 @@ Visual warning when working with production environments.
 ### 2. Multi-Account Workflows
 
 ```tmux
-set -g @theme_plugins "cloud"
-set -g @theme_plugin_cloud_providers "aws"
-set -g @theme_plugin_cloud_show_account "true"
+set -g @powerkit_plugins "cloud"
+set -g @powerkit_plugin_cloud_providers "aws"
+set -g @powerkit_plugin_cloud_show_account "true"
 ```
 
 Always know which AWS account you're operating in.
@@ -221,9 +222,9 @@ Always know which AWS account you're operating in.
 ### 3. Multi-Cloud DevOps
 
 ```tmux
-set -g @theme_plugins "cloud"
-set -g @theme_plugin_cloud_providers "all"
-set -g @theme_plugin_cloud_separator " | "
+set -g @powerkit_plugins "cloud"
+set -g @powerkit_plugin_cloud_providers "all"
+set -g @powerkit_plugin_cloud_separator " | "
 ```
 
 See all active cloud contexts at once: `aws-prod@us-east-1 | my-gcp-project@us-central1`
@@ -231,8 +232,8 @@ See all active cloud contexts at once: `aws-prod@us-east-1 | my-gcp-project@us-c
 ### 4. Kubernetes + Cloud Context
 
 ```tmux
-set -g @theme_plugins "kubernetes,cloud"
-set -g @theme_plugin_cloud_providers "gcp,aws"
+set -g @powerkit_plugins "kubernetes,cloud"
+set -g @powerkit_plugin_cloud_providers "gcp,aws"
 ```
 
 Pair with Kubernetes plugin to see both K8s cluster and cloud account.
@@ -285,7 +286,7 @@ export AZURE_SUBSCRIPTION_ID=xxx-xxx-xxx
 Check your keyword configuration:
 
 ```tmux
-set -g @theme_plugin_cloud_prod_keywords "prod,production,prd,live"
+set -g @powerkit_plugin_cloud_prod_keywords "prod,production,prd,live"
 ```
 
 Keywords are **case-insensitive** and match anywhere in:
@@ -301,7 +302,7 @@ Account ID requires:
 3. Network access to AWS STS
 
 ```tmux
-set -g @theme_plugin_cloud_show_account "true"
+set -g @powerkit_plugin_cloud_show_account "true"
 ```
 
 Test manually:
@@ -319,7 +320,7 @@ aws sts get-caller-identity
 
 1. **Always enable production warnings:**
    ```tmux
-   set -g @theme_plugin_cloud_warn_on_prod "true"
+   set -g @powerkit_plugin_cloud_warn_on_prod "true"
    ```
 
 2. **Use clear naming conventions:**
@@ -329,7 +330,7 @@ aws sts get-caller-identity
 
 3. **Combine with other context plugins:**
    ```tmux
-   set -g @theme_plugins "cloud,kubernetes,git"
+   set -g @powerkit_plugins "cloud,kubernetes,git"
    ```
 
 4. **Review your configuration:**

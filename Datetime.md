@@ -10,13 +10,13 @@ The datetime plugin shows the current date and time using either predefined form
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `@theme_plugin_datetime_icon` | `󰥔` | Default icon |
-| `@theme_plugin_datetime_accent_color` | `blue7` | Default accent color |
-| `@theme_plugin_datetime_accent_color_icon` | `blue0` | Default icon accent color |
-| `@theme_plugin_datetime_format` | `datetime` | Predefined format or custom strftime |
-| `@theme_plugin_datetime_timezone` | - | Secondary timezone (e.g., `America/New_York`) |
-| `@theme_plugin_datetime_show_week` | `false` | Show week number |
-| `@theme_plugin_datetime_separator` | ` ` (space) | Separator between elements |
+| `@powerkit_plugin_datetime_icon` | `` | Default icon |
+| `@powerkit_plugin_datetime_accent_color` | `secondary` | Default accent color |
+| `@powerkit_plugin_datetime_accent_color_icon` | `active` | Default icon accent color |
+| `@powerkit_plugin_datetime_format` | `datetime` | Predefined format or custom strftime |
+| `@powerkit_plugin_datetime_timezone` | ` ` | Secondary timezone (e.g., `America/New_York`) |
+| `@powerkit_plugin_datetime_show_week` | `false` | Show week number |
+| `@powerkit_plugin_datetime_separator` | ` ` (space) | Separator between elements |
 
 **Predefined formats:** `time`, `time-seconds`, `time-12h`, `time-12h-seconds`, `date`, `date-us`, `date-full`, `date-full-us`, `date-iso`, `datetime`, `datetime-us`, `weekday`, `weekday-full`, `full`, `full-date`, `iso`
 
@@ -25,61 +25,61 @@ The datetime plugin shows the current date and time using either predefined form
 ### Basic Setup
 
 ```bash
-set -g @theme_plugins 'datetime'
+set -g @powerkit_plugins 'datetime'
 ```
 
 ### Predefined Formats
 
 ```bash
 # Time only (24h)
-set -g @theme_plugin_datetime_format 'time'
+set -g @powerkit_plugin_datetime_format 'time'
 
 # Time with seconds
-set -g @theme_plugin_datetime_format 'time-seconds'
+set -g @powerkit_plugin_datetime_format 'time-seconds'
 
 # 12-hour format
-set -g @theme_plugin_datetime_format 'time-12h'
+set -g @powerkit_plugin_datetime_format 'time-12h'
 
 # Date and time (US format)
-set -g @theme_plugin_datetime_format 'datetime-us'
+set -g @powerkit_plugin_datetime_format 'datetime-us'
 
 # ISO 8601 format
-set -g @theme_plugin_datetime_format 'iso'
+set -g @powerkit_plugin_datetime_format 'iso'
 ```
 
 ### Custom Format (strftime)
 
 ```bash
 # Custom format: "Apr 15 14:30"
-set -g @theme_plugin_datetime_format '%b %d %H:%M'
+set -g @powerkit_plugin_datetime_format '%b %d %H:%M'
 
 # 24-hour with seconds
-set -g @theme_plugin_datetime_format '%Y-%m-%d %H:%M:%S'
+set -g @powerkit_plugin_datetime_format '%Y-%m-%d %H:%M:%S'
 
 # 12-hour with AM/PM
-set -g @theme_plugin_datetime_format '%I:%M %p'
+set -g @powerkit_plugin_datetime_format '%I:%M %p'
 
 # Full date
-set -g @theme_plugin_datetime_format '%A, %B %d, %Y %H:%M'
+set -g @powerkit_plugin_datetime_format '%A, %B %d, %Y %H:%M'
 ```
 
 ### Show Week Number
 
 ```bash
-set -g @theme_plugin_datetime_show_week 'true'
+set -g @powerkit_plugin_datetime_show_week 'true'
 ```
 
 ### Secondary Timezone
 
 ```bash
 # Show additional timezone
-set -g @theme_plugin_datetime_timezone 'America/New_York'
+set -g @powerkit_plugin_datetime_timezone 'America/New_York'
 ```
 
 ### Custom Icon
 
 ```bash
-set -g @theme_plugin_datetime_icon '󰥔'
+set -g @powerkit_plugin_datetime_icon '󰥔'
 ```
 
 ### Accent Color
@@ -88,10 +88,10 @@ Change the accent color:
 
 ```bash
 # Default: cyan
-set -g @theme_plugin_datetime_accent_color 'cyan'
+set -g @powerkit_plugin_datetime_accent_color 'info'
 
 # Other colors: red, green, yellow, blue, magenta, white
-set -g @theme_plugin_datetime_accent_color 'blue'
+set -g @powerkit_plugin_datetime_accent_color 'primary'
 ```
 
 ## Format Specifiers
@@ -119,31 +119,31 @@ Common strftime format codes:
 
 ### Minimal
 ```bash
-set -g @theme_plugin_datetime_format '%H:%M'
+set -g @powerkit_plugin_datetime_format '%H:%M'
 # Output: 14:30
 ```
 
 ### Standard
 ```bash
-set -g @theme_plugin_datetime_format '%b %d %H:%M'
+set -g @powerkit_plugin_datetime_format '%b %d %H:%M'
 # Output: Apr 15 14:30
 ```
 
 ### Detailed
 ```bash
-set -g @theme_plugin_datetime_format '%a %b %d %H:%M:%S'
+set -g @powerkit_plugin_datetime_format '%a %b %d %H:%M:%S'
 # Output: Mon Apr 15 14:30:45
 ```
 
 ### US Format
 ```bash
-set -g @theme_plugin_datetime_format '%m/%d/%Y %I:%M %p'
+set -g @powerkit_plugin_datetime_format '%m/%d/%Y %I:%M %p'
 # Output: 04/15/2024 02:30 PM
 ```
 
 ### ISO 8601
 ```bash
-set -g @theme_plugin_datetime_format '%Y-%m-%dT%H:%M:%S%z'
+set -g @powerkit_plugin_datetime_format '%Y-%m-%dT%H:%M:%S%z'
 # Output: 2024-04-15T14:30:45+0000
 ```
 
@@ -166,16 +166,16 @@ set -g @theme_plugin_datetime_format '%Y-%m-%dT%H:%M:%S%z'
 
 ```bash
 # Enable datetime plugin
-set -g @theme_plugins 'datetime,battery,cpu'
+set -g @powerkit_plugins 'datetime,battery,cpu'
 
 # Custom format: "Mon Apr 15 02:30 PM"
-set -g @theme_plugin_datetime_format '%a %b %d %I:%M %p'
+set -g @powerkit_plugin_datetime_format '%a %b %d %I:%M %p'
 
 # Custom icon
-set -g @theme_plugin_datetime_icon '󰥔 '
+set -g @powerkit_plugin_datetime_icon '󰥔 '
 
 # Blue accent color
-set -g @theme_plugin_datetime_accent_color 'blue'
+set -g @powerkit_plugin_datetime_accent_color 'primary'
 ```
 
 ## Tips

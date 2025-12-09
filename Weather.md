@@ -10,13 +10,13 @@ The weather plugin fetches real-time weather data from wttr.in and displays temp
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `@theme_plugin_weather_icon` | `󰘐` | Default icon |
-| `@theme_plugin_weather_accent_color` | `blue7` | Default accent color |
-| `@theme_plugin_weather_accent_color_icon` | `blue0` | Default icon accent color |
-| `@theme_plugin_weather_location` | - | Location (auto-detect if empty) |
-| `@theme_plugin_weather_unit` | - | Unit: `m` (metric), `u` (USCS), `M` (metric m/s) |
-| `@theme_plugin_weather_format` | `compact` | Predefined or custom wttr.in format |
-| `@theme_plugin_weather_cache_ttl` | `900` | Cache time in seconds (15 min) |
+| `@powerkit_plugin_weather_icon` | `` | Default icon |
+| `@powerkit_plugin_weather_accent_color` | `secondary` | Default accent color |
+| `@powerkit_plugin_weather_accent_color_icon` | `active` | Default icon accent color |
+| `@powerkit_plugin_weather_location` | ` ` | Location (auto-detect if empty) |
+| `@powerkit_plugin_weather_unit` | ` ` | Unit: `m` (metric), `u` (USCS), `M` (metric m/s) |
+| `@powerkit_plugin_weather_format` | `compact` | Predefined or custom wttr.in format |
+| `@powerkit_plugin_weather_cache_ttl` | `900` | Cache time in seconds (15 min) |
 
 **Predefined formats:** `compact` (`25° ☀️`), `full` (`25°C ☀️ H:73%`), `minimal` (`25°`), `detailed` (`São Paulo: 25°C ☀️`)
 
@@ -27,75 +27,75 @@ The weather plugin fetches real-time weather data from wttr.in and displays temp
 ### Basic Setup
 
 ```bash
-set -g @theme_plugins 'weather'
+set -g @powerkit_plugins 'weather'
 
 # Set your location (REQUIRED)
-set -g @theme_plugin_weather_location 'New York'
+set -g @powerkit_plugin_weather_location 'New York'
 ```
 
 ### Location Formats
 
 ```bash
 # City name
-set -g @theme_plugin_weather_location 'London'
+set -g @powerkit_plugin_weather_location 'London'
 
 # City, Country
-set -g @theme_plugin_weather_location 'Tokyo,Japan'
+set -g @powerkit_plugin_weather_location 'Tokyo,Japan'
 
 # ZIP code (US)
-set -g @theme_plugin_weather_location '10001'
+set -g @powerkit_plugin_weather_location '10001'
 
 # Airport code
-set -g @theme_plugin_weather_location 'JFK'
+set -g @powerkit_plugin_weather_location 'JFK'
 
 # Latitude,Longitude
-set -g @theme_plugin_weather_location '40.7128,-74.0060'
+set -g @powerkit_plugin_weather_location '40.7128,-74.0060'
 ```
 
 ### Weather Units
 
 ```bash
 # Metric (Celsius, km/h)
-set -g @theme_plugin_weather_unit 'm'
+set -g @powerkit_plugin_weather_unit 'm'
 
 # US Customary (Fahrenheit, mph)
-set -g @theme_plugin_weather_unit 'u'
+set -g @powerkit_plugin_weather_unit 'u'
 
 # Metric with m/s for wind
-set -g @theme_plugin_weather_unit 'M'
+set -g @powerkit_plugin_weather_unit 'M'
 ```
 
 ### Display Formats
 
 ```bash
 # Compact (default): "25° ☀️"
-set -g @theme_plugin_weather_format 'compact'
+set -g @powerkit_plugin_weather_format 'compact'
 
 # Full: "25°C ☀️ H:73%"
-set -g @theme_plugin_weather_format 'full'
+set -g @powerkit_plugin_weather_format 'full'
 
 # Minimal: "25°"
-set -g @theme_plugin_weather_format 'minimal'
+set -g @powerkit_plugin_weather_format 'minimal'
 
 # Detailed: "New York: 25°C ☀️"
-set -g @theme_plugin_weather_format 'detailed'
+set -g @powerkit_plugin_weather_format 'detailed'
 
 # Custom: "%t %c"
-set -g @theme_plugin_weather_format '%t %c'
+set -g @powerkit_plugin_weather_format '%t %c'
 ```
 
 ### Update Frequency
 
 ```bash
 # More frequent updates (10 minutes)
-set -g @theme_plugin_weather_cache_ttl 600
+set -g @powerkit_plugin_weather_cache_ttl 600
 
 # Less frequent (30 minutes - reduces API calls)
-set -g @theme_plugin_weather_cache_ttl 1800
+set -g @powerkit_plugin_weather_cache_ttl 1800
 ```
 
 # Other colors: red, green, yellow, blue, magenta, white
-set -g @theme_plugin_weather_accent_color 'blue'
+set -g @powerkit_plugin_weather_accent_color 'primary'
 ```
 
 ### Cache TTL
@@ -104,13 +104,13 @@ Adjust update frequency:
 
 ```bash
 # Default: 900 seconds (15 minutes)
-set -g @theme_plugin_weather_cache_ttl 900
+set -g @powerkit_plugin_weather_cache_ttl 900
 
 # More frequent updates (10 minutes)
-set -g @theme_plugin_weather_cache_ttl 600
+set -g @powerkit_plugin_weather_cache_ttl 600
 
 # Less frequent (30 minutes - reduces API calls)
-set -g @theme_plugin_weather_cache_ttl 1800
+set -g @powerkit_plugin_weather_cache_ttl 1800
 ```
 
 ### Temperature Units
@@ -119,13 +119,13 @@ Choose temperature display units:
 
 ```bash
 # Celsius (default)
-set -g @theme_plugin_weather_units 'c'
+set -g @powerkit_plugin_weather_units 'c'
 
 # Fahrenheit
-set -g @theme_plugin_weather_units 'f'
+set -g @powerkit_plugin_weather_units 'f'
 
 # Kelvin
-set -g @theme_plugin_weather_units 'k'
+set -g @powerkit_plugin_weather_units 'k'
 ```
 
 ## Output Format
@@ -176,52 +176,52 @@ The API returns various weather condition icons:
 
 ```bash
 # Enable weather plugin
-set -g @theme_plugins 'datetime,weather,battery'
+set -g @powerkit_plugins 'datetime,weather,battery'
 
 # Set location to San Francisco
-set -g @theme_plugin_weather_location 'San Francisco'
+set -g @powerkit_plugin_weather_location 'San Francisco'
 
 # Fahrenheit units
-set -g @theme_plugin_weather_units 'f'
+set -g @powerkit_plugin_weather_units 'f'
 
 # Custom weather icon
-set -g @theme_plugin_weather_icon '🌤 '
+set -g @powerkit_plugin_weather_icon '🌤 '
 
 # Blue accent color
-set -g @theme_plugin_weather_accent_color 'blue'
+set -g @powerkit_plugin_weather_accent_color 'primary'
 
 # Update every 20 minutes
-set -g @theme_plugin_weather_cache_ttl 1200
+set -g @powerkit_plugin_weather_cache_ttl 1200
 ```
 
 ## Location Formats
 
 ### By City Name
 ```bash
-set -g @theme_plugin_weather_location 'Paris'
-set -g @theme_plugin_weather_location 'Los Angeles'
-set -g @theme_plugin_weather_location 'São Paulo'
+set -g @powerkit_plugin_weather_location 'Paris'
+set -g @powerkit_plugin_weather_location 'Los Angeles'
+set -g @powerkit_plugin_weather_location 'São Paulo'
 ```
 
 ### By City, Country
 More accurate for common city names:
 ```bash
-set -g @theme_plugin_weather_location 'Paris,France'
-set -g @theme_plugin_weather_location 'London,UK'
-set -g @theme_plugin_weather_location 'Portland,Maine,US'
+set -g @powerkit_plugin_weather_location 'Paris,France'
+set -g @powerkit_plugin_weather_location 'London,UK'
+set -g @powerkit_plugin_weather_location 'Portland,Maine,US'
 ```
 
 ### By Coordinates
 Most precise:
 ```bash
-set -g @theme_plugin_weather_location '40.7128,-74.0060'  # NYC
-set -g @theme_plugin_weather_location '51.5074,-0.1278'   # London
+set -g @powerkit_plugin_weather_location '40.7128,-74.0060'  # NYC
+set -g @powerkit_plugin_weather_location '51.5074,-0.1278'   # London
 ```
 
 ### By Airport Code
 ```bash
-set -g @theme_plugin_weather_location 'LAX'  # Los Angeles
-set -g @theme_plugin_weather_location 'LHR'  # London Heathrow
+set -g @powerkit_plugin_weather_location 'LAX'  # Los Angeles
+set -g @powerkit_plugin_weather_location 'LHR'  # London Heathrow
 ```
 
 ## Troubleshooting
@@ -240,7 +240,7 @@ set -g @theme_plugin_weather_location 'LHR'  # London Heathrow
 
 3. **Test plugin directly**:
    ```bash
-   ~/.tmux/plugins/tmux-tokyo-night/src/plugin/weather.sh
+   ~/.tmux/plugins/tmux-powerkit/src/plugin/weather.sh
    ```
 
 4. **Check curl installed**:

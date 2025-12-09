@@ -10,65 +10,65 @@ The Bluetooth plugin displays Bluetooth connectivity status and connected device
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `@theme_plugin_bluetooth_icon` | `󰂯` | Icon when on |
-| `@theme_plugin_bluetooth_icon_off` | `󰂲` | Icon when off |
-| `@theme_plugin_bluetooth_icon_connected` | `󰂱` | Icon when device connected |
-| `@theme_plugin_bluetooth_accent_color` | `blue7` | Default accent color |
-| `@theme_plugin_bluetooth_accent_color_icon` | `blue0` | Default icon accent color |
-| `@theme_plugin_bluetooth_show_device` | `true` | Show connected device name |
-| `@theme_plugin_bluetooth_show_battery` | `true` | Show battery level if available |
-| `@theme_plugin_bluetooth_format` | `all` | Display format: `first`, `count`, or `all` |
-| `@theme_plugin_bluetooth_max_length` | `25` | Max device name length |
-| `@theme_plugin_bluetooth_cache_ttl` | `10` | Cache time in seconds |
-| `@theme_plugin_bluetooth_off_accent_color` | - | Color when off |
-| `@theme_plugin_bluetooth_off_accent_color_icon` | - | Icon color when off |
-| `@theme_plugin_bluetooth_connected_accent_color` | - | Color when connected |
-| `@theme_plugin_bluetooth_connected_accent_color_icon` | - | Icon color when connected |
+| `@powerkit_plugin_bluetooth_icon` | `󰂯` | Icon when on |
+| `@powerkit_plugin_bluetooth_icon_off` | `󰂲` | Icon when off |
+| `@powerkit_plugin_bluetooth_icon_connected` | `󰂱` | Icon when device connected |
+| `@powerkit_plugin_bluetooth_accent_color` | `secondary` | Default accent color |
+| `@powerkit_plugin_bluetooth_accent_color_icon` | `active` | Default icon accent color |
+| `@powerkit_plugin_bluetooth_off_accent_color` | `disabled` | Accent color when off |
+| `@powerkit_plugin_bluetooth_off_accent_color_icon` | `disabled` | Icon color when off |
+| `@powerkit_plugin_bluetooth_connected_accent_color` | `secondary` | Accent color when connected |
+| `@powerkit_plugin_bluetooth_connected_accent_color_icon` | `success` | Icon color when connected |
+| `@powerkit_plugin_bluetooth_show_device` | `true` | Show connected device name |
+| `@powerkit_plugin_bluetooth_show_battery` | `true` | Show battery level if available |
+| `@powerkit_plugin_bluetooth_format` | `all` | Display format: `first`, `count`, or `all` |
+| `@powerkit_plugin_bluetooth_max_length` | `25` | Max device name length |
+| `@powerkit_plugin_bluetooth_cache_ttl` | `20` | Cache time in seconds |
 
 ## Configuration Examples
 
 ### Basic Setup
 
 ```bash
-set -g @theme_plugins 'bluetooth'
+set -g @powerkit_plugins 'bluetooth'
 ```
 
 ### Show Device Information
 
 ```bash
 # Show connected device name
-set -g @theme_plugin_bluetooth_show_device 'true'
+set -g @powerkit_plugin_bluetooth_show_device 'true'
 
 # Show device battery level
-set -g @theme_plugin_bluetooth_show_battery 'true'
+set -g @powerkit_plugin_bluetooth_show_battery 'true'
 ```
 
 ### Display Format
 
 ```bash
 # Show first device only
-set -g @theme_plugin_bluetooth_format 'first'
+set -g @powerkit_plugin_bluetooth_format 'first'
 
 # Show count of connected devices
-set -g @theme_plugin_bluetooth_format 'count'
+set -g @powerkit_plugin_bluetooth_format 'count'
 
 # Show all devices (default)
-set -g @theme_plugin_bluetooth_format 'all'
-set -g @theme_plugin_bluetooth_max_length '30'
+set -g @powerkit_plugin_bluetooth_format 'all'
+set -g @powerkit_plugin_bluetooth_max_length '30'
 ```
 
 ### Custom Icons and Colors
 
 ```bash
 # Custom icons for different states
-set -g @theme_plugin_bluetooth_icon ''
-set -g @theme_plugin_bluetooth_icon_off ''
-set -g @theme_plugin_bluetooth_icon_connected ''
+set -g @powerkit_plugin_bluetooth_icon ''
+set -g @powerkit_plugin_bluetooth_icon_off ''
+set -g @powerkit_plugin_bluetooth_icon_connected ''
 
 # Different colors for different states
-set -g @theme_plugin_bluetooth_accent_color 'blue'
-set -g @theme_plugin_bluetooth_connected_accent_color 'green'
-set -g @theme_plugin_bluetooth_off_accent_color 'gray'
+set -g @powerkit_plugin_bluetooth_accent_color 'primary'
+set -g @powerkit_plugin_bluetooth_connected_accent_color 'success'
+set -g @powerkit_plugin_bluetooth_off_accent_color 'gray'
 ```
 
 ## Output Format
@@ -202,16 +202,16 @@ Returns status only when powered on.
 
 ```bash
 # Enable Bluetooth monitoring
-set -g @theme_plugins 'datetime,wifi,bluetooth,battery'
+set -g @powerkit_plugins 'datetime,wifi,bluetooth,battery'
 
 # Custom Bluetooth icon
-set -g @theme_plugin_bluetooth_icon ' '
+set -g @powerkit_plugin_bluetooth_icon ' '
 
 # Blue accent color
-set -g @theme_plugin_bluetooth_accent_color 'blue'
+set -g @powerkit_plugin_bluetooth_accent_color 'primary'
 
 # Update every 10 seconds
-set -g @theme_plugin_bluetooth_cache_ttl 10
+set -g @powerkit_plugin_bluetooth_cache_ttl 10
 ```
 
 ## Use Cases
@@ -219,19 +219,19 @@ set -g @theme_plugin_bluetooth_cache_ttl 10
 ### Wireless Peripherals
 Monitor Bluetooth for wireless keyboards, mice, headphones:
 ```bash
-set -g @theme_plugins 'bluetooth,battery,wifi'
+set -g @powerkit_plugins 'bluetooth,battery,wifi'
 ```
 
 ### Audio Devices
 Track Bluetooth status when using wireless headphones:
 ```bash
-set -g @theme_plugins 'bluetooth,volume,spotify'
+set -g @powerkit_plugins 'bluetooth,volume,spotify'
 ```
 
 ### Mobile Work
 Monitor all wireless connections:
 ```bash
-set -g @theme_plugins 'wifi,bluetooth,vpn,battery'
+set -g @powerkit_plugins 'wifi,bluetooth,vpn,battery'
 ```
 
 ## Troubleshooting
@@ -249,7 +249,7 @@ set -g @theme_plugins 'wifi,bluetooth,vpn,battery'
 
 2. **Test plugin directly**:
    ```bash
-   ~/.tmux/plugins/tmux-tokyo-night/src/plugin/bluetooth.sh
+   ~/.tmux/plugins/tmux-powerkit/src/plugin/bluetooth.sh
    ```
 
 3. **Check dependencies**:

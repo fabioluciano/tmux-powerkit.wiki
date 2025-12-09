@@ -21,13 +21,12 @@ The network plugin displays real-time network traffic (upload/download) with int
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `@theme_plugin_network_icon_upload` | `↑` | Upload traffic icon |
-| `@theme_plugin_network_icon_download` | `↓` | Download traffic icon |
-| `@theme_plugin_network_accent_color` | `blue7` | Network traffic color |
-| `@theme_plugin_network_accent_color_icon` | `blue0` | Network traffic icon color |
-| `@theme_plugin_network_cache_ttl` | `3` | Cache time in seconds |
-| `@theme_plugin_network_threshold` | `51200` | Traffic threshold in bytes/s (50 KB/s) |
-| `@theme_plugin_network_format` | `{up_icon}{up} {down_icon}{down}` | Display format |
+| `@powerkit_plugin_network_icon` | `󰛳` | Network icon |
+| `@powerkit_plugin_network_accent_color` | `secondary` | Network traffic color |
+| `@powerkit_plugin_network_accent_color_icon` | `active` | Network traffic icon color |
+| `@powerkit_plugin_network_interface` | ` ` | Network interface (auto-detect if empty) |
+| `@powerkit_plugin_network_cache_ttl` | `4` | Cache time in seconds |
+| `@powerkit_plugin_network_threshold` | `0` | Traffic threshold in bytes/s |
 
 ## Threshold System
 
@@ -41,16 +40,16 @@ The plugin uses a configurable threshold system to determine when to display net
 
 ```bash
 # Show on any network activity (1 KB/s)
-set -g @theme_plugin_network_threshold '1024'
+set -g @powerkit_plugin_network_threshold '1024'
 
 # Show only on significant activity (100 KB/s)  
-set -g @theme_plugin_network_threshold '102400'
+set -g @powerkit_plugin_network_threshold '102400'
 
 # Show on heavy usage (1 MB/s)
-set -g @theme_plugin_network_threshold '1048576'
+set -g @powerkit_plugin_network_threshold '1048576'
 
 # Always show (0 threshold)
-set -g @theme_plugin_network_threshold '0'
+set -g @powerkit_plugin_network_threshold '0'
 ```
 
 ## Configuration Examples
@@ -59,38 +58,38 @@ set -g @theme_plugin_network_threshold '0'
 
 ```bash
 # Enable network plugin with default threshold
-set -g @theme_plugins 'network'
+set -g @powerkit_plugins 'network'
 ```
 
 ### Custom Threshold
 
 ```bash
 # Show network info when traffic > 100 KB/s
-set -g @theme_plugins 'network'
-set -g @theme_plugin_network_threshold '102400'
+set -g @powerkit_plugins 'network'
+set -g @powerkit_plugin_network_threshold '102400'
 ```
 
 ### Custom Format and Icons
 
 ```bash
 # Custom network display
-set -g @theme_plugin_network_icon_upload '⬆'
-set -g @theme_plugin_network_icon_download '⬇'
-set -g @theme_plugin_network_format '{up_icon} {up} | {down_icon} {down}'
+set -g @powerkit_plugin_network_icon_upload '⬆'
+set -g @powerkit_plugin_network_icon_download '⬇'
+set -g @powerkit_plugin_network_format '{up_icon} {up} | {down_icon} {down}'
 
 # Custom colors
-set -g @theme_plugin_network_accent_color 'green'
-set -g @theme_plugin_network_accent_color_icon 'green1'
+set -g @powerkit_plugin_network_accent_color 'success'
+set -g @powerkit_plugin_network_accent_color_icon 'success'
 ```
 
 ### Performance Tuning
 
 ```bash
 # Update every 2 seconds for more responsive display
-set -g @theme_plugin_network_cache_ttl '2'
+set -g @powerkit_plugin_network_cache_ttl '2'
 
 # Update every 5 seconds to reduce overhead
-set -g @theme_plugin_network_cache_ttl '5'
+set -g @powerkit_plugin_network_cache_ttl '5'
 ```
 
 ## Platform Support
@@ -123,24 +122,24 @@ The plugin automatically detects and monitors the primary network interface:
 
 ```bash
 # Monitor API calls and file transfers
-set -g @theme_plugins 'git,network,cpu'
-set -g @theme_plugin_network_threshold '10240'  # 10 KB/s
+set -g @powerkit_plugins 'git,network,cpu'
+set -g @powerkit_plugin_network_threshold '10240'  # 10 KB/s
 ```
 
 ### Server Monitoring
 
 ```bash
 # Track server traffic with low threshold
-set -g @theme_plugins 'datetime,hostname,network,cpu,memory'
-set -g @theme_plugin_network_threshold '1024'   # 1 KB/s
+set -g @powerkit_plugins 'datetime,hostname,network,cpu,memory'
+set -g @powerkit_plugin_network_threshold '1024'   # 1 KB/s
 ```
 
 ### Bandwidth Monitoring
 
 ```bash
 # Only show during significant transfers
-set -g @theme_plugins 'network,disk,temperature'
-set -g @theme_plugin_network_threshold '1048576' # 1 MB/s
+set -g @powerkit_plugins 'network,disk,temperature'
+set -g @powerkit_plugin_network_threshold '1048576' # 1 MB/s
 ```
 
 ## Troubleshooting
@@ -149,7 +148,7 @@ set -g @theme_plugin_network_threshold '1048576' # 1 MB/s
 
 1. **Check threshold setting**:
    ```bash
-   tmux show-option -g @theme_plugin_network_threshold
+   tmux show-option -g @powerkit_plugin_network_threshold
    ```
 
 2. **Monitor actual traffic**:
@@ -163,7 +162,7 @@ set -g @theme_plugin_network_threshold '1048576' # 1 MB/s
 
 3. **Test with zero threshold**:
    ```bash
-   set -g @theme_plugin_network_threshold '0'
+   set -g @powerkit_plugin_network_threshold '0'
    ```
 
 ### High CPU Usage
@@ -172,12 +171,12 @@ If the network plugin is causing high CPU usage:
 
 1. **Increase cache TTL**:
    ```bash
-   set -g @theme_plugin_network_cache_ttl '5'
+   set -g @powerkit_plugin_network_cache_ttl '5'
    ```
 
 2. **Raise threshold**:
    ```bash
-   set -g @theme_plugin_network_threshold '102400'  # 100 KB/s
+   set -g @powerkit_plugin_network_threshold '102400'  # 100 KB/s
    ```
 
 ### Inaccurate Readings
@@ -191,22 +190,22 @@ If the network plugin is causing high CPU usage:
 ### System Monitoring Dashboard
 
 ```bash
-set -g @theme_plugins 'cpu,memory,disk,network,temperature'
-set -g @theme_plugin_network_threshold '51200'
+set -g @powerkit_plugins 'cpu,memory,disk,network,temperature'
+set -g @powerkit_plugin_network_threshold '51200'
 ```
 
 ### Minimal Network Monitor
 
 ```bash
-set -g @theme_plugins 'datetime,network,hostname'
-set -g @theme_plugin_network_threshold '10240'
+set -g @powerkit_plugins 'datetime,network,hostname'
+set -g @powerkit_plugin_network_threshold '10240'
 ```
 
 ### Development Workflow
 
 ```bash
-set -g @theme_plugins 'git,network,battery'
-set -g @theme_plugin_network_threshold '25600'  # 25 KB/s
+set -g @powerkit_plugins 'git,network,battery'
+set -g @powerkit_plugin_network_threshold '25600'  # 25 KB/s
 ```
 
 ## Related Plugins

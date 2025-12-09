@@ -10,92 +10,100 @@ The Disk plugin displays disk space usage for a specified mount point. Useful fo
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `@theme_plugin_disk_icon` | `󰋊` | Default icon |
-| `@theme_plugin_disk_accent_color` | `blue7` | Default accent color |
-| `@theme_plugin_disk_accent_color_icon` | `blue0` | Default icon accent color |
-| `@theme_plugin_disk_mount` | `/` | Mount point to monitor |
-| `@theme_plugin_disk_format` | `percent` | Display format: `percent`, `usage`, `free` |
-| `@theme_plugin_disk_cache_ttl` | `60` | Cache time in seconds |
-| `@theme_plugin_disk_display_condition` | `always` | Condition: `le`, `lt`, `ge`, `gt`, `eq`, `ne`, `always` |
-| `@theme_plugin_disk_display_threshold` | - | Show only when condition is met |
-| `@theme_plugin_disk_warning_threshold` | `70` | Warning level (%) |
-| `@theme_plugin_disk_critical_threshold` | `90` | Critical level (%) |
-| `@theme_plugin_disk_warning_accent_color` | `yellow` | Color for warning level |
-| `@theme_plugin_disk_warning_accent_color_icon` | `orange` | Icon color for warning |
-| `@theme_plugin_disk_critical_accent_color` | `red` | Color for critical level |
-| `@theme_plugin_disk_critical_accent_color_icon` | `red1` | Icon color for critical |
+| `@powerkit_plugin_disk_icon` | `` | Default icon |
+| `@powerkit_plugin_disk_accent_color` | `secondary` | Default accent color |
+| `@powerkit_plugin_disk_accent_color_icon` | `active` | Default icon accent color |
+| `@powerkit_plugin_disk_mount` | `/` | Mount point to monitor |
+| `@powerkit_plugin_disk_format` | `percent` | Display format: `percent`, `usage`, `free` |
+| `@powerkit_plugin_disk_cache_ttl` | `60` | Cache time in seconds |
+| `@powerkit_plugin_disk_warning_threshold` | `70` | Warning level (%) |
+| `@powerkit_plugin_disk_critical_threshold` | `90` | Critical level (%) |
+| `@powerkit_plugin_disk_warning_accent_color` | `warning` | Color for warning level |
+| `@powerkit_plugin_disk_warning_accent_color_icon` | `warning` | Icon color for warning |
+| `@powerkit_plugin_disk_critical_accent_color` | `error` | Color for critical level |
+| `@powerkit_plugin_disk_critical_accent_color_icon` | `error` | Icon color for critical |
+| `@powerkit_plugin_disk_display_condition` | `always` | Condição para exibir o plugin (`always`, `gt`, `lt`, `le`, `ge`, `eq`, `ne`) |
+| `@powerkit_plugin_disk_display_threshold` |  | Valor de referência para a condição de exibição |
 
 ## Configuration Examples
 
 ### Basic Setup
 
 ```bash
-set -g @theme_plugins 'disk'
+set -g @powerkit_plugins 'disk'
 ```
 
 ### Monitor Specific Mount Point
 
 ```bash
 # Monitor home directory
-set -g @theme_plugin_disk_mount '/home'
+set -g @powerkit_plugin_disk_mount '/home'
 
 # Monitor custom mount
-set -g @theme_plugin_disk_mount '/mnt/data'
+set -g @powerkit_plugin_disk_mount '/mnt/data'
 ```
 
 ### Display Format
 
 ```bash
 # Show percentage (default)
-set -g @theme_plugin_disk_format 'percent'
+set -g @powerkit_plugin_disk_format 'percent'
 
 # Show usage: "45G/512G"
-set -g @theme_plugin_disk_format 'usage'
+set -g @powerkit_plugin_disk_format 'usage'
 
 # Show free space: "467G free"
-set -g @theme_plugin_disk_format 'free'
+set -g @powerkit_plugin_disk_format 'free'
 ```
 
 ### Conditional Display
 
 ```bash
 # Show disk only when above 70% usage
-set -g @theme_plugin_disk_display_threshold '70'
-set -g @theme_plugin_disk_display_condition 'gt'
+set -g @powerkit_plugin_disk_display_threshold '70'
+set -g @powerkit_plugin_disk_display_condition 'gt'
 
 # Show only when below 30% free
-set -g @theme_plugin_disk_display_threshold '30'
-set -g @theme_plugin_disk_display_condition 'le'
+set -g @powerkit_plugin_disk_display_threshold '30'
+set -g @powerkit_plugin_disk_display_condition 'le'
 ```
 
 ### Custom Thresholds
 
 ```bash
 # Adjust warning/critical thresholds
-set -g @theme_plugin_disk_warning_threshold '75'
-set -g @theme_plugin_disk_critical_threshold '90'
+set -g @powerkit_plugin_disk_warning_threshold '75'
+set -g @powerkit_plugin_disk_critical_threshold '90'
 
 # Custom threshold colors
-set -g @theme_plugin_disk_warning_accent_color 'yellow'
-set -g @theme_plugin_disk_critical_accent_color 'red'
+set -g @powerkit_plugin_disk_warning_accent_color 'warning'
+set -g @powerkit_plugin_disk_critical_accent_color 'error'
+```
+
+### Exemplo: Exibir apenas quando uso acima de 80%
+
+```bash
+# Só mostra o plugin quando o uso do disco está acima de 80%
+set -g @powerkit_plugin_disk_display_condition 'gt'
+set -g @powerkit_plugin_disk_display_threshold '80'
 ```
 
 ### Custom Icon and Colors
 
 ```bash
 # Alternative icons
-set -g @theme_plugin_disk_icon '💾'
-set -g @theme_plugin_disk_accent_color 'cyan'
+set -g @powerkit_plugin_disk_icon '💾'
+set -g @powerkit_plugin_disk_accent_color 'info'
 ```
 
 ### Update Frequency
 
 ```bash
 # More frequent updates
-set -g @theme_plugin_disk_cache_ttl 30
+set -g @powerkit_plugin_disk_cache_ttl 30
 
 # Less frequent (save resources)
-set -g @theme_plugin_disk_cache_ttl 120
+set -g @powerkit_plugin_disk_cache_ttl 120
 ```
 
 ## Output Format
@@ -126,14 +134,14 @@ set -g @theme_plugin_disk_cache_ttl 120
 
 ### Warning State
 
-When disk usage exceeds `@theme_plugin_disk_warning_threshold` (default: 70%):
-- Accent color changes to `@theme_plugin_disk_warning_accent_color`
+When disk usage exceeds `@powerkit_plugin_disk_warning_threshold` (default: 70%):
+- Accent color changes to `@powerkit_plugin_disk_warning_accent_color`
 - Visual warning to monitor disk space
 
 ### Critical State
 
-When disk usage exceeds `@theme_plugin_disk_critical_threshold` (default: 90%):
-- Accent color changes to `@theme_plugin_disk_critical_accent_color`
+When disk usage exceeds `@powerkit_plugin_disk_critical_threshold` (default: 90%):
+- Accent color changes to `@powerkit_plugin_disk_critical_accent_color`
 - Urgent warning to free disk space
 
 ## Platform Support
@@ -149,28 +157,28 @@ When disk usage exceeds `@theme_plugin_disk_critical_threshold` (default: 90%):
 
 ```bash
 # Enable disk monitoring
-set -g @theme_plugins 'cpu,memory,disk'
+set -g @powerkit_plugins 'cpu,memory,disk'
 
 # Monitor /home partition
-set -g @theme_plugin_disk_mount '/home'
+set -g @powerkit_plugin_disk_mount '/home'
 
 # Show usage format
-set -g @theme_plugin_disk_format 'usage'
+set -g @powerkit_plugin_disk_format 'usage'
 
 # Show only when above 60% usage
-set -g @theme_plugin_disk_display_condition 'gt'
-set -g @theme_plugin_disk_display_threshold '60'
+set -g @powerkit_plugin_disk_display_condition 'gt'
+set -g @powerkit_plugin_disk_display_threshold '60'
 
 # Custom thresholds
-set -g @theme_plugin_disk_warning_threshold '75'
-set -g @theme_plugin_disk_critical_threshold '85'
+set -g @powerkit_plugin_disk_warning_threshold '75'
+set -g @powerkit_plugin_disk_critical_threshold '85'
 
 # Custom icon
-set -g @theme_plugin_disk_icon '󰋊'
-set -g @theme_plugin_disk_accent_color 'cyan'
+set -g @powerkit_plugin_disk_icon '󰋊'
+set -g @powerkit_plugin_disk_accent_color 'info'
 
 # Update every 2 minutes
-set -g @theme_plugin_disk_cache_ttl 120
+set -g @powerkit_plugin_disk_cache_ttl 120
 ```
 
 ## Troubleshooting
@@ -179,7 +187,7 @@ set -g @theme_plugin_disk_cache_ttl 120
 
 1. **Test directly**:
    ```bash
-   ~/.tmux/plugins/tmux-tokyo-night/src/plugin/disk.sh
+   ~/.tmux/plugins/tmux-powerkit/src/plugin/disk.sh
    ```
 
 2. **Verify mount point**:

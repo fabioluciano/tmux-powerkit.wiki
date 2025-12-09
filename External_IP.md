@@ -10,35 +10,35 @@ The External IP plugin fetches and displays your public IP address. Useful for v
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `@theme_plugin_external_ip_icon` | `󰩟` | Default icon |
-| `@theme_plugin_external_ip_accent_color` | `blue7` | Default accent color |
-| `@theme_plugin_external_ip_accent_color_icon` | `blue0` | Default icon accent color |
-| `@theme_plugin_external_ip_cache_ttl` | `300` | Cache time in seconds (5 min) |
+| `@powerkit_plugin_external_ip_icon` | `󰩟` | Default icon |
+| `@powerkit_plugin_external_ip_accent_color` | `secondary` | Default accent color |
+| `@powerkit_plugin_external_ip_accent_color_icon` | `active` | Default icon accent color |
+| `@powerkit_plugin_external_ip_cache_ttl` | `300` | Cache time in seconds (5 min) |
 
 ## Configuration Examples
 
 ### Basic Setup
 
 ```bash
-set -g @theme_plugins 'external_ip'
+set -g @powerkit_plugins 'external_ip'
 ```
 
 ### Custom Icon and Colors
 
 ```bash
 # Alternative icons
-set -g @theme_plugin_external_ip_icon '🌐'
-set -g @theme_plugin_external_ip_accent_color 'blue'
+set -g @powerkit_plugin_external_ip_icon '🌐'
+set -g @powerkit_plugin_external_ip_accent_color 'primary'
 ```
 
 ### Update Frequency
 
 ```bash
 # More frequent updates (2 minutes)
-set -g @theme_plugin_external_ip_cache_ttl 120
+set -g @powerkit_plugin_external_ip_cache_ttl 120
 
 # Less frequent (10 minutes - reduces API calls)
-set -g @theme_plugin_external_ip_cache_ttl 600
+set -g @powerkit_plugin_external_ip_cache_ttl 600
 ```
 
 ## Output Format
@@ -93,16 +93,16 @@ You can modify the plugin to use alternative services:
 
 ```bash
 # Enable external IP monitoring
-set -g @theme_plugins 'datetime,wifi,vpn,external_ip'
+set -g @powerkit_plugins 'datetime,wifi,vpn,external_ip'
 
 # Custom IP icon
-set -g @theme_plugin_external_ip_icon ' '
+set -g @powerkit_plugin_external_ip_icon ' '
 
 # Blue accent color
-set -g @theme_plugin_external_ip_accent_color 'blue'
+set -g @powerkit_plugin_external_ip_accent_color 'primary'
 
 # Update every 10 minutes
-set -g @theme_plugin_external_ip_cache_ttl 600
+set -g @powerkit_plugin_external_ip_cache_ttl 600
 ```
 
 ## Use Cases
@@ -110,7 +110,7 @@ set -g @theme_plugin_external_ip_cache_ttl 600
 ### VPN Verification
 Confirm VPN is working by checking IP change:
 ```bash
-set -g @theme_plugins 'vpn,external_ip,wifi'
+set -g @powerkit_plugins 'vpn,external_ip,wifi'
 ```
 
 **Before VPN**: `🌐 203.0.113.42` (your ISP's IP)  
@@ -119,19 +119,19 @@ set -g @theme_plugins 'vpn,external_ip,wifi'
 ### Network Troubleshooting
 Monitor IP changes and connectivity:
 ```bash
-set -g @theme_plugins 'external_ip,network,wifi'
+set -g @powerkit_plugins 'external_ip,network,wifi'
 ```
 
 ### Remote Work
 Verify you're on expected network:
 ```bash
-set -g @theme_plugin_external_ip_cache_ttl 300  # Check every 5 min
+set -g @powerkit_plugin_external_ip_cache_ttl 300  # Check every 5 min
 ```
 
 ### Dynamic IP Monitoring
 Track when your ISP changes your IP:
 ```bash
-set -g @theme_plugin_external_ip_cache_ttl 60  # Frequent checks
+set -g @powerkit_plugin_external_ip_cache_ttl 60  # Frequent checks
 ```
 
 ## Troubleshooting
@@ -155,7 +155,7 @@ set -g @theme_plugin_external_ip_cache_ttl 60  # Frequent checks
 
 4. **Test plugin**:
    ```bash
-   ~/.tmux/plugins/tmux-tokyo-night/src/plugin/external_ip.sh
+   ~/.tmux/plugins/tmux-powerkit/src/plugin/external_ip.sh
    ```
 
 ### Shows old IP

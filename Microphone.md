@@ -1,164 +1,196 @@
 # Microphone Plugin
 
-The **microphone** plugin displays microphone activity status, showing whether the microphone is active, muted, or inactive with visual indicators and different states.
+Display microphone activity status with mute toggle functionality.
 
-**⚠️ macOS Limitation**: This plugin is **disabled on macOS** due to privacy protection limitations and unreliable detection methods. macOS users should rely on the system's built-in orange microphone indicator in the menu bar.
-
-## ✨ Features
-
-- **Real-time microphone status** - Detects active/muted/inactive states
-- **Linux support** - Works reliably on Linux with PulseAudio/PipeWire
-- **Visual mute indicator** - Different icons and text for muted state
-- **Conditional display** - Only shows when microphone is in use or muted
-- **Intelligent caching** - Fast updates with minimal resource usage
-
-## 📋 Requirements
-
-### Linux
-- **PulseAudio/PipeWire** - Standard audio system
-- **pactl** command - Usually included with PulseAudio
-
-### macOS
-- **Not supported** - Plugin is disabled on macOS due to system limitations
-
-## ⚙️ Configuration
+## Basic Usage
 
 ```bash
-# Enable microphone plugin
-set -g @theme_plugins 'microphone'
-
-# Custom icons
-set -g @theme_plugin_microphone_icon ''
-set -g @theme_plugin_microphone_muted_icon ''
-
-# Custom colors
-set -g @theme_plugin_microphone_accent_color 'blue7'
-set -g @theme_plugin_microphone_accent_color_icon 'blue0'
-
-# Cache settings
-set -g @theme_plugin_microphone_cache_ttl '1'
+set -g @powerkit_plugins 'microphone'
 ```
 
-## 🎨 Display States
-
-| State | Display | Color | Description |
-|-------|---------|-------|-------------|
-| **Active** | 🎤 ON | Teal | Microphone is active and unmuted |
-| **Muted** | 🔇 MUTED | Orange | Microphone is muted |
-| **Hidden** | *(nothing)* | - | Microphone is inactive |
-
-## 🔧 Options Reference
+## Configuration Options
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `@theme_plugin_microphone_icon` | `` | Icon for active microphone |
-| `@theme_plugin_microphone_muted_icon` | `` | Icon for muted microphone |
-| `@theme_plugin_microphone_accent_color` | `blue7` | Background color (fallback) |
-| `@theme_plugin_microphone_accent_color_icon` | `blue0` | Icon color (fallback) |
-| `@theme_plugin_microphone_active_accent_color` | `teal` | Background color when active |
-| `@theme_plugin_microphone_active_accent_color_icon` | `green1` | Icon color when active |
-| `@theme_plugin_microphone_muted_accent_color` | `orange` | Background color when muted |
-| `@theme_plugin_microphone_muted_accent_color_icon` | `yellow` | Icon color when muted |
-| `@theme_plugin_microphone_cache_ttl` | `1` | Update frequency (seconds) |
-| `@theme_plugin_microphone_mute_key` | `m` | Keybinding for mute toggle |
+| `@powerkit_plugin_microphone_icon` | `` | Active microphone icon |
+| `@powerkit_plugin_microphone_muted_icon` | `` | Muted microphone icon |
+| `@powerkit_plugin_microphone_accent_color` | `secondary` | Default accent color |
+| `@powerkit_plugin_microphone_accent_color_icon` | `active` | Default icon accent color |
+| `@powerkit_plugin_microphone_cache_ttl` | `1` | Cache time in seconds |
+| `@powerkit_plugin_microphone_active_accent_color` | `error` | Color when mic is in use |
+| `@powerkit_plugin_microphone_active_accent_color_icon` | `error-strong` | Icon color when mic is in use |
+| `@powerkit_plugin_microphone_muted_accent_color` | `warning` | Color when muted |
+| `@powerkit_plugin_microphone_muted_accent_color_icon` | `warning-strong` | Icon color when muted |
+| `@powerkit_plugin_microphone_mute_key` | `m` | Mute toggle keybinding (prefix + key) |
 
-## ⌨️ Interactive Controls
+## Configuration Examples
 
-| Keybinding | Function | Description |
-|------------|----------|-------------|
-| `prefix + m` | **Mute Toggle** | Toggle microphone mute state with notification |
+### Icons
 
-The mute toggle keybinding is only available when:
-- The microphone plugin is enabled
-- PulseAudio/PipeWire is available (Linux only)
-- A default audio source is configured
-
-## 💡 Tips
-
-- **Quick mute detection** - The plugin quickly detects when microphone is muted
-- **Performance optimized** - Uses caching to minimize system calls
-- **Conference ready** - Perfect for monitoring microphone status during video calls
-- **Privacy indicator** - Always know when your microphone is active
-
-## 🔍 Troubleshooting
-
-### Linux Issues
-
-**Plugin shows nothing:**
 ```bash
-# Check if pactl is available
-command -v pactl
+# Active (unmuted) microphone icon
+set -g @powerkit_plugin_microphone_icon '󰍬'
 
-# Test microphone detection manually
-pactl list sources short
+# Muted microphone icon
+set -g @powerkit_plugin_microphone_muted_icon '󰍭'
 ```
 
-**Incorrect status:**
-```bash
-# Verify PulseAudio is running
-systemctl --user status pulseaudio
+### Colors
 
-# Check microphone usage
-pactl list source-outputs
+```bash
+# Normal state (idle/unmuted)
+set -g @powerkit_plugin_microphone_accent_color 'secondary'
+set -g @powerkit_plugin_microphone_accent_color_icon 'active'
+
+# Active state (microphone in use)
+set -g @powerkit_plugin_microphone_active_accent_color 'error'
+set -g @powerkit_plugin_microphone_active_accent_color_icon 'error-strong'
+
+# Muted state
+set -g @powerkit_plugin_microphone_muted_accent_color 'warning'
+set -g @powerkit_plugin_microphone_muted_accent_color_icon 'warning-strong'
 ```
 
-### macOS Issues
+### Mute Toggle
 
-**No microphone detection:**
-- Ensure applications have microphone permissions in System Preferences
-- Check that audio processes are detectable via system monitoring
+```bash
+# Keybinding to toggle mute (prefix + key)
+set -g @powerkit_plugin_microphone_mute_key 'm'
+```
 
-**False positives:**
-- Some background processes may register as microphone usage
-- The plugin filters common system processes automatically
+### Cache
 
-## 📱 Platform Support
+```bash
+# Cache TTL in seconds (low for responsiveness)
+set -g @powerkit_plugin_microphone_cache_ttl '1'
+```
+
+## Behavior
+
+The plugin:
+
+1. Detects if the microphone is muted or actively recording
+2. Changes color and icon based on state
+3. Provides a keybinding to toggle mute
+
+**States:**
+- **Active (error colors):** Microphone is being used by an application
+- **Unmuted (default colors):** Microphone is available but not in use
+- **Muted (warning colors):** Microphone is muted
+
+## Platform Support
 
 | Platform | Support | Notes |
 |----------|---------|-------|
-| **Linux** | ✅ Full | Requires PulseAudio/PipeWire |
-| **macOS** | ✅ Full | Native system process monitoring |
-| **WSL** | ⚠️ Partial | Depends on audio system setup |
+| Linux | ✅ | Requires PulseAudio (`pactl`) or ALSA (`amixer`) |
+| macOS | ❌ | Not supported (system-level mic access) |
+| WSL | ❌ | Audio passthrough varies |
 
-## 🚀 Advanced Usage
+### Requirements
 
-### Custom Styling
+**Linux:**
 ```bash
-# Custom colors for different states
-set -g @theme_plugin_microphone_accent_color 'green'
-set -g @theme_plugin_microphone_accent_color_icon 'green1'
+# PulseAudio (preferred)
+sudo apt install pulseaudio-utils
 
-# Minimal icons
-set -g @theme_plugin_microphone_icon 'MIC'
-set -g @theme_plugin_microphone_muted_icon 'MUTED'
+# Or ALSA (fallback)
+sudo apt install alsa-utils
 ```
 
-### Custom Keybinding
-```bash
-# Change mute toggle key from 'm' to 'u' (for "mUte")
-set -g @theme_plugin_microphone_mute_key 'u'
+## Example Configurations
 
-# Disable mute toggle keybinding
-set -g @theme_plugin_microphone_mute_key ''
+### Basic Setup
+
+```bash
+set -g @powerkit_plugins 'microphone'
 ```
 
-### Usage Examples
-```bash
-# Enable microphone plugin with mute toggle
-set -g @theme_plugins 'datetime,microphone,battery'
+### Custom Mute Key
 
-# Press prefix + m to toggle mute (notification will appear)
-# Visual feedback shows current state in status bar
+```bash
+set -g @powerkit_plugins 'microphone'
+set -g @powerkit_plugin_microphone_mute_key 'M'
 ```
 
-### Integration with Other Plugins
+### Subtle Colors
+
 ```bash
-# Combine with audio devices for complete audio monitoring
-set -g @theme_plugins 'microphone,audiodevices,volume'
+set -g @powerkit_plugins 'microphone'
+set -g @powerkit_plugin_microphone_active_accent_color 'warning'
+set -g @powerkit_plugin_microphone_active_accent_color_icon 'warning-strong'
 ```
 
-## 📚 Related
+### Paranoid Mode (Always Visible)
 
-- **[AudioDevices](AudioDevices)** - Audio device management and selection
-- **[Volume](Volume)** - System volume level display
-- **[Global Configuration](Global-Configuration)** - Theme-wide settings
+```bash
+set -g @powerkit_plugins 'microphone'
+# Low cache TTL for quick updates
+set -g @powerkit_plugin_microphone_cache_ttl '1'
+```
+
+## All Options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `icon` | `󰍬` | Active/unmuted icon |
+| `muted_icon` | `󰍭` | Muted icon |
+| `accent_color` | `secondary` | Idle content color |
+| `accent_color_icon` | `active` | Idle icon color |
+| `active_accent_color` | `error` | Active content color |
+| `active_accent_color_icon` | `error-strong` | Active icon color |
+| `muted_accent_color` | `warning` | Muted content color |
+| `muted_accent_color_icon` | `warning-strong` | Muted icon color |
+| `mute_key` | `m` | Keybinding to toggle mute |
+| `cache_ttl` | `1` | Cache time in seconds |
+
+## Display States
+
+| State | Icon | Color | Description |
+|-------|------|-------|-------------|
+| Active | `󰍬` | `error` | Microphone is recording |
+| Unmuted | `󰍬` | `secondary` | Microphone available |
+| Muted | `󰍭` | `warning` | Microphone is muted |
+
+## Interactive Features
+
+### Mute Toggle
+
+Press `prefix + m` (default) to toggle microphone mute:
+- Toggles the default audio source mute state
+- Shows a confirmation message in tmux
+- Status bar updates immediately
+
+## Troubleshooting
+
+### Plugin not showing
+
+1. Check PulseAudio is running:
+   ```bash
+   pactl info
+   ```
+
+2. Verify you have a microphone:
+   ```bash
+   pactl list sources short
+   ```
+
+### Mute toggle not working
+
+1. Check default source:
+   ```bash
+   pactl get-default-source
+   ```
+
+2. Test manual mute:
+   ```bash
+   pactl set-source-mute @DEFAULT_SOURCE@ toggle
+   ```
+
+### Active detection not working
+
+The plugin checks for active source outputs:
+```bash
+pactl list short source-outputs
+```
+
+If your application doesn't show here, it may be using direct ALSA access.

@@ -19,42 +19,42 @@ The hostname plugin displays your system's hostname, useful for identifying whic
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `@theme_plugin_hostname_icon` | `🖥️` | Icon for hostname display |
-| `@theme_plugin_hostname_accent_color` | `cyan` | Default accent color |
-| `@theme_plugin_hostname_accent_color_icon` | `cyan1` | Default icon accent color |
-| `@theme_plugin_hostname_format` | `short` | Display format (`short` or `full`) |
+| `@powerkit_plugin_hostname_icon` | `󰍹` | Icon for hostname display |
+| `@powerkit_plugin_hostname_accent_color` | `secondary` | Default accent color |
+| `@powerkit_plugin_hostname_accent_color_icon` | `active` | Default icon accent color |
+| `@powerkit_plugin_hostname_format` | `short` | Display format (`short` or `full`) |
 
 ## Configuration Examples
 
 ### Basic Setup
 
 ```bash
-set -g @theme_plugins 'hostname'
+set -g @powerkit_plugins 'hostname'
 ```
 
 ### Full Hostname (FQDN)
 
 ```bash
 # Show fully qualified domain name
-set -g @theme_plugin_hostname_format 'full'
+set -g @powerkit_plugin_hostname_format 'full'
 ```
 
 ### Custom Icon
 
 ```bash
 # Use different icon
-set -g @theme_plugin_hostname_icon '💻'
+set -g @powerkit_plugin_hostname_icon '💻'
 
 # Or use text
-set -g @theme_plugin_hostname_icon 'HOST'
+set -g @powerkit_plugin_hostname_icon 'HOST'
 ```
 
 ### Custom Colors
 
 ```bash
 # Use blue theme
-set -g @theme_plugin_hostname_accent_color 'blue'
-set -g @theme_plugin_hostname_accent_color_icon 'blue1'
+set -g @powerkit_plugin_hostname_accent_color 'primary'
+set -g @powerkit_plugin_hostname_accent_color_icon 'primary'
 ```
 
 ## Status Bar Display Examples
@@ -88,25 +88,25 @@ HOST myserver
 Perfect for distinguishing between different development machines:
 ```bash
 # Different colors for different environments
-set -g @theme_plugin_hostname_accent_color 'green'  # Production
+set -g @powerkit_plugin_hostname_accent_color 'success'  # Production
 # or
-set -g @theme_plugin_hostname_accent_color 'yellow' # Staging
+set -g @powerkit_plugin_hostname_accent_color 'warning' # Staging
 # or  
-set -g @theme_plugin_hostname_accent_color 'blue'   # Development
+set -g @powerkit_plugin_hostname_accent_color 'primary'   # Development
 ```
 
 ### SSH Sessions
 Helps identify which remote server you're connected to:
 ```bash
 # Show full domain to identify environment
-set -g @theme_plugin_hostname_format 'full'
+set -g @powerkit_plugin_hostname_format 'full'
 ```
 
 ### Container Environments
 Useful in Docker/Kubernetes environments where hostnames are auto-generated:
 ```bash
 # Keep it short in containers
-set -g @theme_plugin_hostname_format 'short'
+set -g @powerkit_plugin_hostname_format 'short'
 ```
 
 ## System Requirements
@@ -133,14 +133,14 @@ set -g @theme_plugin_hostname_format 'short'
 
 2. **Check plugin directly**:
    ```bash
-   ~/.config/tmux/plugins/tmux-tokyo-night/src/plugin/hostname.sh
+   ~/.config/tmux/plugins/tmux-powerkit/src/plugin/hostname.sh
    ```
 
 ### Hostname Too Long
 
 Use short format to reduce length:
 ```bash
-set -g @theme_plugin_hostname_format 'short'
+set -g @powerkit_plugin_hostname_format 'short'
 ```
 
 ### Wrong Hostname Displayed
@@ -170,19 +170,19 @@ You can create different tmux configurations for different environments:
 
 ```bash
 # In ~/.tmux.conf.production
-set -g @theme_plugin_hostname_accent_color 'red'
-set -g @theme_plugin_hostname_icon '🔴'
+set -g @powerkit_plugin_hostname_accent_color 'error'
+set -g @powerkit_plugin_hostname_icon '🔴'
 
 # In ~/.tmux.conf.development  
-set -g @theme_plugin_hostname_accent_color 'green'
-set -g @theme_plugin_hostname_icon '🟢'
+set -g @powerkit_plugin_hostname_accent_color 'success'
+set -g @powerkit_plugin_hostname_icon '🟢'
 ```
 
 ### Combined with Other Plugins
 
 Hostname works well with other system information plugins:
 ```bash
-set -g @theme_plugins 'hostname,datetime,uptime,git'
+set -g @powerkit_plugins 'hostname,datetime,uptime,git'
 ```
 
 ### SSH Integration
@@ -190,8 +190,8 @@ set -g @theme_plugins 'hostname,datetime,uptime,git'
 For SSH sessions, you might want to emphasize the hostname:
 ```bash
 # Make hostname more prominent in SSH sessions
-set -g @theme_plugin_hostname_format 'full'
-set -g @theme_plugin_hostname_accent_color 'yellow'
+set -g @powerkit_plugin_hostname_format 'full'
+set -g @powerkit_plugin_hostname_accent_color 'warning'
 ```
 
 ## Related Documentation

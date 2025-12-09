@@ -10,89 +10,95 @@ The LoadAvg plugin displays system load average (1, 5, or 15-minute intervals). 
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `@theme_plugin_loadavg_icon` | `󰊚` | Default icon |
-| `@theme_plugin_loadavg_accent_color` | `blue7` | Default accent color |
-| `@theme_plugin_loadavg_accent_color_icon` | `blue0` | Default icon accent color |
-| `@theme_plugin_loadavg_format` | `1` | Display format: `1`, `5`, `15`, or `all` |
-| `@theme_plugin_loadavg_cache_ttl` | `5` | Cache time in seconds |
-| `@theme_plugin_loadavg_display_condition` | `always` | Condition: `le`, `lt`, `ge`, `gt`, `eq`, `ne`, `always` |
-| `@theme_plugin_loadavg_display_threshold` | - | Show only when condition is met |
-| `@theme_plugin_loadavg_warning_threshold_multiplier` | `2` | Warning at 2x CPU cores |
-| `@theme_plugin_loadavg_critical_threshold_multiplier` | `4` | Critical at 4x CPU cores |
-| `@theme_plugin_loadavg_warning_threshold` | - | Override multiplier with absolute value |
-| `@theme_plugin_loadavg_critical_threshold` | - | Override multiplier with absolute value |
-| `@theme_plugin_loadavg_warning_accent_color` | `yellow` | Color for warning level |
-| `@theme_plugin_loadavg_warning_accent_color_icon` | `orange` | Icon color for warning |
-| `@theme_plugin_loadavg_critical_accent_color` | `red` | Color for critical level |
-| `@theme_plugin_loadavg_critical_accent_color_icon` | `red1` | Icon color for critical |
+| `@powerkit_plugin_loadavg_icon` | `󱦟` | Default icon |
+| `@powerkit_plugin_loadavg_accent_color` | `secondary` | Default accent color |
+| `@powerkit_plugin_loadavg_accent_color_icon` | `active` | Default icon accent color |
+| `@powerkit_plugin_loadavg_format` | `1` | Display format: `1`, `5`, `15`, or `all` |
+| `@powerkit_plugin_loadavg_cache_ttl` | `8` | Cache time in seconds |
+| `@powerkit_plugin_loadavg_warning_threshold_multiplier` | `2` | Warning at 2x CPU cores |
+| `@powerkit_plugin_loadavg_critical_threshold_multiplier` | `4` | Critical at 4x CPU cores |
+| `@powerkit_plugin_loadavg_warning_accent_color` | `warning` | Color for warning level |
+| `@powerkit_plugin_loadavg_warning_accent_color_icon` | `warning` | Icon color for warning |
+| `@powerkit_plugin_loadavg_critical_accent_color` | `error` | Color for critical level |
+| `@powerkit_plugin_loadavg_critical_accent_color_icon` | `error` | Icon color for critical |
+| `@powerkit_plugin_loadavg_display_condition` | `always` | Condição para exibir o plugin (`always`, `gt`, `lt`, `le`, `ge`, `eq`, `ne`) |
+| `@powerkit_plugin_loadavg_display_threshold` |  | Valor de referência para a condição de exibição |
 
 ## Configuration Examples
 
 ### Basic Setup
 
 ```bash
-set -g @theme_plugins 'loadavg'
+set -g @powerkit_plugins 'loadavg'
 ```
 
 ### Display Format
 
 ```bash
 # 1-minute average (default)
-set -g @theme_plugin_loadavg_format '1'
+set -g @powerkit_plugin_loadavg_format '1'
 
 # 5-minute average
-set -g @theme_plugin_loadavg_format '5'
+set -g @powerkit_plugin_loadavg_format '5'
 
 # 15-minute average
-set -g @theme_plugin_loadavg_format '15'
+set -g @powerkit_plugin_loadavg_format '15'
 
 # All three: "1.5 2.1 1.8"
-set -g @theme_plugin_loadavg_format 'all'
+set -g @powerkit_plugin_loadavg_format 'all'
 ```
 
 ### Conditional Display
 
 ```bash
 # Show only when load > 2.0
-set -g @theme_plugin_loadavg_display_threshold '2'
-set -g @theme_plugin_loadavg_display_condition 'gt'
+set -g @powerkit_plugin_loadavg_display_threshold '2'
+set -g @powerkit_plugin_loadavg_display_condition 'gt'
 
 # Show only when load < 1.0 (low load monitoring)
-set -g @theme_plugin_loadavg_display_threshold '1'
-set -g @theme_plugin_loadavg_display_condition 'le'
+set -g @powerkit_plugin_loadavg_display_threshold '1'
+set -g @powerkit_plugin_loadavg_display_condition 'le'
 ```
 
 ### Custom Thresholds
 
 ```bash
 # Using multiplier (default: 2x and 4x CPU cores)
-set -g @theme_plugin_loadavg_warning_threshold_multiplier '3'
-set -g @theme_plugin_loadavg_critical_threshold_multiplier '5'
+set -g @powerkit_plugin_loadavg_warning_threshold_multiplier '3'
+set -g @powerkit_plugin_loadavg_critical_threshold_multiplier '5'
 
 # Using absolute values (4-core system)
-set -g @theme_plugin_loadavg_warning_threshold '8'   # Warning at 8.0
-set -g @theme_plugin_loadavg_critical_threshold '12' # Critical at 12.0
+set -g @powerkit_plugin_loadavg_warning_threshold '8'   # Warning at 8.0
+set -g @powerkit_plugin_loadavg_critical_threshold '12' # Critical at 12.0
 ```
 
 ### Custom Icon and Colors
 
 ```bash
-set -g @theme_plugin_loadavg_icon '󰊚'
-set -g @theme_plugin_loadavg_accent_color 'blue'
+set -g @powerkit_plugin_loadavg_icon '󰊚'
+set -g @powerkit_plugin_loadavg_accent_color 'primary'
 ```
 
 ### Update Frequency
 
 ```bash
 # More frequent updates
-set -g @theme_plugin_loadavg_cache_ttl 2
+set -g @powerkit_plugin_loadavg_cache_ttl 2
 
 # Less frequent
-set -g @theme_plugin_loadavg_cache_ttl 10
+set -g @powerkit_plugin_loadavg_cache_ttl 10
 ```
 
 ## Output Format
 
+```
+
+### Exemplo: Exibir apenas quando load > 2.0
+
+```bash
+# Só mostra o plugin quando o load médio está acima de 2.0
+set -g @powerkit_plugin_loadavg_display_condition 'gt'
+set -g @powerkit_plugin_loadavg_display_threshold '2.0'
 ```
 󰊚 1.5       # 1-minute load average
 󰊚 0.8       # Low load
@@ -149,26 +155,26 @@ When load exceeds critical threshold (default: 4x CPU cores):
 
 ```bash
 # Enable load average monitoring
-set -g @theme_plugins 'cpu,memory,loadavg'
+set -g @powerkit_plugins 'cpu,memory,loadavg'
 
 # Show 5-minute average
-set -g @theme_plugin_loadavg_format '5'
+set -g @powerkit_plugin_loadavg_format '5'
 
 # Show only when load > 3.0
-set -g @theme_plugin_loadavg_display_condition 'gt'
-set -g @theme_plugin_loadavg_display_threshold '3'
+set -g @powerkit_plugin_loadavg_display_condition 'gt'
+set -g @powerkit_plugin_loadavg_display_threshold '3'
 
 # Custom thresholds for 8-core system
-set -g @theme_plugin_loadavg_warning_threshold '12'   # Warning at 1.5x cores
-set -g @theme_plugin_loadavg_critical_threshold '20'  # Critical at 2.5x cores
+set -g @powerkit_plugin_loadavg_warning_threshold '12'   # Warning at 1.5x cores
+set -g @powerkit_plugin_loadavg_critical_threshold '20'  # Critical at 2.5x cores
 
 # Custom colors
-set -g @theme_plugin_loadavg_accent_color 'blue'
-set -g @theme_plugin_loadavg_warning_accent_color 'yellow'
-set -g @theme_plugin_loadavg_critical_accent_color 'red'
+set -g @powerkit_plugin_loadavg_accent_color 'primary'
+set -g @powerkit_plugin_loadavg_warning_accent_color 'warning'
+set -g @powerkit_plugin_loadavg_critical_accent_color 'error'
 
 # Update every 3 seconds
-set -g @theme_plugin_loadavg_cache_ttl 3
+set -g @powerkit_plugin_loadavg_cache_ttl 3
 ```
 
 ## Troubleshooting
@@ -177,7 +183,7 @@ set -g @theme_plugin_loadavg_cache_ttl 3
 
 1. **Test directly**:
    ```bash
-   ~/.tmux/plugins/tmux-tokyo-night/src/plugin/loadavg.sh
+   ~/.tmux/plugins/tmux-powerkit/src/plugin/loadavg.sh
    ```
 
 2. **Check system load**:

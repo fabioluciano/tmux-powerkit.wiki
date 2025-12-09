@@ -1,231 +1,129 @@
 # Memory Plugin
 
-Monitor RAM usage in your status bar.
+Display RAM usage with dynamic threshold-based colors.
 
-## Overview
+## Basic Usage
 
-The memory plugin displays current memory usage with human-readable formatting (GB/MB). Shows both used and total memory for quick capacity assessment.
+```bash
+set -g @powerkit_plugins 'memory'
+```
 
 ## Configuration Options
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `@theme_plugin_memory_icon` | `` | Default icon |
-| `@theme_plugin_memory_accent_color` | `blue7` | Default accent color |
-| `@theme_plugin_memory_accent_color_icon` | `blue0` | Default icon accent color |
-| `@theme_plugin_memory_format` | `percent` | Display format: `percent` or `usage` (e.g., `4.2G/16G`) |
-| `@theme_plugin_memory_cache_ttl` | `5` | Cache time in seconds |
-| `@theme_plugin_memory_display_condition` | `always` | Condition: `le`, `lt`, `ge`, `gt`, `eq`, `ne`, `always` |
-| `@theme_plugin_memory_display_threshold` | - | Show only when condition is met |
-| `@theme_plugin_memory_warning_threshold` | `70` | Warning level (%) |
-| `@theme_plugin_memory_critical_threshold` | `90` | Critical level (%) |
-| `@theme_plugin_memory_warning_accent_color` | `yellow` | Color for warning level |
-| `@theme_plugin_memory_warning_accent_color_icon` | `orange` | Icon color for warning |
-| `@theme_plugin_memory_critical_accent_color` | `red` | Color for critical level |
-| `@theme_plugin_memory_critical_accent_color_icon` | `red1` | Icon color for critical |
+| `@powerkit_plugin_memory_icon` | `` | Memory icon |
+| `@powerkit_plugin_memory_accent_color` | `secondary` | Default accent color |
+| `@powerkit_plugin_memory_accent_color_icon` | `active` | Default icon accent color |
+| `@powerkit_plugin_memory_format` | `percent` | Display format: `percent`, `used`, `free`, `both` |
+| `@powerkit_plugin_memory_cache_ttl` | `5` | Cache time in seconds |
+| `@powerkit_plugin_memory_warning_threshold` | `70` | Warning threshold (%) |
+| `@powerkit_plugin_memory_critical_threshold` | `90` | Critical threshold (%) |
+| `@powerkit_plugin_memory_warning_accent_color` | `warning` | Warning accent color |
+| `@powerkit_plugin_memory_warning_accent_color_icon` | `warning-strong` | Warning icon color |
+| `@powerkit_plugin_memory_critical_accent_color` | `error` | Critical accent color |
+| `@powerkit_plugin_memory_critical_accent_color_icon` | `error-strong` | Critical icon color |
 
 ## Configuration Examples
 
-### Basic Setup
+### Format
 
 ```bash
-set -g @theme_plugins 'memory'
+# percent (default) - Shows "65%"
+set -g @powerkit_plugin_memory_format 'percent'
+
+# used - Shows "8.5G"
+set -g @powerkit_plugin_memory_format 'used'
+
+# free - Shows "7.5G"
+set -g @powerkit_plugin_memory_format 'free'
+
+# both - Shows "8.5G/16G"
+set -g @powerkit_plugin_memory_format 'both'
 ```
 
-### Display Format
+### Icon
 
 ```bash
-# Show as percentage (default)
-set -g @theme_plugin_memory_format 'percent'
-
-# Show as usage (e.g., 7.2G/16.0G)
-set -g @theme_plugin_memory_format 'usage'
+set -g @powerkit_plugin_memory_icon ''
 ```
 
-### Conditional Display
+### Colors
 
 ```bash
-# Show memory only when above 70%
-set -g @theme_plugin_memory_display_threshold '70'
-set -g @theme_plugin_memory_display_condition 'gt'
+# Normal state
+set -g @powerkit_plugin_memory_accent_color 'secondary'
+set -g @powerkit_plugin_memory_accent_color_icon 'active'
 
-# Show only when below 50% (low memory monitoring)
-set -g @theme_plugin_memory_display_threshold '50'
-set -g @theme_plugin_memory_display_condition 'le'
+# Warning state (70%+)
+set -g @powerkit_plugin_memory_warning_threshold '70'
+set -g @powerkit_plugin_memory_warning_accent_color 'warning'
+set -g @powerkit_plugin_memory_warning_accent_color_icon 'warning-strong'
+
+# Critical state (90%+)
+set -g @powerkit_plugin_memory_critical_threshold '90'
+set -g @powerkit_plugin_memory_critical_accent_color 'error'
+set -g @powerkit_plugin_memory_critical_accent_color_icon 'error-strong'
 ```
 
-### Custom Thresholds
+### Cache
 
 ```bash
-# Adjust warning/critical thresholds
-set -g @theme_plugin_memory_warning_threshold '75'
-set -g @theme_plugin_memory_critical_threshold '90'
-
-# Custom threshold colors
-set -g @theme_plugin_memory_warning_accent_color 'yellow'
-set -g @theme_plugin_memory_critical_accent_color 'red'
+# Cache TTL in seconds (default: 5)
+set -g @powerkit_plugin_memory_cache_ttl '5'
 ```
 
-### Custom Icon and Colors
+## Threshold Behavior
 
-```bash
-# Alternative icons
-set -g @theme_plugin_memory_icon '󰍛'
-set -g @theme_plugin_memory_accent_color 'yellow'
-```
+The plugin uses a 3-tier threshold system based on percentage used:
 
-### Update Frequency
-
-```bash
-# More frequent updates
-set -g @theme_plugin_memory_cache_ttl 2
-
-# Less frequent (save resources)
-set -g @theme_plugin_memory_cache_ttl 10
-```
-
-## Output Format
-
-Displays memory usage as `used/total`:
-
-```
- 7.2G/16.0G    # 7.2GB used out of 16GB total
- 512M/2.0G     # 512MB used out of 2GB total
- 15.8G/16.0G   # Nearly full memory
-```
-
-**Format**: The plugin automatically chooses appropriate units (GB/MB) for readability.
+1. **Normal** (below warning threshold): Default colors
+2. **Warning** (between warning and critical): Yellow/warning colors
+3. **Critical** (above critical threshold): Red/error colors
 
 ## Platform Support
 
-| Platform | Detection Method | Status |
-|----------|-----------------|--------|
-| macOS | `vm_stat` | ✅ Full |
-| Linux | `/proc/meminfo` | ✅ Full |
-| BSD | `sysctl hw.physmem` | ✅ Full |
+| Platform | Support | Method |
+|----------|---------|--------|
+| Linux | ✅ | `/proc/meminfo` |
+| macOS | ✅ | `vm_stat` |
+| WSL | ✅ | `/proc/meminfo` |
 
-## Calculation Details
+## Example Configurations
 
-### Linux
-Reads from `/proc/meminfo`:
-- **Total**: `MemTotal`
-- **Used**: `MemTotal - MemAvailable`
-
-### macOS
-Uses `vm_stat` command:
-- **Total**: `sysctl hw.memsize`
-- **Used**: Calculates from active + wired + compressed memory
-
-### BSD
-Uses `sysctl`:
-- **Total**: `hw.physmem`
-- **Used**: Calculates from kernel statistics
-
-## Complete Example
+### Show Used/Total
 
 ```bash
-# Enable memory monitoring
-set -g @theme_plugins 'datetime,cpu,memory,disk'
-
-# Custom memory icon
-set -g @theme_plugin_memory_icon '󰍛 '
-
-# Yellow accent color
-set -g @theme_plugin_memory_accent_color 'yellow'
-
-# Update every 3 seconds
-set -g @theme_plugin_memory_cache_ttl 3
+set -g @powerkit_plugin_memory_format 'both'
 ```
 
-## Interpretation
+### Lower Thresholds
 
-### Memory Usage Levels
-
-| Usage | Description | Action |
-|-------|-------------|--------|
-| < 50% | Plenty of free RAM | Normal operation |
-| 50-75% | Moderate usage | Monitor applications |
-| 75-90% | High usage | Consider closing apps |
-| > 90% | Critical | Risk of swapping/slowdown |
-
-### Common Patterns
-
-```
- 2.1G/8.0G     # Light usage (26%)
- 6.4G/16.0G    # Moderate usage (40%)
- 14.2G/16.0G   # Heavy usage (89%)
- 1.8G/2.0G     # Critical (90%)
-```
-
-## Troubleshooting
-
-### Memory showing 0
-
-1. **Test directly**:
-   ```bash
-   ~/.tmux/plugins/tmux-tokyo-night/src/plugin/memory.sh
-   ```
-
-2. **Verify system command** (Linux):
-   ```bash
-   cat /proc/meminfo
-   ```
-
-3. **Verify system command** (macOS):
-   ```bash
-   vm_stat
-   sysctl hw.memsize
-   ```
-
-### Incorrect values
-
-- **Linux**: Ensure `/proc/meminfo` is readable
-- **macOS**: Check `vm_stat` command output
-- **All**: Try clearing cache with a tmux reload
-
-### Format issues
-
-Fixed in recent versions - if you see `7.2G7415M/16.0G16384M`, update to the latest version.
-
-## Performance
-
-- **Update frequency**: Configurable via `cache_ttl` (default: 2s)
-- **Cache**: Cached to avoid constant system calls
-- **CPU impact**: Very low (simple file read or system call)
-- **Accuracy**: Reflects current memory state at update interval
-
-## Use Cases
-
-### Development
-Monitor memory during builds or running multiple services:
 ```bash
-set -g @theme_plugins 'cpu,memory'
+# More sensitive to memory usage
+set -g @powerkit_plugin_memory_warning_threshold '60'
+set -g @powerkit_plugin_memory_critical_threshold '80'
 ```
 
-### System Administration
-Track resource usage for capacity planning:
+### Faster Updates
+
 ```bash
-set -g @theme_plugins 'memory,disk,network,loadavg'
+# Update every 2 seconds
+set -g @powerkit_plugin_memory_cache_ttl '2'
 ```
 
-### Memory-Intensive Work
-Real-time monitoring for data processing or VMs:
-```bash
-set -g @theme_plugin_memory_cache_ttl 1  # 1-second updates
-set -g @theme_plugins 'memory,cpu,disk'
-```
+## All Options
 
-## Tips
-
-1. **Memory vs Swap**: This shows RAM only, not swap usage
-2. **Buffers/Cache**: On Linux, includes buffers/cache in "used" calculation
-3. **Watch trends**: Monitor over time to identify memory leaks
-4. **Combine with CPU**: High CPU + high memory often indicates resource issues
-5. **Update frequency**: 2-5 seconds is usually sufficient for memory monitoring
-
-## Related
-
-- [CPU Plugin](CPU) - Monitor processor usage
-- [Disk Plugin](Disk) - Monitor storage capacity
-- [LoadAvg Plugin](LoadAvg) - System load average
-- [Performance & Caching](Performance-Caching) - Optimize cache settings
+| Option | Default | Description |
+|--------|---------|-------------|
+| `icon` | `` | Memory icon |
+| `format` | `percent` | `percent`, `used`, `free`, or `both` |
+| `accent_color` | `secondary` | Normal content background |
+| `accent_color_icon` | `active` | Normal icon background |
+| `warning_threshold` | `70` | Warning threshold (%) |
+| `warning_accent_color` | `warning` | Warning content background |
+| `warning_accent_color_icon` | `warning-strong` | Warning icon background |
+| `critical_threshold` | `90` | Critical threshold (%) |
+| `critical_accent_color` | `error` | Critical content background |
+| `critical_accent_color_icon` | `error-strong` | Critical icon background |
+| `cache_ttl` | `5` | Cache time in seconds |
