@@ -38,6 +38,19 @@ The packages plugin is a unified package manager monitor that automatically dete
 | `@powerkit_plugin_packages_brew_options` | `--greedy` | Additional options for brew command |
 | `@powerkit_plugin_packages_cache_ttl` | `3600` | Cache time in seconds (1 hour) |
 
+## Smart Cache Invalidation
+
+The plugin automatically invalidates its cache when you perform a system upgrade. This means that after running `pacman -Syu`, `apt upgrade`, `brew upgrade`, etc., the package count will update immediately instead of waiting for the cache TTL to expire.
+
+**Monitored log files:**
+
+| Package Manager | Log File |
+|-----------------|----------|
+| pacman/yay | `/var/log/pacman.log` |
+| apt | `/var/log/dpkg.log` |
+| dnf | `/var/log/dnf.log` |
+| brew | `$(brew --prefix)/Cellar` directory mtime |
+
 ## Configuration Examples
 
 ### Basic Setup

@@ -29,6 +29,7 @@ The temperature plugin displays CPU temperature with intelligent color coding ba
 | `@powerkit_plugin_temperature_cache_ttl` | `10` | Cache time in seconds |
 | `@powerkit_plugin_temperature_warning_threshold` | `60` | Warning temperature threshold |
 | `@powerkit_plugin_temperature_critical_threshold` | `80` | Critical temperature threshold |
+| `@powerkit_plugin_temperature_hide_below_threshold` | `` | Hide plugin below this temp (empty = always show) |
 | `@powerkit_plugin_temperature_warning_accent_color` | `warning` | Warning temperature color |
 | `@powerkit_plugin_temperature_warning_accent_color_icon` | `warning-strong` | Warning icon color |
 | `@powerkit_plugin_temperature_critical_accent_color` | `error` | Critical temperature color |
@@ -72,6 +73,18 @@ set -g @powerkit_plugin_temperature_critical_color 'error-strong'
 # Update every 10 seconds instead of 5
 set -g @powerkit_plugin_temperature_cache_ttl '10'
 ```
+
+### Alert Mode (Show Only When Hot)
+
+```bash
+# Hide temperature below 50°C, show only as overheating alert
+set -g @powerkit_plugin_temperature_hide_below_threshold '50'
+
+# Or use the warning threshold to only show when concerning
+set -g @powerkit_plugin_temperature_hide_below_threshold '60'
+```
+
+This is useful if you only want to see temperature when it requires attention.
 
 ## Platform Support
 

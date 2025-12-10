@@ -19,6 +19,7 @@ The WiFi plugin displays your current WiFi network name (SSID) and signal streng
 | `@powerkit_plugin_wifi_show_ssid` | `true` | Show network name (SSID) |
 | `@powerkit_plugin_wifi_show_ip` | `false` | Show IP address instead of SSID |
 | `@powerkit_plugin_wifi_show_signal` | `false` | Show signal strength percentage |
+| `@powerkit_plugin_wifi_hide_when_connected` | `false` | Hide plugin when connected (alert mode) |
 | `@powerkit_plugin_wifi_cache_ttl` | `15` | Cache time in seconds |
 
 **Note:** Signal strength automatically changes icon: `󰤯` (0-20%), `󰤟` (21-40%), `󰤢` (41-60%), `󰤥` (61-80%), `󰤨` (81-100%)
@@ -61,6 +62,15 @@ set -g @powerkit_plugin_wifi_accent_color 'success'
 # More frequent updates
 set -g @powerkit_plugin_wifi_cache_ttl 5
 ```
+
+### Alert Mode (Show Only When Disconnected)
+
+```bash
+# Hide WiFi when connected, show only as disconnection alert
+set -g @powerkit_plugin_wifi_hide_when_connected 'true'
+```
+
+This is useful if you only want to see the WiFi indicator when there's a problem.
 
 ## Output Format
 

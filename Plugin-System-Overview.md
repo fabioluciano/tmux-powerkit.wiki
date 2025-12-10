@@ -80,6 +80,12 @@ set -g @powerkit_plugins 'datetime,battery,cpu,memory,git'
 | `battery` | Battery status | [Battery](Battery) |
 | `hostname` | System hostname | [Hostname](Hostname) |
 
+### 🔌 External Plugins
+
+| Feature | Description | Documentation |
+|---------|-------------|---------------|
+| `external()` | Integrate external tmux plugins | [External Plugins](External-Plugins) |
+
 ## Common Plugin Options
 
 All plugins support these common options:
