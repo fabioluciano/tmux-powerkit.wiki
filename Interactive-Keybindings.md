@@ -14,6 +14,7 @@ PowerKit includes several interactive features accessible via keybindings.
 | `prefix + m` | Microphone mute toggle | microphone |
 | `prefix + K` | Kubernetes context selector | kubernetes |
 | `prefix + N` | Kubernetes namespace selector | kubernetes |
+| `prefix + W` | Terraform workspace selector | terraform |
 
 ## Core Features
 
@@ -150,6 +151,29 @@ set -g @powerkit_plugin_kubernetes_namespace_selector_width '50%'
 set -g @powerkit_plugin_kubernetes_namespace_selector_height '50%'
 ```
 
+## Terraform/OpenTofu Navigation
+
+### Workspace Selector (`prefix + W`)
+
+Switch Terraform/OpenTofu workspaces:
+
+- Lists all available workspaces in current directory
+- Shows current workspace (marked with ●)
+- Option to create new workspace
+- Automatically clears cache after switching
+- Refreshes status bar immediately
+
+**Requirements:**
+- `terraform` or `tofu` installed
+- Must be in a directory with `.tf` files or `.terraform` folder
+
+**Configuration:**
+```bash
+set -g @powerkit_plugin_terraform_workspace_key 'W'
+```
+
+**Note:** Only works when inside a Terraform/OpenTofu project directory.
+
 ## Customizing Keybindings
 
 ### Changing Keys
@@ -198,6 +222,7 @@ set -g @powerkit_plugin_kubernetes_context_selector_height '40%'
 | Audio device selector | `pactl`, `fzf` | `SwitchAudioSource`, `fzf` |
 | Microphone mute | `pactl` | N/A |
 | Kubernetes selectors | `kubectl`, `fzf` | `kubectl`, `fzf` |
+| Terraform workspace selector | `terraform` or `tofu` | `terraform` or `tofu` |
 
 ### Installing fzf
 
@@ -251,6 +276,9 @@ set -g @powerkit_plugin_microphone_mute_key 'm'
 # Kubernetes navigation
 set -g @powerkit_plugin_kubernetes_context_selector_key 'K'
 set -g @powerkit_plugin_kubernetes_namespace_selector_key 'N'
+
+# Terraform/OpenTofu navigation
+set -g @powerkit_plugin_terraform_workspace_key 'W'
 
 # Popup sizes
 set -g @powerkit_options_width '80%'

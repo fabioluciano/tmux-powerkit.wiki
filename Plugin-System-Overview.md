@@ -1,6 +1,6 @@
 # Plugin System Overview
 
-PowerKit includes 26+ built-in plugins organized by category. Each plugin is fully customizable with semantic colors, icons, and behavior options.
+PowerKit includes 32+ built-in plugins organized by category. Each plugin is fully customizable with semantic colors, icons, and behavior options.
 
 ## Enabling Plugins
 
@@ -19,16 +19,19 @@ set -g @powerkit_plugins 'datetime,battery,cpu,memory,git'
 | Plugin | Description | Documentation |
 |--------|-------------|---------------|
 | `datetime` | Customizable date and time | [Datetime](Datetime) |
+| `timezones` | Multiple time zones | [Timezones](Timezones) |
 
 ### 🌡️ System Monitoring
 
 | Plugin | Description | Documentation |
 |--------|-------------|---------------|
 | `cpu` | CPU usage with thresholds | [CPU](CPU) |
+| `gpu` | GPU utilization | [GPU](GPU) |
 | `memory` | RAM usage | [Memory](Memory) |
 | `disk` | Disk space | [Disk](Disk) |
 | `loadavg` | System load average | [LoadAvg](LoadAvg) |
 | `temperature` | CPU temperature | [Temperature](Temperature) |
+| `fan` | Fan speed (RPM) | [Fan](Fan) |
 | `uptime` | System uptime | [Uptime](Uptime) |
 | `brightness` | Screen brightness | [Brightness](Brightness) |
 
@@ -40,6 +43,8 @@ set -g @powerkit_plugins 'datetime,battery,cpu,memory,git'
 | `wifi` | WiFi status | [WiFi](WiFi) |
 | `vpn` | VPN connection | [VPN](VPN) |
 | `external_ip` | Public IP address | [External_IP](External_IP) |
+| `ping` | Network latency | [Ping](Ping) |
+| `ssh` | SSH session indicator | [SSH](SSH) |
 | `bluetooth` | Bluetooth devices | [Bluetooth](Bluetooth) |
 | `weather` | Weather display | [Weather](Weather) |
 
@@ -50,6 +55,7 @@ set -g @powerkit_plugins 'datetime,battery,cpu,memory,git'
 | `git` | Git branch & status | [Git](Git) |
 | `kubernetes` | K8s context | [Kubernetes](Kubernetes) |
 | `cloud` | Cloud provider (AWS/GCP/Azure) | [Cloud](Cloud) |
+| `terraform` | Terraform/OpenTofu workspace | [Terraform](Terraform) |
 
 ### 🔐 Security
 
@@ -181,6 +187,7 @@ Some plugins provide keybindings even when not visible in the status bar:
 | `datetime` | ✅ | ✅ | ✅ |
 | `disk` | ✅ | ✅ | ✅ |
 | `external_ip` | ✅ | ✅ | ✅ |
+| `fan` | ✅ | ⚠️ | ✅ |
 | `git` | ✅ | ✅ | ✅ |
 | `hostname` | ✅ | ✅ | ✅ |
 | `kubernetes` | ✅ | ✅ | ✅ |
@@ -190,8 +197,12 @@ Some plugins provide keybindings even when not visible in the status bar:
 | `network` | ✅ | ✅ | ✅ |
 | `nowplaying` | ✅ | ✅ | ✅ |
 | `packages` | ✅ | ✅ | ✅ |
+| `ping` | ✅ | ✅ | ✅ |
 | `smartkey` | ✅ | ✅ | ❌ |
+| `ssh` | ✅ | ✅ | ✅ |
 | `temperature` | ✅ | ⚠️ | ⚠️ |
+| `terraform` | ✅ | ✅ | ✅ |
+| `timezones` | ✅ | ✅ | ✅ |
 | `uptime` | ✅ | ✅ | ✅ |
 | `volume` | ✅ | ✅ | ⚠️ |
 | `vpn` | ✅ | ✅ | ⚠️ |

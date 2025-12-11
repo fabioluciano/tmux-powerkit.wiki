@@ -1,6 +1,6 @@
 # PowerKit for tmux
 
-Welcome to the PowerKit documentation! PowerKit is a powerful, modular tmux status bar framework with 26+ built-in plugins.
+Welcome to the PowerKit documentation! PowerKit is a powerful, modular tmux status bar framework with 32+ built-in plugins.
 
 > **📢 Note:** This project was formerly known as `tmux-tokyo-night`. See [Migration Guide](Migration-Guide) for upgrade instructions.
 
@@ -17,7 +17,7 @@ Welcome to the PowerKit documentation! PowerKit is a powerful, modular tmux stat
 - [Custom Colors & Theming](Custom-Colors-Theming) - Semantic color system
 
 ### Features
-- [Plugin System Overview](Plugin-System-Overview) - All 26+ available plugins
+- [Plugin System Overview](Plugin-System-Overview) - All 32+ available plugins
 - [Interactive Keybindings](Interactive-Keybindings) - Popup helpers and selectors
 - [Performance & Caching](Performance-Caching) - Optimize for your workflow
 
@@ -27,18 +27,19 @@ Welcome to the PowerKit documentation! PowerKit is a powerful, modular tmux stat
 ## Available Plugins
 
 ### 📅 Time & Date
-- [Datetime](Datetime)
+- [Datetime](Datetime) | [Timezones](Timezones)
 
 ### 🌡️ System Monitoring
-- [CPU](CPU) | [Memory](Memory) | [Disk](Disk) | [LoadAvg](LoadAvg)
-- [Temperature](Temperature) | [Uptime](Uptime) | [Brightness](Brightness)
+- [CPU](CPU) | [GPU](GPU) | [Memory](Memory) | [Disk](Disk) | [LoadAvg](LoadAvg)
+- [Temperature](Temperature) | [Fan](Fan) | [Uptime](Uptime) | [Brightness](Brightness)
 
 ### 🌐 Network & Connectivity
 - [Network](Network) | [WiFi](WiFi) | [VPN](VPN)
-- [External IP](External_IP) | [Bluetooth](Bluetooth) | [Weather](Weather)
+- [External IP](External_IP) | [Ping](Ping) | [SSH](SSH)
+- [Bluetooth](Bluetooth) | [Weather](Weather)
 
 ### 💻 Development
-- [Git](Git) | [Kubernetes](Kubernetes) | [Cloud](Cloud)
+- [Git](Git) | [Kubernetes](Kubernetes) | [Cloud](Cloud) | [Terraform](Terraform)
 
 ### 🔐 Security
 - [SmartKey](SmartKey)
