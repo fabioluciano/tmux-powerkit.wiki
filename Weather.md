@@ -17,6 +17,7 @@ The weather plugin fetches real-time weather data from wttr.in and displays temp
 | `@powerkit_plugin_weather_unit` | ` ` | Unit: `m` (metric), `u` (USCS), `M` (metric m/s) |
 | `@powerkit_plugin_weather_format` | `compact` | Predefined or custom wttr.in format |
 | `@powerkit_plugin_weather_cache_ttl` | `900` | Cache time in seconds (15 min) |
+| `@powerkit_plugin_weather_icon_mode` | `dynamic` | Icon mode: `static` (use configured icon) or `dynamic` (use wttr condition symbol `%c` automatically) |
 
 **Predefined formats:** `compact` (`25° ☀️`), `full` (`25°C ☀️ H:73%`), `minimal` (`25°`), `detailed` (`São Paulo: 25°C ☀️`)
 
@@ -83,6 +84,20 @@ set -g @powerkit_plugin_weather_format 'detailed'
 # Custom: "%t %c"
 set -g @powerkit_plugin_weather_format '%t %c'
 ```
+
+### Dynamic Icon
+
+Dynamic mode uses the condition symbol (`%c`) from wttr as the plugin icon. It is independent of your text format:
+
+```bash
+# Enable dynamic icon
+set -g @powerkit_plugin_weather_icon_mode 'dynamic'
+
+# (Optional) include %c in the text format to avoid an extra lookup
+set -g @powerkit_plugin_weather_format '%t %c'
+```
+
+If `%c` is not in your format, the plugin fetches the symbol directly from wttr and uses the emoji as the icon.
 
 ### Update Frequency
 
