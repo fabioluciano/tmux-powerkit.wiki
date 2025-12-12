@@ -69,6 +69,33 @@ When enabled:
 - Inverse separators are used between plugins
 - Plugins appear to float on your terminal background
 
+## Status Bar Layout
+
+Choose how to arrange the status bar components:
+
+```bash
+# Single line layout (default) - windows and plugins on same line
+set -g @powerkit_bar_layout 'single'
+
+# Double line layout - windows on top, plugins on bottom
+set -g @powerkit_bar_layout 'double'
+```
+
+### Layout Comparison
+
+**Single Layout (default):**
+```
+[session] [windows...] [plugins...]
+```
+
+**Double Layout:**
+```
+[session] [windows...]
+                    [plugins...]
+```
+
+The double layout is useful when you have many windows or plugins and want to prevent the status bar from becoming too crowded.
+
 ## Separators
 
 Customize the separator style and characters between status elements.
