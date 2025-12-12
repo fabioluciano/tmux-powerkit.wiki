@@ -115,6 +115,18 @@ set -g @powerkit_transparent 'true'
 
 ## Custom Separators
 
+### Separator Style
+
+```bash
+# Rounded/pill style (default)
+set -g @powerkit_separator_style 'rounded'
+
+# Normal powerline arrows
+set -g @powerkit_separator_style 'normal'
+```
+
+### Separator Characters
+
 ```bash
 # Powerline style (default)
 set -g @powerkit_left_separator ''

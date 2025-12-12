@@ -14,6 +14,7 @@ Configure the overall appearance and behavior of your PowerKit status bar.
 | `@powerkit_disable_plugins` | `0` | Disable all plugins |
 | `@powerkit_status_left_length` | `100` | Left status max length |
 | `@powerkit_status_right_length` | `1000` | Right status max length |
+| `@powerkit_separator_style` | `rounded` | Separator style (`rounded` or `normal`) |
 | `@powerkit_left_separator` | `` | Left separator character |
 | `@powerkit_right_separator` | `` | Right separator character |
 | `@powerkit_left_separator_inverse` | `` | Inverse left separator |
@@ -70,7 +71,19 @@ When enabled:
 
 ## Separators
 
-Customize the separator characters between status elements.
+Customize the separator style and characters between status elements.
+
+### Separator Style
+
+Choose between rounded (pill effect) or normal (powerline arrows) separators:
+
+```bash
+# Rounded/pill style (default) - smooth curves at start/end
+set -g @powerkit_separator_style 'rounded'
+
+# Normal powerline style - arrows at start/end
+set -g @powerkit_separator_style 'normal'
+```
 
 ### Available Separators
 
@@ -266,6 +279,7 @@ set -g @powerkit_plugins 'datetime,git,kubernetes,cpu,memory,battery'
 set -g @powerkit_session_icon 'auto'
 
 # Separators
+set -g @powerkit_separator_style 'rounded'
 set -g @powerkit_left_separator ''
 set -g @powerkit_right_separator ''
 
