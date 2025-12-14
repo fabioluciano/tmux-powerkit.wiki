@@ -1,6 +1,6 @@
 # Plugin System Overview
 
-PowerKit includes 32+ built-in plugins organized by category. Each plugin is fully customizable with semantic colors, icons, and behavior options.
+PowerKit includes 36+ built-in plugins organized by category. Each plugin is fully customizable with semantic colors, icons, and behavior options.
 
 ## Enabling Plugins
 
@@ -54,6 +54,8 @@ set -g @powerkit_plugins 'datetime,battery,cpu,memory,git'
 |--------|-------------|---------------|
 | `git` | Git branch & status | [Git](Git) |
 | `github` | GitHub issues & PRs | [GitHub](GitHub) |
+| `gitlab` | GitLab issues & MRs | [GitLab](GitLab) |
+| `bitbucket` | Bitbucket issues & PRs | [Bitbucket](Bitbucket) |
 | `kubernetes` | K8s context | [Kubernetes](Kubernetes) |
 | `cloud` | Cloud provider (AWS/GCP/Azure) | [Cloud](Cloud) |
 | `terraform` | Terraform/OpenTofu workspace | [Terraform](Terraform) |
@@ -180,6 +182,7 @@ Some plugins provide keybindings even when not visible in the status bar:
 |--------|-------|-------|-----|
 | `audiodevices` | ✅ | ✅ | ✅ |
 | `battery` | ✅ | ✅ | ✅ |
+| `bitbucket` | ✅ | ✅ | ✅ |
 | `bluetooth` | ✅ | ✅ | ⚠️ |
 | `brightness` | ✅ | ❌ | ✅ |
 | `camera` | ✅ | ❌ | ❌ |
@@ -191,6 +194,7 @@ Some plugins provide keybindings even when not visible in the status bar:
 | `fan` | ✅ | ⚠️ | ✅ |
 | `git` | ✅ | ✅ | ✅ |
 | `github` | ✅ | ✅ | ✅ |
+| `gitlab` | ✅ | ✅ | ✅ |
 | `hostname` | ✅ | ✅ | ✅ |
 | `kubernetes` | ✅ | ✅ | ✅ |
 | `loadavg` | ✅ | ✅ | ✅ |

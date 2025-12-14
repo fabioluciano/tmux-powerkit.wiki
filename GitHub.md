@@ -15,8 +15,7 @@ set -g @powerkit_plugins 'github'
 | `@powerkit_plugin_github_icon` | `` | GitHub icon |
 | `@powerkit_plugin_github_accent_color` | `secondary` | Default accent color |
 | `@powerkit_plugin_github_accent_color_icon` | `active` | Default icon accent color |
-| `@powerkit_plugin_github_repos` | `tmux-powerkit` | Comma-separated list of repositories |
-| `@powerkit_plugin_github_user` | *(inferred)* | Default user/org for repos without owner prefix |
+| `@powerkit_plugin_github_repos` | `tmux-powerkit/tmux-powerkit` | Comma-separated list of repositories (owner/repo) |
 | `@powerkit_plugin_github_filter_user` | `` | Filter items by specific user (in issues/PRs/comments) |
 | `@powerkit_plugin_github_show_comments` | `off` | Show PR comment counts |
 | `@powerkit_plugin_github_token` | `` | GitHub Personal Access Token (PAT) |
@@ -29,15 +28,15 @@ set -g @powerkit_plugins 'github'
 ## Configuration Examples
 
 ### Repositories
-
-**Single repository (uses default user if set, or inferred):**
+ 
+**Single repository (must include owner):**
 ```bash
-set -g @powerkit_plugin_github_repos 'my-repo'
+set -g @powerkit_plugin_github_repos 'owner/repo'
 ```
-
-**Multiple repositories with explicit owners:**
+ 
+**Multiple repositories:**
 ```bash
-set -g @powerkit_plugin_github_repos 'owner/repo1,owner2/repo2'
+set -g @powerkit_plugin_github_repos 'owner1/repo1,owner2/repo2'
 ```
 
 ### Authentication (Recommended)
@@ -65,11 +64,13 @@ set -g @powerkit_plugin_github_show_comments 'on'
 ```
 
 ## Output Formats
-
-**Compact (Default):** `repo:3/1` (3 issues, 1 PR)
-**Detailed:** `repo: 3i/1p`
-**With Comments:** `repo:3/1/5` (3 issues, 1 PR, 5 comments)
-
+ 
+Display is the **sum** of all configured repositories.
+ 
+**Compact (Default):** ` 3 /  1` (3 issues, 1 PR total)
+**Detailed:** ` 3i /  1p`
+**With Comments:** ` 3 /  1 / 5`
+ 
 ```bash
 set -g @powerkit_plugin_github_format 'detailed'
 ```

@@ -1,6 +1,6 @@
 # PowerKit for tmux
 
-Welcome to the PowerKit documentation! PowerKit is a powerful, modular tmux status bar framework with 32+ built-in plugins.
+Welcome to the PowerKit documentation! PowerKit is a powerful, modular tmux status bar framework with 36+ built-in plugins.
 
 > **📢 Note:** This project was formerly known as `tmux-tokyo-night`. See [Migration Guide](Migration-Guide) for upgrade instructions.
 
@@ -34,12 +34,13 @@ Welcome to the PowerKit documentation! PowerKit is a powerful, modular tmux stat
 - [Temperature](Temperature) | [Fan](Fan) | [Uptime](Uptime) | [Brightness](Brightness)
 
 ### 🌐 Network & Connectivity
-- [Network](Network) | [WiFi](WiFi) | [VPN](VPN)
-- [External IP](External_IP) | [Ping](Ping) | [SSH](SSH)
-- [Bluetooth](Bluetooth) | [Weather](Weather)
+- [Network](Network) | [WiFi](WiFi) | [VPN](VPN) | [External IP](External_IP)
+- [Ping](Ping) | [SSH](SSH) | [Bluetooth](Bluetooth) | [Weather](Weather)
 
 ### 💻 Development
-- [Git](Git) | [Kubernetes](Kubernetes) | [Cloud](Cloud) | [Terraform](Terraform)
+- [Git](Git) | [Kubernetes](Kubernetes) | [Terraform](Terraform)
+- [Cloud](Cloud) | [CloudStatus](CloudStatus)
+- [GitHub](GitHub) | [GitLab](GitLab) | [Bitbucket](Bitbucket)
 
 ### 🔐 Security
 - [SmartKey](SmartKey)
