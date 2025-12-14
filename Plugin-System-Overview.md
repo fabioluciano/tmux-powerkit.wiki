@@ -53,6 +53,7 @@ set -g @powerkit_plugins 'datetime,battery,cpu,memory,git'
 | Plugin | Description | Documentation |
 |--------|-------------|---------------|
 | `git` | Git branch & status | [Git](Git) |
+| `github` | GitHub issues & PRs | [GitHub](GitHub) |
 | `kubernetes` | K8s context | [Kubernetes](Kubernetes) |
 | `cloud` | Cloud provider (AWS/GCP/Azure) | [Cloud](Cloud) |
 | `terraform` | Terraform/OpenTofu workspace | [Terraform](Terraform) |
@@ -189,6 +190,7 @@ Some plugins provide keybindings even when not visible in the status bar:
 | `external_ip` | ✅ | ✅ | ✅ |
 | `fan` | ✅ | ⚠️ | ✅ |
 | `git` | ✅ | ✅ | ✅ |
+| `github` | ✅ | ✅ | ✅ |
 | `hostname` | ✅ | ✅ | ✅ |
 | `kubernetes` | ✅ | ✅ | ✅ |
 | `loadavg` | ✅ | ✅ | ✅ |
