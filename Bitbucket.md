@@ -11,6 +11,7 @@ The `bitbucket` plugin monitors your Bitbucket Cloud repositories to display the
 | `@powerkit_plugin_bitbucket_repos` | `workspace/repo_slug` | Comma-separated list of repositories |
 | `@powerkit_plugin_bitbucket_token` | `` | App Password (username:app_password) |
 | `@powerkit_plugin_bitbucket_url` | `https://api.bitbucket.org/2.0` | API Base URL |
+| `@powerkit_plugin_bitbucket_separator` | ` | ` | Separator between parts (issues/PRs) |
  
 ### Visibility & Icons
  
@@ -37,8 +38,14 @@ set -g @powerkit_plugin_bitbucket_token "your_username:your_app_password"
  
 The plugin displays the **aggregated** count of all monitored repositories.
  
-- **Format**: `ICON ISSUES / ICON PRS`
-- **Example**: `  5 /  1` (5 Issues, 1 PR total)
+- **Format**: `ICON ISSUES | ICON PRS` (default `|`)
+- **Customize separator**:
+
+```bash
+set -g @powerkit_plugin_bitbucket_separator ' / '
+```
+
+- **Example**: `  5 |  1` (5 Issues, 1 PR total)
  
 If there is no activity (0 issues and 0 PRs), the plugin is hidden automatically.
  

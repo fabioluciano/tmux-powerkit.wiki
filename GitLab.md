@@ -11,6 +11,7 @@ The `gitlab` plugin monitors your GitLab repositories (both GitLab.com and Self-
 | `@powerkit_plugin_gitlab_repos` | `gitlab-org/gitlab` | Comma-separated list of repositories (owner/repo) |
 | `@powerkit_plugin_gitlab_token` | `` | Private Token (Required for private repos/higher limits) |
 | `@powerkit_plugin_gitlab_url` | `https://gitlab.com` | Base URL (Change for self-hosted instances) |
+| `@powerkit_plugin_gitlab_separator` | ` | ` | Separator between parts (issues/MRs) |
  
 ### Visibility & Icons
  
@@ -35,8 +36,14 @@ set -g @powerkit_plugin_gitlab_repos "group/project"
  
 The plugin displays the **aggregated** count of all monitored repositories.
  
-- **Format**: `ICON ISSUES / ICON MRS`
-- **Example**: `  10 /  2` (10 Issues, 2 MRs total)
+- **Format**: `ICON ISSUES | ICON MRS` (default `|`)
+- **Customize separator**:
+
+```bash
+set -g @powerkit_plugin_gitlab_separator ' / '
+```
+
+- **Example**: `  10 |  2` (10 Issues, 2 MRs total)
  
 If there is no activity (0 issues and 0 MRs), the plugin is hidden automatically.
  
