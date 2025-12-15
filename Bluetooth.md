@@ -21,6 +21,7 @@ The Bluetooth plugin displays Bluetooth connectivity status and connected device
 | `@powerkit_plugin_bluetooth_connected_accent_color_icon` | `success` | Icon color when connected |
 | `@powerkit_plugin_bluetooth_show_device` | `true` | Show connected device name |
 | `@powerkit_plugin_bluetooth_show_battery` | `true` | Show battery level if available |
+| `@powerkit_plugin_bluetooth_battery_type` | `min` | Battery display mode: `min`, `left`, `right`, `case`, or `all` |
 | `@powerkit_plugin_bluetooth_format` | `all` | Display format: `first`, `count`, or `all` |
 | `@powerkit_plugin_bluetooth_max_length` | `25` | Max device name length |
 | `@powerkit_plugin_bluetooth_cache_ttl` | `20` | Cache time in seconds |
@@ -42,6 +43,33 @@ set -g @powerkit_plugin_bluetooth_show_device 'true'
 # Show device battery level
 set -g @powerkit_plugin_bluetooth_show_battery 'true'
 ```
+
+### Battery Display Mode (TWS Earbuds / AirPods)
+
+For devices with multiple batteries (Left, Right, Case), choose which to display:
+
+```bash
+# Show minimum battery between Left/Right earbuds (default, ignores Case)
+set -g @powerkit_plugin_bluetooth_battery_type 'min'
+
+# Show all batteries (L:68% / R:67% / C:60%)
+set -g @powerkit_plugin_bluetooth_battery_type 'all'
+
+# Show only left earbud
+set -g @powerkit_plugin_bluetooth_battery_type 'left'
+
+# Show only right earbud
+set -g @powerkit_plugin_bluetooth_battery_type 'right'
+
+# Show only case battery
+set -g @powerkit_plugin_bluetooth_battery_type 'case'
+```
+
+**Examples:**
+- `min`: `AirPods Pro (67%)` - Shows the lower battery between earbuds
+- `all`: `AirPods Pro (L:68% / R:67% / C:60%)` - Shows all batteries
+- `left`: `AirPods Pro (L:68%)` - Shows only left earbud
+- `case`: `AirPods Pro (Case:60%)` - Shows only case battery
 
 ### Display Format
 
@@ -96,21 +124,21 @@ This keeps your status bar clean when Bluetooth is not in use.
 
 | Platform | Detection Method | Status | Battery Support |
 |----------|-----------------|--------|-----------------|
-| macOS | `blueutil` / `system_profiler` | ✅ Full | ⚠️ Limited* |
+| macOS | `blueutil` + `system_profiler` | ✅ Full | ✅ Full (AirPods, Magic Mouse, etc.) |
 | Linux | `bluetoothctl` / `hcitool` | ✅ Full | ❌ Not available |
 | BSD | Limited | ⚠️ Partial | ❌ Not available |
 
-**\*Battery Support on macOS:**
-- **AirPods/AirPods Pro**: Full battery support (Case, Left, Right)
-- **Beats by Apple**: Full battery support
-- **Other devices**: Limited - depends on device reporting battery via Bluetooth HFP
+**Battery Support on macOS:**
+- **AirPods/AirPods Pro**: ✅ Full support (shows Case, Left, or Right battery level)
+- **Beats by Apple**: ✅ Full support
+- **Magic Mouse/Keyboard/Trackpad**: ✅ Full support
+- **Other devices**: ⚠️ Limited - depends on device capabilities
 
-**To improve battery detection on macOS**, install `blueutil`:
-```bash
-brew install blueutil
-```
+**Requirements for macOS:**
+- `blueutil` (recommended): `brew install blueutil`
+- `system_profiler` (built-in) - provides battery info for AirPods and similar devices
 
-**Note**: Not all Bluetooth devices report battery levels. Even if macOS shows battery in the menu bar (using private APIs), command-line tools may not have access to this information.
+The plugin automatically combines data from both `blueutil` and `system_profiler` to provide the best battery information available for your devices.
 
 ## Battery Information
 
@@ -118,25 +146,45 @@ The plugin can display battery levels for connected Bluetooth devices when avail
 
 ### Devices That Report Battery
 
-✅ **Full Support:**
-- Apple AirPods/AirPods Pro (Case, Left, Right percentages)
+✅ **Full Support (via system_profiler):**
+- Apple AirPods/AirPods Pro/AirPods Max (Case, Left, Right percentages)
 - Beats by Apple headphones
 - Apple Magic Mouse/Keyboard/Trackpad
+- Other Apple Bluetooth accessories
 
-⚠️ **Limited Support:**
-- Some modern Bluetooth headphones (Sony, Bose, etc.)
-- Devices supporting Bluetooth HFP with Battery Status
+❌ **Not Accessible via Command Line:**
+- Most third-party Bluetooth headphones/earbuds
+- Non-Apple Bluetooth devices
 
-❌ **No Support:**
-- Older Bluetooth devices
-- Devices without battery reporting capability
-- Many third-party Bluetooth accessories
+**Important Note:** Many Bluetooth devices show battery level in the macOS menu bar, but this information is **NOT accessible via command-line tools**. The macOS menu bar uses private APIs that `blueutil` and `system_profiler` cannot access.
 
-### Why Some Devices Don't Show Battery
+**Examples of devices that show in menu bar but not in terminal:**
+- Sony WH-1000XM series
+- Bose QuietComfort series
+- Most TWS earbuds from Samsung, Jabra, etc.
+- Generic Bluetooth headphones
 
-**Scenario**: You see battery in macOS menu bar, but not in tmux
+This is a macOS limitation, not a plugin issue. Only Apple devices and a few specific models expose battery information through the Bluetooth HFP (Hands-Free Profile) in a way that's accessible to command-line tools.
 
-**Reason**: macOS uses **private CoreBluetooth APIs** that aren't accessible via command-line tools like `system_profiler` or `blueutil`. The plugin can only access battery information that devices explicitly report through standard Bluetooth protocols.
+### Troubleshooting: "Why doesn't my device show battery?"
+
+**Q: My device shows battery in the macOS menu bar, but not in tmux. Why?**
+
+**A:** macOS uses **private CoreBluetooth APIs** for the menu bar that aren't accessible via command-line tools. The plugin can only show battery for devices that report it through:
+- `system_profiler SPBluetoothDataType` (Apple devices)
+- `blueutil --info` (some HFP-compliant devices)
+
+**To check if your device is supported:**
+
+```bash
+# Check system_profiler
+system_profiler SPBluetoothDataType | grep -A 5 "Your Device Name" | grep Battery
+
+# Check blueutil
+blueutil --info <mac-address> | grep -i battery
+```
+
+If neither command shows battery information, it's not accessible via terminal.
 
 ### Display Format
 
