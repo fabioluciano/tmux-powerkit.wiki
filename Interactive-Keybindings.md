@@ -1,39 +1,38 @@
 # Interactive Keybindings
 
-PowerKit includes several interactive features accessible via keybindings.
+PowerKit includes several interactive features accessible via keybindings. All keybindings use the `Alt` modifier by default to avoid conflicts with tmux's built-in bindings.
 
 ## Available Keybindings
 
 | Keybinding | Feature | Plugin |
 |------------|---------|--------|
-| `prefix + ?` | Options viewer | Core |
-| `prefix + B` | Keybindings viewer | Core |
-| `prefix + Q` | Clear all caches | Core |
-| `prefix + J` | Audio input selector | audiodevices |
-| `prefix + O` | Audio output selector | audiodevices |
-| `prefix + m` | Microphone mute toggle | microphone |
-| `prefix + K` | Kubernetes context selector | kubernetes |
-| `prefix + N` | Kubernetes namespace selector | kubernetes |
-| `prefix + W` | Terraform workspace selector | terraform |
+| `prefix + Alt-?` | Options viewer | Core |
+| `prefix + Alt-b` | Keybindings viewer | Core |
+| `prefix + Alt-r` | Clear all caches | Core |
+| `prefix + Alt-a` | Audio input selector | audiodevices |
+| `prefix + Alt-s` | Audio output selector | audiodevices |
+| `prefix + Alt-k` | Kubernetes context selector | kubernetes |
+| `prefix + Alt-j` | Kubernetes namespace selector | kubernetes |
+| `prefix + Alt-t` | Terraform workspace selector | terraform |
 
 ## Core Features
 
-### Options Viewer (`prefix + ?`)
+### Options Viewer (`prefix + Alt-?`)
 
 Browse all available PowerKit options in a searchable popup:
 
 - Shows all `@powerkit_*` options
-- Displays current values
+- Displays current values and defaults
 - Filterable with fzf
 
 **Configuration:**
 ```bash
-set -g @powerkit_options_key '?'
+set -g @powerkit_options_key 'M-?'
 set -g @powerkit_options_width '80%'
 set -g @powerkit_options_height '80%'
 ```
 
-### Keybindings Viewer (`prefix + B`)
+### Keybindings Viewer (`prefix + Alt-b`)
 
 View all tmux keybindings in a searchable popup:
 
@@ -43,12 +42,12 @@ View all tmux keybindings in a searchable popup:
 
 **Configuration:**
 ```bash
-set -g @powerkit_keybindings_key 'B'
+set -g @powerkit_keybindings_key 'M-b'
 set -g @powerkit_keybindings_width '80%'
 set -g @powerkit_keybindings_height '80%'
 ```
 
-### Cache Cleaner (`prefix + Q`)
+### Cache Cleaner (`prefix + Alt-r`)
 
 Instantly clear all plugin caches for a fresh status update:
 
@@ -58,70 +57,53 @@ Instantly clear all plugin caches for a fresh status update:
 
 **Configuration:**
 ```bash
-set -g @powerkit_plugin_cache_clear_key 'Q'
+set -g @powerkit_plugin_cache_clear_key 'M-r'
 ```
 
 ## Audio Device Selection
 
-### Input Device Selector (`prefix + J`)
+### Input Device Selector (`prefix + Alt-a`)
 
 Select audio input device (microphone):
 
 - Lists all available input devices
-- Shows current selection
+- Shows current selection (marked with ●)
 - Instant switch on selection
 
 **Requirements:**
-- Linux: `pactl` (PulseAudio)
+- Linux: `pactl` (PulseAudio/PipeWire)
 - macOS: `SwitchAudioSource`
 
 **Configuration:**
 ```bash
-set -g @powerkit_plugin_audiodevices_input_key 'J'
+set -g @powerkit_plugin_audiodevices_input_key 'M-a'
 ```
 
-### Output Device Selector (`prefix + O`)
+### Output Device Selector (`prefix + Alt-s`)
 
 Select audio output device (speakers/headphones):
 
 - Lists all available output devices
-- Shows current selection
+- Shows current selection (marked with ●)
 - Instant switch on selection
 
 **Configuration:**
 ```bash
-set -g @powerkit_plugin_audiodevices_output_key 'O'
+set -g @powerkit_plugin_audiodevices_output_key 'M-s'
 ```
 
 **Note:** Audio keybindings work even when `@powerkit_plugin_audiodevices_show 'off'`.
 
-## Microphone Control
-
-### Mute Toggle (`prefix + m`)
-
-Toggle microphone mute state:
-
-- Mutes/unmutes default input device
-- Visual feedback in status bar (if microphone plugin enabled)
-- Works system-wide
-
-**Requirements:**
-- Linux: `pactl` (PulseAudio)
-
-**Configuration:**
-```bash
-set -g @powerkit_plugin_microphone_mute_key 'm'
-```
-
 ## Kubernetes Navigation
 
-### Context Selector (`prefix + K`)
+### Context Selector (`prefix + Alt-k`)
 
 Switch Kubernetes contexts:
 
 - Lists all available contexts from kubeconfig
 - Shows current context
 - Instant switch on selection
+- Works even if current cluster is down
 
 **Requirements:**
 - `kubectl` installed
@@ -129,31 +111,30 @@ Switch Kubernetes contexts:
 
 **Configuration:**
 ```bash
-set -g @powerkit_plugin_kubernetes_context_selector_key 'K'
+set -g @powerkit_plugin_kubernetes_context_selector_key 'M-k'
 set -g @powerkit_plugin_kubernetes_context_selector_width '50%'
 set -g @powerkit_plugin_kubernetes_context_selector_height '50%'
 ```
 
-### Namespace Selector (`prefix + N`)
+### Namespace Selector (`prefix + Alt-j`)
 
 Switch Kubernetes namespaces:
 
 - Lists namespaces in current context
 - Shows current namespace
 - Requires cluster connectivity
-
-**Note:** Shows error message if cluster is unreachable.
+- Shows error via toast if cluster is unreachable
 
 **Configuration:**
 ```bash
-set -g @powerkit_plugin_kubernetes_namespace_selector_key 'N'
+set -g @powerkit_plugin_kubernetes_namespace_selector_key 'M-j'
 set -g @powerkit_plugin_kubernetes_namespace_selector_width '50%'
 set -g @powerkit_plugin_kubernetes_namespace_selector_height '50%'
 ```
 
 ## Terraform/OpenTofu Navigation
 
-### Workspace Selector (`prefix + W`)
+### Workspace Selector (`prefix + Alt-t`)
 
 Switch Terraform/OpenTofu workspaces:
 
@@ -169,7 +150,7 @@ Switch Terraform/OpenTofu workspaces:
 
 **Configuration:**
 ```bash
-set -g @powerkit_plugin_terraform_workspace_key 'W'
+set -g @powerkit_plugin_terraform_workspace_key 'M-t'
 ```
 
 **Note:** Only works when inside a Terraform/OpenTofu project directory.
@@ -181,12 +162,21 @@ set -g @powerkit_plugin_terraform_workspace_key 'W'
 To change any keybinding, set the corresponding option:
 
 ```bash
-# Change options viewer to 'h' instead of '?'
+# Change options viewer to 'h' instead of 'Alt-?'
 set -g @powerkit_options_key 'h'
 
 # Change kubernetes context to 'C-k' (Ctrl+k)
 set -g @powerkit_plugin_kubernetes_context_selector_key 'C-k'
 ```
+
+### Key Notation
+
+| Notation | Meaning | Example |
+|----------|---------|---------|
+| `M-x` | Alt + x | `M-k` = Alt+k |
+| `C-x` | Ctrl + x | `C-k` = Ctrl+k |
+| `S-x` | Shift + x | `S-k` = Shift+k |
+| `x` | Just x | `k` = k |
 
 ### Disabling Keybindings
 
@@ -196,8 +186,9 @@ Set the key to empty string to disable:
 # Disable options viewer keybinding
 set -g @powerkit_options_key ''
 
-# Disable microphone mute toggle
-set -g @powerkit_plugin_microphone_mute_key ''
+# Disable kubernetes selectors
+set -g @powerkit_plugin_kubernetes_context_selector_key ''
+set -g @powerkit_plugin_kubernetes_namespace_selector_key ''
 ```
 
 ### Popup Dimensions
@@ -220,7 +211,6 @@ set -g @powerkit_plugin_kubernetes_context_selector_height '40%'
 |---------|-------|-------|
 | Options/Keybindings viewer | `fzf` | `fzf` |
 | Audio device selector | `pactl`, `fzf` | `SwitchAudioSource`, `fzf` |
-| Microphone mute | `pactl` | N/A |
 | Kubernetes selectors | `kubectl`, `fzf` | `kubectl`, `fzf` |
 | Terraform workspace selector | `terraform` or `tofu` | `terraform` or `tofu` |
 
@@ -247,12 +237,13 @@ dnf install fzf
 1. Ensure tmux version supports `display-popup` (3.2+)
 2. Check if `fzf` is installed
 3. Verify keybinding isn't conflicting with another binding
+4. Use `prefix + Alt-b` to see all current bindings
 
 ### Audio Selector Not Working
 
 1. Check if required tool is installed (`pactl` or `SwitchAudioSource`)
 2. Verify audio service is running
-3. Check `prefix + ?` to see current key binding
+3. Check `prefix + Alt-?` to see current key binding
 
 ### Kubernetes Selector Shows Error
 
@@ -260,25 +251,32 @@ dnf install fzf
 2. Check kubeconfig is valid: `kubectl config get-contexts`
 3. For namespace selector, verify cluster is reachable
 
+### Keybinding Conflicts
+
+If a keybinding doesn't work, it may conflict with tmux defaults or other plugins:
+
+1. Check conflicts: `tmux list-keys | grep <key>`
+2. Change the PowerKit keybinding to a different key
+3. Or unbind the conflicting key: `unbind <key>`
+
 ## Example Configuration
 
 ```bash
-# Core keybindings
-set -g @powerkit_options_key '?'
-set -g @powerkit_keybindings_key 'B'
-set -g @powerkit_plugin_cache_clear_key 'Q'
+# Core keybindings (using Alt modifier)
+set -g @powerkit_options_key 'M-?'
+set -g @powerkit_keybindings_key 'M-b'
+set -g @powerkit_plugin_cache_clear_key 'M-r'
 
 # Audio controls
-set -g @powerkit_plugin_audiodevices_input_key 'J'
-set -g @powerkit_plugin_audiodevices_output_key 'O'
-set -g @powerkit_plugin_microphone_mute_key 'm'
+set -g @powerkit_plugin_audiodevices_input_key 'M-a'
+set -g @powerkit_plugin_audiodevices_output_key 'M-s'
 
 # Kubernetes navigation
-set -g @powerkit_plugin_kubernetes_context_selector_key 'K'
-set -g @powerkit_plugin_kubernetes_namespace_selector_key 'N'
+set -g @powerkit_plugin_kubernetes_context_selector_key 'M-k'
+set -g @powerkit_plugin_kubernetes_namespace_selector_key 'M-j'
 
 # Terraform/OpenTofu navigation
-set -g @powerkit_plugin_terraform_workspace_key 'W'
+set -g @powerkit_plugin_terraform_workspace_key 'M-t'
 
 # Popup sizes
 set -g @powerkit_options_width '80%'

@@ -15,7 +15,7 @@ The Ping plugin shows round-trip latency (in milliseconds) to a specified host, 
 | `@powerkit_plugin_ping_count` | `1` | Number of ping packets to send |
 | `@powerkit_plugin_ping_timeout` | `2` | Timeout in seconds |
 | `@powerkit_plugin_ping_unit` | `ms` | Unit suffix |
-| `@powerkit_plugin_ping_cache_ttl` | `10` | Cache duration in seconds |
+| `@powerkit_plugin_ping_cache_ttl` | `15` | Cache duration in seconds |
 | `@powerkit_plugin_ping_warning_threshold` | `100` | Latency (ms) to trigger warning color |
 | `@powerkit_plugin_ping_critical_threshold` | `300` | Latency (ms) to trigger critical color |
 

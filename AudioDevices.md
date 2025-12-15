@@ -20,7 +20,7 @@ set -g @powerkit_plugins 'audiodevices'
 | `@powerkit_plugin_audiodevices_show` | `both` | Display mode: `both`, `input`, `output`, `off` |
 | `@powerkit_plugin_audiodevices_separator` | ` \| ` | Separator between input/output (both mode) |
 | `@powerkit_plugin_audiodevices_max_length` | `15` | Max device name length |
-| `@powerkit_plugin_audiodevices_cache_ttl` | `8` | Cache time in seconds |
+| `@powerkit_plugin_audiodevices_cache_ttl` | `15` | Cache time in seconds |
 | `@powerkit_plugin_audiodevices_input_key` | `J` | Input selector keybinding (prefix + key) |
 | `@powerkit_plugin_audiodevices_output_key` | `O` | Output selector keybinding (prefix + key) |
 
@@ -79,7 +79,7 @@ set -g @powerkit_plugin_audiodevices_accent_color_icon 'active'
 
 ```bash
 # Cache TTL in seconds
-set -g @powerkit_plugin_audiodevices_cache_ttl '8'
+set -g @powerkit_plugin_audiodevices_cache_ttl '15'
 ```
 
 ### Interactive Selectors
@@ -170,7 +170,7 @@ set -g @powerkit_plugin_audiodevices_output_key 'O'
 | `show` | `both` | Display mode: `both`, `input`, `output`, `off` |
 | `separator` | ` \| ` | Separator between input/output |
 | `max_length` | `15` | Max device name length |
-| `cache_ttl` | `8` | Cache time in seconds |
+| `cache_ttl` | `15` | Cache time in seconds |
 | `input_key` | `J` | Keybinding for input selector |
 | `output_key` | `O` | Keybinding for output selector |
 

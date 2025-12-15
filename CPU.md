@@ -15,7 +15,7 @@ set -g @powerkit_plugins 'cpu'
 | `@powerkit_plugin_cpu_icon` | `` | CPU icon |
 | `@powerkit_plugin_cpu_accent_color` | `secondary` | Default accent color |
 | `@powerkit_plugin_cpu_accent_color_icon` | `active` | Default icon accent color |
-| `@powerkit_plugin_cpu_cache_ttl` | `3` | Cache time in seconds |
+| `@powerkit_plugin_cpu_cache_ttl` | `5` | Cache time in seconds |
 | `@powerkit_plugin_cpu_warning_threshold` | `70` | Warning threshold (%) |
 | `@powerkit_plugin_cpu_critical_threshold` | `90` | Critical threshold (%) |
 | `@powerkit_plugin_cpu_warning_accent_color` | `warning` | Warning accent color |
@@ -52,8 +52,8 @@ set -g @powerkit_plugin_cpu_critical_accent_color_icon 'error-strong'
 ### Cache
 
 ```bash
-# Cache TTL in seconds (default: 3)
-set -g @powerkit_plugin_cpu_cache_ttl '3'
+# Cache TTL in seconds (default: 5)
+set -g @powerkit_plugin_cpu_cache_ttl '5'
 ```
 
 ## Threshold Behavior
@@ -108,4 +108,4 @@ set -g @powerkit_plugin_cpu_icon '󰻠'
 | `critical_threshold` | `90` | Critical threshold (%) |
 | `critical_accent_color` | `error` | Critical content background |
 | `critical_accent_color_icon` | `error-strong` | Critical icon background |
-| `cache_ttl` | `3` | Cache time in seconds |
+| `cache_ttl` | `5` | Cache time in seconds |

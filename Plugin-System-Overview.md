@@ -1,6 +1,6 @@
 # Plugin System Overview
 
-PowerKit includes 36+ built-in plugins organized by category. Each plugin is fully customizable with semantic colors, icons, and behavior options.
+PowerKit includes 37+ built-in plugins organized by category. Each plugin is fully customizable with semantic colors, icons, and behavior options.
 
 ## Enabling Plugins
 
@@ -58,6 +58,7 @@ set -g @powerkit_plugins 'datetime,battery,cpu,memory,git'
 | `bitbucket` | Bitbucket issues & PRs | [Bitbucket](Bitbucket) |
 | `kubernetes` | K8s context | [Kubernetes](Kubernetes) |
 | `cloud` | Cloud provider (AWS/GCP/Azure) | [Cloud](Cloud) |
+| `cloudstatus` | Cloud provider status pages | [CloudStatus](CloudStatus) |
 | `terraform` | Terraform/OpenTofu workspace | [Terraform](Terraform) |
 
 ### 🔐 Security
@@ -166,15 +167,20 @@ set -g @powerkit_plugin_audiodevices_show 'both'
 
 ## Interactive Keybindings
 
-Some plugins provide keybindings even when not visible in the status bar:
+Some plugins provide keybindings even when not visible in the status bar. All keybindings use the `Alt` modifier by default to avoid conflicts with tmux's built-in bindings:
 
 | Plugin | Keybinding | Action |
 |--------|------------|--------|
-| `audiodevices` | `prefix + J` | Input device selector |
-| `audiodevices` | `prefix + O` | Output device selector |
-| `microphone` | `prefix + m` | Toggle mute |
-| `kubernetes` | `prefix + K` | Context selector |
-| `kubernetes` | `prefix + N` | Namespace selector |
+| Core | `prefix + Alt-?` | Options viewer |
+| Core | `prefix + Alt-b` | Keybindings viewer |
+| Core | `prefix + Alt-r` | Clear all caches (refresh) |
+| `audiodevices` | `prefix + Alt-a` | Audio input selector |
+| `audiodevices` | `prefix + Alt-s` | Audio output (sound) selector |
+| `kubernetes` | `prefix + Alt-k` | Context selector |
+| `kubernetes` | `prefix + Alt-j` | Namespace selector |
+| `terraform` | `prefix + Alt-t` | Workspace selector |
+
+See [Interactive Keybindings](Interactive-Keybindings) for full documentation.
 
 ## Platform Compatibility
 
@@ -187,6 +193,7 @@ Some plugins provide keybindings even when not visible in the status bar:
 | `brightness` | ✅ | ❌ | ✅ |
 | `camera` | ✅ | ❌ | ❌ |
 | `cloud` | ✅ | ✅ | ✅ |
+| `cloudstatus` | ✅ | ✅ | ✅ |
 | `cpu` | ✅ | ✅ | ✅ |
 | `datetime` | ✅ | ✅ | ✅ |
 | `disk` | ✅ | ✅ | ✅ |
@@ -195,6 +202,7 @@ Some plugins provide keybindings even when not visible in the status bar:
 | `git` | ✅ | ✅ | ✅ |
 | `github` | ✅ | ✅ | ✅ |
 | `gitlab` | ✅ | ✅ | ✅ |
+| `gpu` | ✅ | ⚠️ | ✅ |
 | `hostname` | ✅ | ✅ | ✅ |
 | `kubernetes` | ✅ | ✅ | ✅ |
 | `loadavg` | ✅ | ✅ | ✅ |

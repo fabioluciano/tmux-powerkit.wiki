@@ -19,7 +19,7 @@ set -g @powerkit_plugins 'kubernetes'
 | `@powerkit_plugin_kubernetes_show_namespace` | `false` | Show namespace alongside context |
 | `@powerkit_plugin_kubernetes_connectivity_timeout` | `2` | Timeout for connectivity check (s) |
 | `@powerkit_plugin_kubernetes_connectivity_cache_ttl` | `120` | Connectivity cache TTL (s) |
-| `@powerkit_plugin_kubernetes_cache_ttl` | `45` | Context/namespace cache TTL (s) |
+| `@powerkit_plugin_kubernetes_cache_ttl` | `60` | Context/namespace cache TTL (s) |
 | `@powerkit_plugin_kubernetes_context_selector_key` | `K` | Context selector keybinding |
 | `@powerkit_plugin_kubernetes_context_selector_width` | `50%` | Selector popup width |
 | `@powerkit_plugin_kubernetes_context_selector_height` | `50%` | Selector popup height |
@@ -72,7 +72,7 @@ set -g @powerkit_plugin_kubernetes_connectivity_cache_ttl '120'
 
 ```bash
 # Cache TTL for context/namespace info (seconds)
-set -g @powerkit_plugin_kubernetes_cache_ttl '45'
+set -g @powerkit_plugin_kubernetes_cache_ttl '60'
 ```
 
 ### Interactive Selectors
@@ -159,7 +159,7 @@ set -g @powerkit_plugin_kubernetes_namespace_selector_key 'N'
 | `show_namespace` | `false` | Show namespace in display |
 | `connectivity_timeout` | `2` | Timeout for connectivity check (seconds) |
 | `connectivity_cache_ttl` | `120` | Connectivity status cache time |
-| `cache_ttl` | `45` | Context/namespace cache time |
+| `cache_ttl` | `60` | Context/namespace cache time |
 | `context_selector_key` | `K` | Keybinding for context selector |
 | `context_selector_width` | `50%` | Context selector popup width |
 | `context_selector_height` | `50%` | Context selector popup height |

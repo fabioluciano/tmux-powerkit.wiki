@@ -65,7 +65,7 @@ Display current cloud provider context (AWS, GCP, Azure) to prevent deploying to
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `@powerkit_plugin_cloud_cache_ttl` | `60` | Cache duration in seconds |
+| `@powerkit_plugin_cloud_cache_ttl` | `120` | Cache duration in seconds |
 
 ## Examples
 

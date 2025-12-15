@@ -18,8 +18,8 @@ PowerKit is optimized for performance with intelligent caching. This guide expla
 Each plugin has a configurable TTL in seconds:
 
 ```bash
-# CPU updates every 3 seconds
-set -g @powerkit_plugin_cpu_cache_ttl '3'
+# CPU updates every 5 seconds
+set -g @powerkit_plugin_cpu_cache_ttl '5'
 
 # Weather updates every 15 minutes
 set -g @powerkit_plugin_weather_cache_ttl '900'
@@ -29,30 +29,38 @@ set -g @powerkit_plugin_weather_cache_ttl '900'
 
 | Plugin | Default TTL | Reason |
 |--------|-------------|--------|
-| `camera` | 1s | Privacy-sensitive, needs quick detection |
-| `microphone` | 1s | Privacy-sensitive |
-| `smartkey` | 1s | Security-sensitive |
-| `nowplaying` | 3s | User expects quick updates |
-| `cpu` | 3s | Fast-changing metric |
-| `volume` | 3s | User changes frequently |
-| `brightness` | 4s | Changes less frequently |
-| `network` | 4s | Bandwidth monitoring |
+| `camera` | 2s | Privacy-sensitive, needs quick detection |
+| `microphone` | 2s | Privacy-sensitive |
+| `smartkey` | 2s | Security-sensitive |
+| `cpu` | 5s | Fast-changing metric |
+| `gpu` | 5s | Fast-changing metric |
 | `memory` | 5s | Changes moderately |
-| `git` | 5s | Branch changes occasionally |
-| `loadavg` | 8s | Changes slowly |
-| `audiodevices` | 8s | Devices change rarely |
+| `network` | 5s | Bandwidth monitoring |
+| `nowplaying` | 5s | User expects quick updates |
+| `volume` | 5s | User changes frequently |
+| `brightness` | 10s | Changes less frequently |
+| `fan` | 10s | Changes slowly |
+| `git` | 10s | Branch changes occasionally |
+| `loadavg` | 10s | Changes slowly |
 | `temperature` | 10s | Changes slowly |
-| `wifi` | 15s | Connection stable |
-| `vpn` | 15s | Connection stable |
-| `bluetooth` | 20s | Devices stable |
-| `battery` | 45s | Changes very slowly |
-| `kubernetes` | 45s | Context changes rarely |
-| `disk` | 60s | Changes very slowly |
-| `cloud` | 60s | Context changes rarely |
-| `external_ip` | 300s | Changes rarely |
+| `audiodevices` | 15s | Devices change rarely |
+| `ping` | 15s | Network latency |
+| `bluetooth` | 30s | Devices stable |
+| `terraform` | 30s | Workspace changes rarely |
+| `vpn` | 30s | Connection stable |
+| `wifi` | 30s | Connection stable |
+| `battery` | 60s | Changes very slowly |
+| `kubernetes` | 60s | Context changes rarely |
+| `cloud` | 120s | Context changes rarely |
+| `disk` | 120s | Changes very slowly |
+| `github` | 300s | API rate limiting |
+| `gitlab` | 300s | API rate limiting |
+| `bitbucket` | 300s | API rate limiting |
 | `uptime` | 300s | Changes very slowly |
+| `external_ip` | 600s | Changes rarely |
 | `weather` | 900s | API rate limiting |
 | `packages` | 3600s | Updates are rare |
+| `cloudstatus` | 7200s | Status pages update rarely |
 
 ## Tuning Performance
 
@@ -65,9 +73,9 @@ For low-power or remote systems:
 set -g @powerkit_status_interval '10'
 
 # Increase cache TTLs
-set -g @powerkit_plugin_cpu_cache_ttl '10'
+set -g @powerkit_plugin_cpu_cache_ttl '15'
 set -g @powerkit_plugin_memory_cache_ttl '15'
-set -g @powerkit_plugin_network_cache_ttl '10'
+set -g @powerkit_plugin_network_cache_ttl '15'
 ```
 
 ### Increase Responsiveness
@@ -79,9 +87,9 @@ For fast systems with many cores:
 set -g @powerkit_status_interval '2'
 
 # Decrease cache TTLs
-set -g @powerkit_plugin_cpu_cache_ttl '1'
+set -g @powerkit_plugin_cpu_cache_ttl '2'
 set -g @powerkit_plugin_memory_cache_ttl '2'
-set -g @powerkit_plugin_nowplaying_cache_ttl '1'
+set -g @powerkit_plugin_nowplaying_cache_ttl '2'
 ```
 
 ### Minimize Plugin Count
@@ -141,7 +149,7 @@ set -g @powerkit_plugins 'datetime,cpu,memory,git'
 set -g @powerkit_plugin_weather_cache_ttl '1800'  # 30 minutes
 
 # Battery changes slowly
-set -g @powerkit_plugin_battery_cache_ttl '60'  # 1 minute
+set -g @powerkit_plugin_battery_cache_ttl '120'  # 2 minutes
 ```
 
 ### 3. Use Show Conditions

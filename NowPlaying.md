@@ -40,7 +40,7 @@ The nowplaying plugin is a unified media player display that automatically detec
 | `@powerkit_plugin_nowplaying_not_playing` | `` | What to show when not playing (empty = hide) |
 | `@powerkit_plugin_nowplaying_backend` | `auto` | Preferred backend (`auto`, `osascript`, `playerctl`, `spotify`, `spt`) |
 | `@powerkit_plugin_nowplaying_ignore_players` | `IGNORE` | Players to ignore with playerctl (comma-separated) |
-| `@powerkit_plugin_nowplaying_cache_ttl` | `3` | Cache time in seconds |
+| `@powerkit_plugin_nowplaying_cache_ttl` | `5` | Cache time in seconds |
 
 ## Configuration Examples
 

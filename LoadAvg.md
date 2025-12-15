@@ -14,7 +14,7 @@ The LoadAvg plugin displays system load average (1, 5, or 15-minute intervals). 
 | `@powerkit_plugin_loadavg_accent_color` | `secondary` | Default accent color |
 | `@powerkit_plugin_loadavg_accent_color_icon` | `active` | Default icon accent color |
 | `@powerkit_plugin_loadavg_format` | `1` | Display format: `1`, `5`, `15`, or `all` |
-| `@powerkit_plugin_loadavg_cache_ttl` | `8` | Cache time in seconds |
+| `@powerkit_plugin_loadavg_cache_ttl` | `10` | Cache time in seconds |
 | `@powerkit_plugin_loadavg_warning_threshold_multiplier` | `2` | Warning at 2x CPU cores |
 | `@powerkit_plugin_loadavg_critical_threshold_multiplier` | `4` | Critical at 4x CPU cores |
 | `@powerkit_plugin_loadavg_warning_accent_color` | `warning` | Color for warning level |

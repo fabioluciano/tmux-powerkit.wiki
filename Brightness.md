@@ -25,7 +25,7 @@ Displays the current screen brightness level with dynamic icons.
 | `@powerkit_plugin_brightness_icon_high` | `󰤞` | Icon when brightness ≥ 70% |
 | `@powerkit_plugin_brightness_accent_color` | `secondary` | Accent color |
 | `@powerkit_plugin_brightness_accent_color_icon` | `active` | Icon accent color |
-| `@powerkit_plugin_brightness_cache_ttl` | `4` | Cache duration in seconds |
+| `@powerkit_plugin_brightness_cache_ttl` | `10` | Cache duration in seconds |
 
 ## Examples
 
