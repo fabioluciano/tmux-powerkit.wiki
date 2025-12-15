@@ -24,6 +24,7 @@ set -g @powerkit_plugins 'github'
 | `@powerkit_plugin_github_warning_accent_color` | `warning` | Warning accent color |
 | `@powerkit_plugin_github_warning_accent_color_icon` | `warning-strong` | Warning icon accent color |
 | `@powerkit_plugin_github_cache_ttl` | `300` | Cache time in seconds |
+| `@powerkit_plugin_github_separator` | ` | ` | Separator between parts (issues/PRs/comments) |
 
 ## Configuration Examples
 
@@ -67,9 +68,15 @@ set -g @powerkit_plugin_github_show_comments 'on'
  
 Display is the **sum** of all configured repositories.
  
-**Compact (Default):** ` 3 /  1` (3 issues, 1 PR total)
-**Detailed:** ` 3i /  1p`
-**With Comments:** ` 3 /  1 / 5`
+By default, parts are joined with ` | `. You can customize:
+
+```bash
+set -g @powerkit_plugin_github_separator ' / '
+```
+
+**Compact (Default):** ` 3 |  1` (3 issues, 1 PR total)
+**Detailed:** ` 3i |  1p`
+**With Comments:** ` 3 |  1 | 5`
  
 ```bash
 set -g @powerkit_plugin_github_format 'detailed'
