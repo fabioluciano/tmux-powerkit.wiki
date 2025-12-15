@@ -1,23 +1,23 @@
 # Interactive Keybindings
 
-PowerKit includes several interactive features accessible via keybindings. All keybindings use the `Alt` modifier by default to avoid conflicts with tmux's built-in bindings.
+PowerKit includes several interactive features accessible via keybindings. All keybindings use the `Ctrl` modifier (`prefix + Ctrl+key`) for cross-platform compatibility (works on macOS, Linux, and WSL).
 
 ## Available Keybindings
 
 | Keybinding | Feature | Plugin |
 |------------|---------|--------|
-| `prefix + Alt-?` | Options viewer | Core |
-| `prefix + Alt-b` | Keybindings viewer | Core |
-| `prefix + Alt-r` | Clear all caches | Core |
-| `prefix + Alt-a` | Audio input selector | audiodevices |
-| `prefix + Alt-s` | Audio output selector | audiodevices |
-| `prefix + Alt-k` | Kubernetes context selector | kubernetes |
-| `prefix + Alt-j` | Kubernetes namespace selector | kubernetes |
-| `prefix + Alt-t` | Terraform workspace selector | terraform |
+| `prefix + Ctrl-e` | Options viewer | Core |
+| `prefix + Ctrl-b` | Keybindings viewer | Core |
+| `prefix + Ctrl-r` | Clear all caches | Core |
+| `prefix + Ctrl-i` | Audio input selector | audiodevices |
+| `prefix + Ctrl-s` | Audio output selector | audiodevices |
+| `prefix + Ctrl-q` | Kubernetes context selector | kubernetes |
+| `prefix + Ctrl-w` | Kubernetes namespace selector | kubernetes |
+| `prefix + Ctrl-t` | Terraform workspace selector | terraform |
 
 ## Core Features
 
-### Options Viewer (`prefix + Alt-?`)
+### Options Viewer (`prefix + Ctrl-e`)
 
 Browse all available PowerKit options in a searchable popup:
 
@@ -27,12 +27,12 @@ Browse all available PowerKit options in a searchable popup:
 
 **Configuration:**
 ```bash
-set -g @powerkit_options_key 'M-?'
+set -g @powerkit_options_key 'C-e'
 set -g @powerkit_options_width '80%'
 set -g @powerkit_options_height '80%'
 ```
 
-### Keybindings Viewer (`prefix + Alt-b`)
+### Keybindings Viewer (`prefix + Ctrl-b`)
 
 View all tmux keybindings in a searchable popup:
 
@@ -42,12 +42,12 @@ View all tmux keybindings in a searchable popup:
 
 **Configuration:**
 ```bash
-set -g @powerkit_keybindings_key 'M-b'
+set -g @powerkit_keybindings_key 'C-b'
 set -g @powerkit_keybindings_width '80%'
 set -g @powerkit_keybindings_height '80%'
 ```
 
-### Cache Cleaner (`prefix + Alt-r`)
+### Cache Cleaner (`prefix + Ctrl-r`)
 
 Instantly clear all plugin caches for a fresh status update:
 
@@ -57,12 +57,12 @@ Instantly clear all plugin caches for a fresh status update:
 
 **Configuration:**
 ```bash
-set -g @powerkit_plugin_cache_clear_key 'M-r'
+set -g @powerkit_plugin_cache_clear_key 'C-r'
 ```
 
 ## Audio Device Selection
 
-### Input Device Selector (`prefix + Alt-a`)
+### Input Device Selector (`prefix + Ctrl-i`)
 
 Select audio input device (microphone):
 
@@ -76,10 +76,10 @@ Select audio input device (microphone):
 
 **Configuration:**
 ```bash
-set -g @powerkit_plugin_audiodevices_input_key 'M-a'
+set -g @powerkit_plugin_audiodevices_input_key 'C-i'
 ```
 
-### Output Device Selector (`prefix + Alt-s`)
+### Output Device Selector (`prefix + Ctrl-s`)
 
 Select audio output device (speakers/headphones):
 
@@ -89,14 +89,14 @@ Select audio output device (speakers/headphones):
 
 **Configuration:**
 ```bash
-set -g @powerkit_plugin_audiodevices_output_key 'M-s'
+set -g @powerkit_plugin_audiodevices_output_key 'C-s'
 ```
 
 **Note:** Audio keybindings work even when `@powerkit_plugin_audiodevices_show 'off'`.
 
 ## Kubernetes Navigation
 
-### Context Selector (`prefix + Alt-k`)
+### Context Selector (`prefix + Ctrl-q`)
 
 Switch Kubernetes contexts:
 
@@ -111,12 +111,12 @@ Switch Kubernetes contexts:
 
 **Configuration:**
 ```bash
-set -g @powerkit_plugin_kubernetes_context_selector_key 'M-k'
+set -g @powerkit_plugin_kubernetes_context_selector_key 'C-q'
 set -g @powerkit_plugin_kubernetes_context_selector_width '50%'
 set -g @powerkit_plugin_kubernetes_context_selector_height '50%'
 ```
 
-### Namespace Selector (`prefix + Alt-j`)
+### Namespace Selector (`prefix + Ctrl-w`)
 
 Switch Kubernetes namespaces:
 
@@ -127,14 +127,14 @@ Switch Kubernetes namespaces:
 
 **Configuration:**
 ```bash
-set -g @powerkit_plugin_kubernetes_namespace_selector_key 'M-j'
+set -g @powerkit_plugin_kubernetes_namespace_selector_key 'C-w'
 set -g @powerkit_plugin_kubernetes_namespace_selector_width '50%'
 set -g @powerkit_plugin_kubernetes_namespace_selector_height '50%'
 ```
 
 ## Terraform/OpenTofu Navigation
 
-### Workspace Selector (`prefix + Alt-t`)
+### Workspace Selector (`prefix + Ctrl-t`)
 
 Switch Terraform/OpenTofu workspaces:
 
@@ -150,7 +150,7 @@ Switch Terraform/OpenTofu workspaces:
 
 **Configuration:**
 ```bash
-set -g @powerkit_plugin_terraform_workspace_key 'M-t'
+set -g @powerkit_plugin_terraform_workspace_key 'C-t'
 ```
 
 **Note:** Only works when inside a Terraform/OpenTofu project directory.
@@ -162,7 +162,7 @@ set -g @powerkit_plugin_terraform_workspace_key 'M-t'
 To change any keybinding, set the corresponding option:
 
 ```bash
-# Change options viewer to 'h' instead of 'Alt-?'
+# Change options viewer to 'h' instead of 'Ctrl-e'
 set -g @powerkit_options_key 'h'
 
 # Change kubernetes context to 'C-k' (Ctrl+k)
@@ -173,10 +173,12 @@ set -g @powerkit_plugin_kubernetes_context_selector_key 'C-k'
 
 | Notation | Meaning | Example |
 |----------|---------|---------|
-| `M-x` | Alt + x | `M-k` = Alt+k |
 | `C-x` | Ctrl + x | `C-k` = Ctrl+k |
+| `M-x` | Alt + x | `M-k` = Alt+k |
 | `S-x` | Shift + x | `S-k` = Shift+k |
 | `x` | Just x | `k` = k |
+
+**Note:** `Ctrl` keybindings (`C-x`) are recommended for cross-platform compatibility. `Alt` keybindings (`M-x`) may not work on macOS without terminal configuration.
 
 ### Disabling Keybindings
 
@@ -237,13 +239,13 @@ dnf install fzf
 1. Ensure tmux version supports `display-popup` (3.2+)
 2. Check if `fzf` is installed
 3. Verify keybinding isn't conflicting with another binding
-4. Use `prefix + Alt-b` to see all current bindings
+4. Use `prefix + Ctrl-b` to see all current bindings
 
 ### Audio Selector Not Working
 
 1. Check if required tool is installed (`pactl` or `SwitchAudioSource`)
 2. Verify audio service is running
-3. Check `prefix + Alt-?` to see current key binding
+3. Check `prefix + Ctrl-e` to see current key binding
 
 ### Kubernetes Selector Shows Error
 
@@ -262,21 +264,21 @@ If a keybinding doesn't work, it may conflict with tmux defaults or other plugin
 ## Example Configuration
 
 ```bash
-# Core keybindings (using Alt modifier)
-set -g @powerkit_options_key 'M-?'
-set -g @powerkit_keybindings_key 'M-b'
-set -g @powerkit_plugin_cache_clear_key 'M-r'
+# Core keybindings (using Ctrl modifier for cross-platform compatibility)
+set -g @powerkit_options_key 'C-e'
+set -g @powerkit_keybindings_key 'C-b'
+set -g @powerkit_plugin_cache_clear_key 'C-r'
 
 # Audio controls
-set -g @powerkit_plugin_audiodevices_input_key 'M-a'
-set -g @powerkit_plugin_audiodevices_output_key 'M-s'
+set -g @powerkit_plugin_audiodevices_input_key 'C-i'
+set -g @powerkit_plugin_audiodevices_output_key 'C-s'
 
 # Kubernetes navigation
-set -g @powerkit_plugin_kubernetes_context_selector_key 'M-k'
-set -g @powerkit_plugin_kubernetes_namespace_selector_key 'M-j'
+set -g @powerkit_plugin_kubernetes_context_selector_key 'C-q'
+set -g @powerkit_plugin_kubernetes_namespace_selector_key 'C-w'
 
 # Terraform/OpenTofu navigation
-set -g @powerkit_plugin_terraform_workspace_key 'M-t'
+set -g @powerkit_plugin_terraform_workspace_key 'C-t'
 
 # Popup sizes
 set -g @powerkit_options_width '80%'

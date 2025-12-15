@@ -20,10 +20,10 @@ set -g @powerkit_plugins 'kubernetes'
 | `@powerkit_plugin_kubernetes_connectivity_timeout` | `2` | Timeout for connectivity check (s) |
 | `@powerkit_plugin_kubernetes_connectivity_cache_ttl` | `120` | Connectivity cache TTL (s) |
 | `@powerkit_plugin_kubernetes_cache_ttl` | `60` | Context/namespace cache TTL (s) |
-| `@powerkit_plugin_kubernetes_context_selector_key` | `K` | Context selector keybinding |
+| `@powerkit_plugin_kubernetes_context_selector_key` | `C-q` | Context selector keybinding |
 | `@powerkit_plugin_kubernetes_context_selector_width` | `50%` | Selector popup width |
 | `@powerkit_plugin_kubernetes_context_selector_height` | `50%` | Selector popup height |
-| `@powerkit_plugin_kubernetes_namespace_selector_key` | `N` | Namespace selector keybinding |
+| `@powerkit_plugin_kubernetes_namespace_selector_key` | `C-w` | Namespace selector keybinding |
 | `@powerkit_plugin_kubernetes_namespace_selector_width` | `50%` | Namespace popup width |
 | `@powerkit_plugin_kubernetes_namespace_selector_height` | `50%` | Namespace popup height |
 
@@ -79,14 +79,14 @@ set -g @powerkit_plugin_kubernetes_cache_ttl '60'
 
 ```bash
 # Keybinding to open context selector (prefix + key)
-set -g @powerkit_plugin_kubernetes_context_selector_key 'K'
+set -g @powerkit_plugin_kubernetes_context_selector_key 'C-q'
 
 # Context selector popup dimensions
 set -g @powerkit_plugin_kubernetes_context_selector_width '50%'
 set -g @powerkit_plugin_kubernetes_context_selector_height '50%'
 
 # Keybinding to open namespace selector (prefix + key)
-set -g @powerkit_plugin_kubernetes_namespace_selector_key 'N'
+set -g @powerkit_plugin_kubernetes_namespace_selector_key 'C-w'
 
 # Namespace selector popup dimensions
 set -g @powerkit_plugin_kubernetes_namespace_selector_width '50%'
@@ -141,11 +141,11 @@ set -g @powerkit_plugin_kubernetes_connectivity_cache_ttl '60'
 ### Quick Switching Selectors
 
 ```bash
-# Context selector: prefix + K
-set -g @powerkit_plugin_kubernetes_context_selector_key 'K'
+# Context selector: prefix + Ctrl-q
+set -g @powerkit_plugin_kubernetes_context_selector_key 'C-q'
 
-# Namespace selector: prefix + N
-set -g @powerkit_plugin_kubernetes_namespace_selector_key 'N'
+# Namespace selector: prefix + Ctrl-w
+set -g @powerkit_plugin_kubernetes_namespace_selector_key 'C-w'
 ```
 
 ## All Options
@@ -160,10 +160,10 @@ set -g @powerkit_plugin_kubernetes_namespace_selector_key 'N'
 | `connectivity_timeout` | `2` | Timeout for connectivity check (seconds) |
 | `connectivity_cache_ttl` | `120` | Connectivity status cache time |
 | `cache_ttl` | `60` | Context/namespace cache time |
-| `context_selector_key` | `K` | Keybinding for context selector |
+| `context_selector_key` | `C-q` | Keybinding for context selector |
 | `context_selector_width` | `50%` | Context selector popup width |
 | `context_selector_height` | `50%` | Context selector popup height |
-| `namespace_selector_key` | `N` | Keybinding for namespace selector |
+| `namespace_selector_key` | `C-w` | Keybinding for namespace selector |
 | `namespace_selector_width` | `50%` | Namespace selector popup width |
 | `namespace_selector_height` | `50%` | Namespace selector popup height |
 
@@ -178,14 +178,14 @@ set -g @powerkit_plugin_kubernetes_namespace_selector_key 'N'
 
 ### Context Selector
 
-Press `prefix + K` (default) to open an interactive context selector:
+Press `prefix + Ctrl-q` (default) to open an interactive context selector:
 - Lists all available contexts from kubeconfig
 - Use arrow keys or type to filter
 - Press Enter to switch context
 
 ### Namespace Selector
 
-Press `prefix + N` (default) to open an interactive namespace selector:
+Press `prefix + Ctrl-w` (default) to open an interactive namespace selector:
 - Lists all namespaces in current cluster
 - Use arrow keys or type to filter
 - Press Enter to switch namespace

@@ -1,6 +1,6 @@
 # Plugin System Overview
 
-PowerKit includes 37+ built-in plugins organized by category. Each plugin is fully customizable with semantic colors, icons, and behavior options.
+PowerKit includes 36+ built-in plugins organized by category. Each plugin is fully customizable with semantic colors, icons, and behavior options.
 
 ## Enabling Plugins
 
@@ -167,18 +167,18 @@ set -g @powerkit_plugin_audiodevices_show 'both'
 
 ## Interactive Keybindings
 
-Some plugins provide keybindings even when not visible in the status bar. All keybindings use the `Alt` modifier by default to avoid conflicts with tmux's built-in bindings:
+Some plugins provide keybindings even when not visible in the status bar. All keybindings use the `Ctrl` modifier (`prefix + Ctrl+key`) for cross-platform compatibility:
 
 | Plugin | Keybinding | Action |
 |--------|------------|--------|
-| Core | `prefix + Alt-?` | Options viewer |
-| Core | `prefix + Alt-b` | Keybindings viewer |
-| Core | `prefix + Alt-r` | Clear all caches (refresh) |
-| `audiodevices` | `prefix + Alt-a` | Audio input selector |
-| `audiodevices` | `prefix + Alt-s` | Audio output (sound) selector |
-| `kubernetes` | `prefix + Alt-k` | Context selector |
-| `kubernetes` | `prefix + Alt-j` | Namespace selector |
-| `terraform` | `prefix + Alt-t` | Workspace selector |
+| Core | `prefix + Ctrl-e` | Options viewer |
+| Core | `prefix + Ctrl-b` | Keybindings viewer |
+| Core | `prefix + Ctrl-r` | Clear all caches (refresh) |
+| `audiodevices` | `prefix + Ctrl-i` | Audio input selector |
+| `audiodevices` | `prefix + Ctrl-s` | Audio output (sound) selector |
+| `kubernetes` | `prefix + Ctrl-q` | Context selector |
+| `kubernetes` | `prefix + Ctrl-w` | Namespace selector |
+| `terraform` | `prefix + Ctrl-t` | Workspace selector |
 
 See [Interactive Keybindings](Interactive-Keybindings) for full documentation.
 

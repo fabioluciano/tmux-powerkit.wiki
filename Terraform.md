@@ -17,7 +17,7 @@ The Terraform plugin shows the current workspace when in a directory containing 
 | `@powerkit_plugin_terraform_show_pending` | `true` | Show `*` when plan file exists |
 | `@powerkit_plugin_terraform_warn_on_prod` | `true` | Highlight production workspaces |
 | `@powerkit_plugin_terraform_prod_keywords` | `prod,production,prd` | Keywords that indicate production |
-| `@powerkit_plugin_terraform_workspace_key` | `W` | Keybinding to open workspace selector |
+| `@powerkit_plugin_terraform_workspace_key` | `C-t` | Keybinding to open workspace selector |
 | `@powerkit_plugin_terraform_cache_ttl` | `30` | Cache duration in seconds |
 | `@powerkit_plugin_terraform_prod_accent_color` | `error` | Production workspace color |
 | `@powerkit_plugin_terraform_pending_accent_color` | `warning` | Pending changes color |
@@ -29,8 +29,8 @@ The plugin provides an interactive menu to switch Terraform/OpenTofu workspaces 
 ### Setting Up the Keybinding
 
 ```bash
-# Bind prefix + W to open workspace selector
-set -g @powerkit_plugin_terraform_workspace_key "W"
+# Bind prefix + Ctrl-t to open workspace selector
+set -g @powerkit_plugin_terraform_workspace_key "C-t"
 ```
 
 ### Features

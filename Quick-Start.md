@@ -97,13 +97,13 @@ The theme includes built-in interactive helpers:
 
 | Keybinding | Description |
 |------------|-------------|
-| `prefix + ?` | Options viewer - See all available options |
-| `prefix + B` | Keybindings viewer - Browse all tmux keybindings |
-| `prefix + J` | Audio input device selector |
-| `prefix + O` | Audio output device selector |
-| `prefix + K` | Kubernetes context selector |
-| `prefix + N` | Kubernetes namespace selector |
-| `prefix + Q` | Clear all plugin caches |
+| `prefix + Ctrl-e` | Options viewer - See all available options |
+| `prefix + Ctrl-b` | Keybindings viewer - Browse all tmux keybindings |
+| `prefix + Ctrl-i` | Audio input device selector |
+| `prefix + Ctrl-s` | Audio output device selector |
+| `prefix + Ctrl-q` | Kubernetes context selector |
+| `prefix + Ctrl-w` | Kubernetes namespace selector |
+| `prefix + Ctrl-r` | Clear all plugin caches |
 
 ## Transparent Mode
 
@@ -145,7 +145,7 @@ set -g @powerkit_right_separator ''
 
 - [Theme Variations](Theme-Variations) - Explore different color schemes
 - [Global Configuration](Global-Configuration) - Customize status bar, separators, and icons
-- [Plugin System Overview](Plugin-System-Overview) - Learn about all 26+ plugins
+- [Plugin System Overview](Plugin-System-Overview) - Learn about all 36+ plugins
 - [Interactive Keybindings](Interactive-Keybindings) - Discover interactive features
 
 ## Tips
@@ -153,4 +153,4 @@ set -g @powerkit_right_separator ''
 1. **Start simple**: Begin with a few plugins and add more as needed
 2. **Check performance**: Each plugin adds a small overhead
 3. **Use cache wisely**: Adjust cache TTL for frequently updated plugins
-4. **Explore keybindings**: Press `prefix + B` to discover all shortcuts
+4. **Explore keybindings**: Press `prefix + Ctrl-b` to discover all shortcuts

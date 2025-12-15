@@ -109,9 +109,9 @@ set -g @powerkit_plugins 'datetime,cpu,memory,disk,network,git,kubernetes,cloud,
 
 ## Clearing Cache
 
-### Manual Clear (`prefix + Q`)
+### Manual Clear (`prefix + Ctrl-r`)
 
-Press `prefix + Q` to clear all plugin caches:
+Press `prefix + Ctrl-r` to clear all plugin caches:
 - Forces immediate refresh
 - Useful after system changes
 - Helpful for troubleshooting
