@@ -7,8 +7,8 @@ PowerKit includes several interactive features accessible via keybindings. All k
 | Keybinding | Feature | Plugin |
 |------------|---------|--------|
 | `prefix + Ctrl-e` | Options viewer | Core |
-| `prefix + Ctrl-b` | Keybindings viewer | Core |
-| `prefix + Ctrl-r` | Clear all caches | Core |
+| `prefix + Ctrl-g` | Keybindings viewer | Core |
+| `prefix + Ctrl-x` | Clear all caches | Core |
 | `prefix + Ctrl-i` | Audio input selector | audiodevices |
 | `prefix + Ctrl-s` | Audio output selector | audiodevices |
 | `prefix + Ctrl-q` | Kubernetes context selector | kubernetes |
@@ -32,7 +32,7 @@ set -g @powerkit_options_width '80%'
 set -g @powerkit_options_height '80%'
 ```
 
-### Keybindings Viewer (`prefix + Ctrl-b`)
+### Keybindings Viewer (`prefix + Ctrl-g`)
 
 View all tmux keybindings in a searchable popup:
 
@@ -42,12 +42,12 @@ View all tmux keybindings in a searchable popup:
 
 **Configuration:**
 ```bash
-set -g @powerkit_keybindings_key 'C-b'
+set -g @powerkit_keybindings_key 'C-g'
 set -g @powerkit_keybindings_width '80%'
 set -g @powerkit_keybindings_height '80%'
 ```
 
-### Cache Cleaner (`prefix + Ctrl-r`)
+### Cache Cleaner (`prefix + Ctrl-x`)
 
 Instantly clear all plugin caches for a fresh status update:
 
@@ -57,7 +57,7 @@ Instantly clear all plugin caches for a fresh status update:
 
 **Configuration:**
 ```bash
-set -g @powerkit_plugin_cache_clear_key 'C-r'
+set -g @powerkit_plugin_cache_clear_key 'C-x'
 ```
 
 ## Audio Device Selection
@@ -239,7 +239,7 @@ dnf install fzf
 1. Ensure tmux version supports `display-popup` (3.2+)
 2. Check if `fzf` is installed
 3. Verify keybinding isn't conflicting with another binding
-4. Use `prefix + Ctrl-b` to see all current bindings
+4. Use `prefix + Ctrl-g` to see all current bindings
 
 ### Audio Selector Not Working
 
@@ -266,8 +266,8 @@ If a keybinding doesn't work, it may conflict with tmux defaults or other plugin
 ```bash
 # Core keybindings (using Ctrl modifier for cross-platform compatibility)
 set -g @powerkit_options_key 'C-e'
-set -g @powerkit_keybindings_key 'C-b'
-set -g @powerkit_plugin_cache_clear_key 'C-r'
+set -g @powerkit_keybindings_key 'C-g'
+set -g @powerkit_plugin_cache_clear_key 'C-x'
 
 # Audio controls
 set -g @powerkit_plugin_audiodevices_input_key 'C-i'

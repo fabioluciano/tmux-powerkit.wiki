@@ -172,8 +172,8 @@ Some plugins provide keybindings even when not visible in the status bar. All ke
 | Plugin | Keybinding | Action |
 |--------|------------|--------|
 | Core | `prefix + Ctrl-e` | Options viewer |
-| Core | `prefix + Ctrl-b` | Keybindings viewer |
-| Core | `prefix + Ctrl-r` | Clear all caches (refresh) |
+| Core | `prefix + Ctrl-g` | Keybindings viewer |
+| Core | `prefix + Ctrl-x` | Clear all caches (refresh) |
 | `audiodevices` | `prefix + Ctrl-i` | Audio input selector |
 | `audiodevices` | `prefix + Ctrl-s` | Audio output (sound) selector |
 | `kubernetes` | `prefix + Ctrl-q` | Context selector |

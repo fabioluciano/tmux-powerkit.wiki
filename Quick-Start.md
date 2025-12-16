@@ -98,12 +98,12 @@ The theme includes built-in interactive helpers:
 | Keybinding | Description |
 |------------|-------------|
 | `prefix + Ctrl-e` | Options viewer - See all available options |
-| `prefix + Ctrl-b` | Keybindings viewer - Browse all tmux keybindings |
+| `prefix + Ctrl-g` | Keybindings viewer - Browse all tmux keybindings |
 | `prefix + Ctrl-i` | Audio input device selector |
 | `prefix + Ctrl-s` | Audio output device selector |
 | `prefix + Ctrl-q` | Kubernetes context selector |
 | `prefix + Ctrl-w` | Kubernetes namespace selector |
-| `prefix + Ctrl-r` | Clear all plugin caches |
+| `prefix + Ctrl-x` | Clear all plugin caches |
 
 ## Transparent Mode
 
@@ -153,4 +153,4 @@ set -g @powerkit_right_separator ''
 1. **Start simple**: Begin with a few plugins and add more as needed
 2. **Check performance**: Each plugin adds a small overhead
 3. **Use cache wisely**: Adjust cache TTL for frequently updated plugins
-4. **Explore keybindings**: Press `prefix + Ctrl-b` to discover all shortcuts
+4. **Explore keybindings**: Press `prefix + Ctrl-g` to discover all shortcuts

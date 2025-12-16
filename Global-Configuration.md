@@ -20,6 +20,9 @@ Configure the overall appearance and behavior of your PowerKit status bar.
 | `@powerkit_left_separator_inverse` | `` | Inverse left separator |
 | `@powerkit_right_separator_inverse` | `` | Inverse right separator |
 | `@powerkit_session_icon` | `auto` | Session icon (or `auto` for OS detection) |
+| `@powerkit_session_prefix_color` | `warning` | Session color when prefix is pressed |
+| `@powerkit_session_copy_mode_color` | `accent` | Session color when in copy mode |
+| `@powerkit_session_normal_color` | `success` | Session color in normal state |
 | `@powerkit_active_window_icon` | `` | Active window icon |
 | `@powerkit_inactive_window_icon` | `` | Inactive window icon |
 | `@powerkit_zoomed_window_icon` | `` | Zoomed window icon |
@@ -172,6 +175,25 @@ When set to `auto`, PowerKit detects your OS and shows the appropriate icon:
 - Fedora: 
 - CentOS: 
 - Generic Linux: 
+
+### Session State Colors
+
+The session indicator changes color based on the current state (icon remains the same):
+
+```bash
+# Color when prefix key is pressed (default: warning/yellow)
+set -g @powerkit_session_prefix_color 'warning'
+
+# Color when in copy mode (default: accent/purple)
+set -g @powerkit_session_copy_mode_color 'accent'
+
+# Color in normal state (default: success/green)
+set -g @powerkit_session_normal_color 'success'
+```
+
+**State Priority:** prefix > copy mode > normal
+
+**Available colors:** Any semantic color from your theme (`success`, `warning`, `error`, `accent`, `primary`, `secondary`, etc.)
 
 ## Window Configuration
 
