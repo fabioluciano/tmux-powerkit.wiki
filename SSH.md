@@ -5,21 +5,17 @@ Display SSH connection information with intelligent detection across tmux sessio
 ## Overview
 
 The SSH plugin detects and displays SSH connections with flexible detection modes:
-- **Session-level**: Detects when the entire tmux session was started via SSH
-- **Pane-level**: Detects SSH connections in individual tmux panes
-- **Current pane**: Shows indicator only when focused pane has an active SSH connection (default)
-
-The plugin automatically extracts connection details (user@hostname) from SSH processes running in tmux panes.
+- **Session-level**: Detects when tmux session was started via SSH (environment variables)
+- **Pane-level**: Detects SSH connections running in tmux panes
 
 ## Configuration
 
 | Option | Default | Description |
 |--------|---------|-------------|
 | `@powerkit_plugin_ssh_icon` | `` | Icon displayed for SSH sessions |
-| `@powerkit_plugin_ssh_format` | `auto` | Display format: `auto`, `indicator`, `host`, `user`, `full` |
+| `@powerkit_plugin_ssh_format` | `auto` | Display format: `auto`, `indicator`, `host`, `user` |
 | `@powerkit_plugin_ssh_text` | `SSH` | Text shown when format is `indicator` |
-| `@powerkit_plugin_ssh_detection_mode` | `current` | Detection mode: `session`, `current`, `any` |
-| `@powerkit_plugin_ssh_show_when_local` | `false` | Show "local" indicator when not in SSH |
+| `@powerkit_plugin_ssh_detection_mode` | `any` | Detection mode: `session`, `pane`, `any` |
 | `@powerkit_plugin_ssh_active_accent_color` | `warning` | Color when in SSH session |
 | `@powerkit_plugin_ssh_active_accent_color_icon` | `warning-strong` | Icon color when in SSH session |
 
@@ -28,44 +24,28 @@ The plugin automatically extracts connection details (user@hostname) from SSH pr
 | Mode | Description | Use Case |
 |------|-------------|----------|
 | `session` | Detects only if tmux was started via SSH | Traditional behavior - entire session indicator |
-| `current` | Detects SSH only in the focused pane | **Recommended** - Shows SSH info only when you're in an SSH pane |
-| `any` | Detects SSH in any pane of the session | Shows indicator if any pane has SSH, even if not focused |
+| `pane` | Detects SSH only in current pane processes | Shows SSH when pane has active ssh process |
+| `any` | **Default** - Detects both session and pane SSH | Most comprehensive detection |
 
 ## Display Formats
 
-| Format | Description | Example Output | Context |
-|--------|-------------|----------------|---------|
-| `auto` | **Recommended** - Automatically shows connection target | `fabioluciano@10.0.1.241` | Pane-level SSH |
-| `auto` | Shows user@hostname for session SSH | `deploy@server01` | Session-level SSH |
-| `indicator` | Simple text indicator | `SSH` | Any context |
-| `host` | Remote host/IP only | `10.0.1.241` or `server01` | Any context |
-| `user` | Username only | `fabioluciano` | Any context |
-| `full` | Always show user@hostname | `deploy@server01` | Session-level SSH |
+| Format | Description | Example Output |
+|--------|-------------|----------------|
+| `auto` | **Default** - Shows user@hostname | `deploy@server01` |
+| `indicator` | Simple text indicator | `SSH` |
+| `host` | Remote host/IP only | `server01` |
+| `user` | Username only | `deploy` |
 
 ## Usage Examples
 
-### Default Behavior (Recommended)
+### Default Behavior
 
-Shows SSH connection target only when focused pane has active SSH:
+Detects SSH at session or pane level, shows user@hostname:
 
 ```bash
 # No configuration needed - these are the defaults
-set -g @powerkit_plugin_ssh_detection_mode "current"
-set -g @powerkit_plugin_ssh_format "auto"
-```
-
-**Result**: When you focus a pane running `ssh fabioluciano@10.0.1.241`, you'll see:
-```
- fabioluciano@10.0.1.241
-```
-
-### Show SSH Indicator for Any Pane
-
-Always show when ANY pane has SSH, regardless of focus:
-
-```bash
 set -g @powerkit_plugin_ssh_detection_mode "any"
-set -g @powerkit_plugin_ssh_format "indicator"
+set -g @powerkit_plugin_ssh_format "auto"
 ```
 
 ### Session-Level Detection Only
@@ -74,20 +54,26 @@ Traditional behavior - detect only if tmux session started via SSH:
 
 ```bash
 set -g @powerkit_plugin_ssh_detection_mode "session"
-set -g @powerkit_plugin_ssh_format "full"
 ```
 
-### Show Only Hostname
+### Pane-Level Detection Only
 
-Display just the remote hostname:
+Detect SSH processes running in current pane:
 
 ```bash
-set -g @powerkit_plugin_ssh_format "host"
+set -g @powerkit_plugin_ssh_detection_mode "pane"
 ```
 
-**Result**: `10.0.1.241` or `server01`
+### Simple Indicator
 
-### Custom Colors for SSH
+Show just "SSH" text instead of connection details:
+
+```bash
+set -g @powerkit_plugin_ssh_format "indicator"
+set -g @powerkit_plugin_ssh_text "SSH"
+```
+
+### Custom Colors
 
 Make SSH indicator more prominent:
 
@@ -98,33 +84,21 @@ set -g @powerkit_plugin_ssh_active_accent_color_icon "error-strong"
 
 ## How It Works
 
-### Pane-Level Detection (detection_mode: `current` or `any`)
-
-The plugin inspects running processes in tmux panes to find SSH connections:
-
-1. Gets the PID of each tmux pane
-2. Scans child processes for `ssh` commands
-3. Extracts the connection target from command line (e.g., `ssh user@host`)
-4. Filters out non-connection SSH processes (ssh-agent, ssh-keygen, etc.)
-
-**Supported SSH command formats**:
-- `ssh user@hostname`
-- `ssh hostname`
-- `ssh -p 2222 user@hostname`
-- `ssh -i key.pem user@hostname`
-
-### Session-Level Detection (detection_mode: `session`)
+### Session-Level Detection
 
 Uses environment variables set by SSH:
 - `SSH_CLIENT`
 - `SSH_TTY`
 - `SSH_CONNECTION`
-- Parent process inspection for `sshd`
+
+### Pane-Level Detection
+
+1. Gets the PID of the current tmux pane
+2. Scans process and children for `ssh` command
+3. Displays if found
 
 ## Notes
 
-- **Default behavior changed**: Now detects pane-level SSH instead of just session-level
-- Hidden by default when not in an SSH session (set `@powerkit_plugin_ssh_show_when_local "true"` to always show)
+- Hidden when not in an SSH session
 - Works with nested SSH sessions
 - Automatically updates when switching between panes
-- Performance optimized with process caching

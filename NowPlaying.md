@@ -4,29 +4,23 @@ Display currently playing media from various music players in your status bar.
 
 ## Overview
 
-The nowplaying plugin is a unified media player display that automatically detects and uses the best available backend on your system. It replaces the old separate plugins for Spotify, playerctl, and spt, providing a single solution for displaying media information from any compatible player.
+The nowplaying plugin displays media information from the best available backend on your system. It provides a unified solution for displaying media information from any compatible player.
 
 **🔄 Cross-Platform**: Automatically detects the best available media backend on your system.
 
 ## Features
 
 - **Auto-Detection**: Automatically finds and uses the best available media backend
-- **Multiple Backends**: Supports osascript (macOS), playerctl (Linux), Spotify CLI, and spt
 - **Custom Formatting**: Configurable display format with artist, track, and album placeholders
 - **Length Control**: Configurable maximum length to keep status bar clean
 - **Player Filtering**: Option to ignore specific players when using playerctl
 
 ## Supported Backends
 
-### macOS
-- **osascript**: Apple Music, Spotify via AppleScript
-- **Spotify CLI**: shpotify command-line tool
-- **spt**: Spotify TUI client
-
-### Linux
-- **playerctl**: Any MPRIS-compatible player (Spotify, VLC, Firefox, etc.)
-- **Spotify CLI**: shpotify command-line tool
-- **spt**: Spotify TUI client
+| Platform | Backend | Description |
+|----------|---------|-------------|
+| macOS | osascript | Apple Music and Spotify via AppleScript |
+| Linux | playerctl | Any MPRIS-compatible player (Spotify, VLC, Firefox, etc.) |
 
 ## Configuration Options
 
@@ -38,7 +32,6 @@ The nowplaying plugin is a unified media player display that automatically detec
 | `@powerkit_plugin_nowplaying_format` | `%artist% - %track%` | Display format |
 | `@powerkit_plugin_nowplaying_max_length` | `40` | Maximum display length (0 = no limit) |
 | `@powerkit_plugin_nowplaying_not_playing` | `` | What to show when not playing (empty = hide) |
-| `@powerkit_plugin_nowplaying_backend` | `auto` | Preferred backend (`auto`, `osascript`, `playerctl`, `spotify`, `spt`) |
 | `@powerkit_plugin_nowplaying_ignore_players` | `IGNORE` | Players to ignore with playerctl (comma-separated) |
 | `@powerkit_plugin_nowplaying_cache_ttl` | `5` | Cache time in seconds |
 
@@ -63,12 +56,9 @@ set -g @powerkit_plugin_nowplaying_format '%album%: %track%'
 set -g @powerkit_plugin_nowplaying_format '%artist% • %track% (%album%)'
 ```
 
-### Backend Selection
+### Player Filtering (Linux)
 
 ```bash
-# Force specific backend
-set -g @powerkit_plugin_nowplaying_backend 'playerctl'
-
 # Ignore certain players
 set -g @powerkit_plugin_nowplaying_ignore_players 'firefox,chromium'
 ```
@@ -115,22 +105,19 @@ set -g @powerkit_plugin_nowplaying_not_playing 'No music'
 
 ### macOS
 - **osascript**: Built-in (for Apple Music/Spotify)
-- **shpotify**: `brew install shpotify` (optional)
-- **spt**: `brew install spt` (optional)
 
 ### Linux
 - **playerctl**: Available in most distributions
   ```bash
   # Ubuntu/Debian
   sudo apt install playerctl
-  
+
   # Arch Linux
   sudo pacman -S playerctl
-  
+
   # Fedora
   sudo dnf install playerctl
   ```
-- **spt**: `cargo install spt` (optional)
 
 ## Troubleshooting
 
@@ -140,7 +127,7 @@ set -g @powerkit_plugin_nowplaying_not_playing 'No music'
    ```bash
    # Linux - check MPRIS players
    playerctl -l
-   
+
    # macOS - check if Spotify/Music is running
    osascript -e 'tell application "Spotify" to get player state'
    ```
@@ -156,13 +143,6 @@ set -g @powerkit_plugin_nowplaying_not_playing 'No music'
    # Make sure your player isn't in the ignore list
    tmux show-options -g | grep nowplaying_ignore
    ```
-
-### Wrong Backend Being Used
-
-Force a specific backend:
-```bash
-set -g @powerkit_plugin_nowplaying_backend 'playerctl'
-```
 
 ### Information Too Long
 
@@ -193,9 +173,3 @@ When multiple players are active, the plugin will show information from the firs
 # Prioritize Spotify over browser players
 set -g @powerkit_plugin_nowplaying_ignore_players 'firefox,chromium,chrome'
 ```
-
-## Related Documentation
-
-- [Plugin System Overview](Plugin-System-Overview)
-- [Custom Colors Theming](Custom-Colors-Theming)
-- [Performance Caching](Performance-Caching)

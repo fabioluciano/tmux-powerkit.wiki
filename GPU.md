@@ -4,7 +4,7 @@ Display GPU utilization and memory usage.
 
 ## Overview
 
-The GPU plugin shows current GPU usage percentage and optionally memory consumption. Supports NVIDIA, AMD, Intel, and Apple Silicon GPUs.
+The GPU plugin shows current GPU usage percentage and optionally memory consumption. Supports NVIDIA, AMD, and Intel GPUs on Linux.
 
 ## Configuration
 
@@ -14,7 +14,6 @@ The GPU plugin shows current GPU usage percentage and optionally memory consumpt
 | `@powerkit_plugin_gpu_icon_nvidia` | `󱄄` | NVIDIA icon |
 | `@powerkit_plugin_gpu_icon_amd` | `` | AMD icon |
 | `@powerkit_plugin_gpu_icon_intel` | `` | Intel icon |
-| `@powerkit_plugin_gpu_icon_apple` | `` | Apple icon |
 | `@powerkit_plugin_gpu_show_memory` | `false` | Show VRAM usage |
 | `@powerkit_plugin_gpu_cache_ttl` | `5` | Cache duration in seconds |
 | `@powerkit_plugin_gpu_warning_threshold` | `70` | Warning threshold % |
@@ -66,7 +65,7 @@ set -g @powerkit_plugin_gpu_critical_threshold "85"
 | Linux (Intel) | ⚠️ Requires permissions |
 | macOS | ❌ Not supported |
 
-> **Note:** macOS (including Apple Silicon) does not expose GPU utilization metrics without root privileges. The plugin will not display on macOS.
+> **Note:** macOS does not expose GPU utilization metrics without root privileges. The plugin will not display on macOS.
 
 ## Dependencies
 

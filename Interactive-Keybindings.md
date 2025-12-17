@@ -7,13 +7,17 @@ PowerKit includes several interactive features accessible via keybindings. All k
 | Keybinding | Feature | Plugin |
 |------------|---------|--------|
 | `prefix + Ctrl-e` | Options viewer | Core |
-| `prefix + Ctrl-g` | Keybindings viewer | Core |
-| `prefix + Ctrl-x` | Clear all caches | Core |
-| `prefix + Ctrl-i` | Audio input selector | audiodevices |
-| `prefix + Ctrl-s` | Audio output selector | audiodevices |
-| `prefix + Ctrl-q` | Kubernetes context selector | kubernetes |
-| `prefix + Ctrl-w` | Kubernetes namespace selector | kubernetes |
-| `prefix + Ctrl-t` | Terraform workspace selector | terraform |
+| `prefix + Ctrl-y` | Keybindings viewer | Core |
+| `prefix + Ctrl-r` | Theme selector | Core |
+| `prefix + Ctrl-d` | Clear all caches | Core |
+| `prefix + Ctrl-q` | Audio input selector | audiodevices |
+| `prefix + Ctrl-u` | Audio output selector | audiodevices |
+| `prefix + Ctrl-g` | Kubernetes context selector | kubernetes |
+| `prefix + Ctrl-s` | Kubernetes namespace selector | kubernetes |
+| `prefix + Ctrl-f` | Terraform workspace selector | terraform |
+| `prefix + Ctrl-v` | Bitwarden password selector | bitwarden |
+| `prefix + Ctrl-w` | Bitwarden unlock vault | bitwarden |
+| `prefix + Ctrl-x` | Bitwarden lock vault | bitwarden |
 
 ## Core Features
 
@@ -32,7 +36,7 @@ set -g @powerkit_options_width '80%'
 set -g @powerkit_options_height '80%'
 ```
 
-### Keybindings Viewer (`prefix + Ctrl-g`)
+### Keybindings Viewer (`prefix + Ctrl-y`)
 
 View all tmux keybindings in a searchable popup:
 
@@ -42,12 +46,25 @@ View all tmux keybindings in a searchable popup:
 
 **Configuration:**
 ```bash
-set -g @powerkit_keybindings_key 'C-g'
+set -g @powerkit_keybindings_key 'C-y'
 set -g @powerkit_keybindings_width '80%'
 set -g @powerkit_keybindings_height '80%'
 ```
 
-### Cache Cleaner (`prefix + Ctrl-x`)
+### Theme Selector (`prefix + Ctrl-r`)
+
+Interactively switch between themes:
+
+- Lists all available themes and variants
+- Preview colors before applying
+- Instant theme switching
+
+**Configuration:**
+```bash
+set -g @powerkit_theme_selector_key 'C-r'
+```
+
+### Cache Cleaner (`prefix + Ctrl-d`)
 
 Instantly clear all plugin caches for a fresh status update:
 
@@ -57,17 +74,17 @@ Instantly clear all plugin caches for a fresh status update:
 
 **Configuration:**
 ```bash
-set -g @powerkit_plugin_cache_clear_key 'C-x'
+set -g @powerkit_plugin_cache_clear_key 'C-d'
 ```
 
 ## Audio Device Selection
 
-### Input Device Selector (`prefix + Ctrl-i`)
+### Input Device Selector (`prefix + Ctrl-q`)
 
 Select audio input device (microphone):
 
 - Lists all available input devices
-- Shows current selection (marked with ●)
+- Shows current selection (marked with bullet)
 - Instant switch on selection
 
 **Requirements:**
@@ -76,27 +93,27 @@ Select audio input device (microphone):
 
 **Configuration:**
 ```bash
-set -g @powerkit_plugin_audiodevices_input_key 'C-i'
+set -g @powerkit_plugin_audiodevices_input_key 'C-q'
 ```
 
-### Output Device Selector (`prefix + Ctrl-s`)
+### Output Device Selector (`prefix + Ctrl-u`)
 
 Select audio output device (speakers/headphones):
 
 - Lists all available output devices
-- Shows current selection (marked with ●)
+- Shows current selection (marked with bullet)
 - Instant switch on selection
 
 **Configuration:**
 ```bash
-set -g @powerkit_plugin_audiodevices_output_key 'C-s'
+set -g @powerkit_plugin_audiodevices_output_key 'C-u'
 ```
 
 **Note:** Audio keybindings work even when `@powerkit_plugin_audiodevices_show 'off'`.
 
 ## Kubernetes Navigation
 
-### Context Selector (`prefix + Ctrl-q`)
+### Context Selector (`prefix + Ctrl-g`)
 
 Switch Kubernetes contexts:
 
@@ -111,12 +128,12 @@ Switch Kubernetes contexts:
 
 **Configuration:**
 ```bash
-set -g @powerkit_plugin_kubernetes_context_selector_key 'C-q'
+set -g @powerkit_plugin_kubernetes_context_selector_key 'C-g'
 set -g @powerkit_plugin_kubernetes_context_selector_width '50%'
 set -g @powerkit_plugin_kubernetes_context_selector_height '50%'
 ```
 
-### Namespace Selector (`prefix + Ctrl-w`)
+### Namespace Selector (`prefix + Ctrl-s`)
 
 Switch Kubernetes namespaces:
 
@@ -127,19 +144,19 @@ Switch Kubernetes namespaces:
 
 **Configuration:**
 ```bash
-set -g @powerkit_plugin_kubernetes_namespace_selector_key 'C-w'
+set -g @powerkit_plugin_kubernetes_namespace_selector_key 'C-s'
 set -g @powerkit_plugin_kubernetes_namespace_selector_width '50%'
 set -g @powerkit_plugin_kubernetes_namespace_selector_height '50%'
 ```
 
 ## Terraform/OpenTofu Navigation
 
-### Workspace Selector (`prefix + Ctrl-t`)
+### Workspace Selector (`prefix + Ctrl-f`)
 
 Switch Terraform/OpenTofu workspaces:
 
 - Lists all available workspaces in current directory
-- Shows current workspace (marked with ●)
+- Shows current workspace (marked with bullet)
 - Option to create new workspace
 - Automatically clears cache after switching
 - Refreshes status bar immediately
@@ -150,10 +167,61 @@ Switch Terraform/OpenTofu workspaces:
 
 **Configuration:**
 ```bash
-set -g @powerkit_plugin_terraform_workspace_key 'C-t'
+set -g @powerkit_plugin_terraform_workspace_key 'C-f'
 ```
 
 **Note:** Only works when inside a Terraform/OpenTofu project directory.
+
+## Bitwarden Integration
+
+### Password Selector (`prefix + Ctrl-v`)
+
+Select and copy passwords from your Bitwarden vault:
+
+- Lists all vault items with fuzzy search
+- Copies password to tmux paste buffer
+- Requires unlocked vault
+
+**Requirements:**
+- `bw` (official CLI) or `rbw` (Rust client)
+- `fzf` for interactive selection
+- Unlocked Bitwarden vault
+
+**Configuration:**
+```bash
+set -g @powerkit_plugin_bitwarden_password_selector_key 'C-v'
+set -g @powerkit_plugin_bitwarden_password_selector_width '60%'
+set -g @powerkit_plugin_bitwarden_password_selector_height '80%'
+```
+
+### Unlock Vault (`prefix + Ctrl-w`)
+
+Unlock your Bitwarden vault:
+
+- Prompts for master password
+- Stores session in tmux environment
+- All tmux panes can access unlocked vault
+
+**Configuration:**
+```bash
+set -g @powerkit_plugin_bitwarden_unlock_key 'C-w'
+set -g @powerkit_plugin_bitwarden_unlock_width '40%'
+set -g @powerkit_plugin_bitwarden_unlock_height '40%'
+```
+
+### Lock Vault (`prefix + Ctrl-x`)
+
+Lock your Bitwarden vault immediately:
+
+- Clears the session key
+- Vault becomes inaccessible until unlocked
+
+**Configuration:**
+```bash
+set -g @powerkit_plugin_bitwarden_lock_key 'C-x'
+```
+
+See [Bitwarden](Bitwarden) for complete documentation.
 
 ## Customizing Keybindings
 
@@ -191,6 +259,10 @@ set -g @powerkit_options_key ''
 # Disable kubernetes selectors
 set -g @powerkit_plugin_kubernetes_context_selector_key ''
 set -g @powerkit_plugin_kubernetes_namespace_selector_key ''
+
+# Disable bitwarden keybindings
+set -g @powerkit_plugin_bitwarden_password_selector_key ''
+set -g @powerkit_plugin_bitwarden_unlock_key ''
 ```
 
 ### Popup Dimensions
@@ -212,9 +284,11 @@ set -g @powerkit_plugin_kubernetes_context_selector_height '40%'
 | Feature | Linux | macOS |
 |---------|-------|-------|
 | Options/Keybindings viewer | `fzf` | `fzf` |
+| Theme selector | `fzf` | `fzf` |
 | Audio device selector | `pactl`, `fzf` | `SwitchAudioSource`, `fzf` |
 | Kubernetes selectors | `kubectl`, `fzf` | `kubectl`, `fzf` |
 | Terraform workspace selector | `terraform` or `tofu` | `terraform` or `tofu` |
+| Bitwarden features | `bw` or `rbw`, `fzf` | `bw` or `rbw`, `fzf` |
 
 ### Installing fzf
 
@@ -239,7 +313,7 @@ dnf install fzf
 1. Ensure tmux version supports `display-popup` (3.2+)
 2. Check if `fzf` is installed
 3. Verify keybinding isn't conflicting with another binding
-4. Use `prefix + Ctrl-g` to see all current bindings
+4. Use `prefix + Ctrl-y` to see all current bindings
 
 ### Audio Selector Not Working
 
@@ -253,6 +327,13 @@ dnf install fzf
 2. Check kubeconfig is valid: `kubectl config get-contexts`
 3. For namespace selector, verify cluster is reachable
 
+### Bitwarden Not Working
+
+1. Ensure `bw` or `rbw` is installed and in PATH
+2. Check if logged in: `bw status` or `rbw config show`
+3. Unlock vault first: `prefix + Ctrl-w`
+4. Verify fzf is installed for interactive selection
+
 ### Keybinding Conflicts
 
 If a keybinding doesn't work, it may conflict with tmux defaults or other plugins:
@@ -264,21 +345,27 @@ If a keybinding doesn't work, it may conflict with tmux defaults or other plugin
 ## Example Configuration
 
 ```bash
-# Core keybindings (using Ctrl modifier for cross-platform compatibility)
+# Core keybindings
 set -g @powerkit_options_key 'C-e'
-set -g @powerkit_keybindings_key 'C-g'
-set -g @powerkit_plugin_cache_clear_key 'C-x'
+set -g @powerkit_keybindings_key 'C-y'
+set -g @powerkit_theme_selector_key 'C-r'
+set -g @powerkit_plugin_cache_clear_key 'C-d'
 
 # Audio controls
-set -g @powerkit_plugin_audiodevices_input_key 'C-i'
-set -g @powerkit_plugin_audiodevices_output_key 'C-s'
+set -g @powerkit_plugin_audiodevices_input_key 'C-q'
+set -g @powerkit_plugin_audiodevices_output_key 'C-u'
 
 # Kubernetes navigation
-set -g @powerkit_plugin_kubernetes_context_selector_key 'C-q'
-set -g @powerkit_plugin_kubernetes_namespace_selector_key 'C-w'
+set -g @powerkit_plugin_kubernetes_context_selector_key 'C-g'
+set -g @powerkit_plugin_kubernetes_namespace_selector_key 'C-s'
 
 # Terraform/OpenTofu navigation
-set -g @powerkit_plugin_terraform_workspace_key 'C-t'
+set -g @powerkit_plugin_terraform_workspace_key 'C-f'
+
+# Bitwarden integration
+set -g @powerkit_plugin_bitwarden_password_selector_key 'C-v'
+set -g @powerkit_plugin_bitwarden_unlock_key 'C-w'
+set -g @powerkit_plugin_bitwarden_lock_key 'C-x'
 
 # Popup sizes
 set -g @powerkit_options_width '80%'

@@ -21,8 +21,8 @@ set -g @powerkit_plugins 'audiodevices'
 | `@powerkit_plugin_audiodevices_separator` | ` \| ` | Separator between input/output (both mode) |
 | `@powerkit_plugin_audiodevices_max_length` | `15` | Max device name length |
 | `@powerkit_plugin_audiodevices_cache_ttl` | `15` | Cache time in seconds |
-| `@powerkit_plugin_audiodevices_input_key` | `C-i` | Input selector keybinding (prefix + key) |
-| `@powerkit_plugin_audiodevices_output_key` | `C-s` | Output selector keybinding (prefix + key) |
+| `@powerkit_plugin_audiodevices_input_key` | `C-q` | Input selector keybinding (prefix + key) |
+| `@powerkit_plugin_audiodevices_output_key` | `C-u` | Output selector keybinding (prefix + key) |
 
 ## Configuration Examples
 
@@ -86,10 +86,10 @@ set -g @powerkit_plugin_audiodevices_cache_ttl '15'
 
 ```bash
 # Keybinding to open input device selector (prefix + key)
-set -g @powerkit_plugin_audiodevices_input_key 'C-i'
+set -g @powerkit_plugin_audiodevices_input_key 'C-q'
 
 # Keybinding to open output device selector (prefix + key)
-set -g @powerkit_plugin_audiodevices_output_key 'C-s'
+set -g @powerkit_plugin_audiodevices_output_key 'C-u'
 ```
 
 ## Behavior
@@ -147,15 +147,15 @@ set -g @powerkit_plugins 'audiodevices'
 # Hide from status bar
 set -g @powerkit_plugin_audiodevices_show 'off'
 # But keep keybindings active
-set -g @powerkit_plugin_audiodevices_input_key 'C-i'
-set -g @powerkit_plugin_audiodevices_output_key 'C-s'
+set -g @powerkit_plugin_audiodevices_input_key 'C-q'
+set -g @powerkit_plugin_audiodevices_output_key 'C-u'
 ```
 
 ### Custom Keys
 
 ```bash
-set -g @powerkit_plugin_audiodevices_input_key 'C-i'
-set -g @powerkit_plugin_audiodevices_output_key 'C-s'
+set -g @powerkit_plugin_audiodevices_input_key 'C-q'
+set -g @powerkit_plugin_audiodevices_output_key 'C-u'
 ```
 
 ## All Options
@@ -171,8 +171,8 @@ set -g @powerkit_plugin_audiodevices_output_key 'C-s'
 | `separator` | ` \| ` | Separator between input/output |
 | `max_length` | `15` | Max device name length |
 | `cache_ttl` | `15` | Cache time in seconds |
-| `input_key` | `C-i` | Keybinding for input selector |
-| `output_key` | `C-s` | Keybinding for output selector |
+| `input_key` | `C-q` | Keybinding for input selector |
+| `output_key` | `C-u` | Keybinding for output selector |
 
 ## Display Modes
 
@@ -187,14 +187,14 @@ set -g @powerkit_plugin_audiodevices_output_key 'C-s'
 
 ### Input Device Selector
 
-Press `prefix + Ctrl-i` (default) to open an interactive input device selector:
+Press `prefix + Ctrl-q` (default) to open an interactive input device selector:
 - Lists all available input devices
 - Use arrow keys or type to filter
 - Press Enter to switch device
 
 ### Output Device Selector
 
-Press `prefix + Ctrl-s` (default) to open an interactive output device selector:
+Press `prefix + Ctrl-u` (default) to open an interactive output device selector:
 - Lists all available output devices
 - Use arrow keys or type to filter
 - Press Enter to switch device

@@ -1,6 +1,6 @@
 # Plugin System Overview
 
-PowerKit includes 36+ built-in plugins organized by category. Each plugin is fully customizable with semantic colors, icons, and behavior options.
+PowerKit includes 37+ built-in plugins organized by category. Each plugin is fully customizable with semantic colors, icons, and behavior options.
 
 ## Enabling Plugins
 
@@ -66,6 +66,7 @@ set -g @powerkit_plugins 'datetime,battery,cpu,memory,git'
 | Plugin | Description | Documentation |
 |--------|-------------|---------------|
 | `smartkey` | Hardware security keys | [SmartKey](SmartKey) |
+| `bitwarden` | Bitwarden vault status | [Bitwarden](Bitwarden) |
 
 ### 🎵 Media & Audio
 
@@ -172,13 +173,16 @@ Some plugins provide keybindings even when not visible in the status bar. All ke
 | Plugin | Keybinding | Action |
 |--------|------------|--------|
 | Core | `prefix + Ctrl-e` | Options viewer |
-| Core | `prefix + Ctrl-g` | Keybindings viewer |
-| Core | `prefix + Ctrl-x` | Clear all caches (refresh) |
-| `audiodevices` | `prefix + Ctrl-i` | Audio input selector |
-| `audiodevices` | `prefix + Ctrl-s` | Audio output (sound) selector |
-| `kubernetes` | `prefix + Ctrl-q` | Context selector |
-| `kubernetes` | `prefix + Ctrl-w` | Namespace selector |
-| `terraform` | `prefix + Ctrl-t` | Workspace selector |
+| Core | `prefix + Ctrl-y` | Keybindings viewer |
+| Core | `prefix + Ctrl-r` | Theme selector |
+| Core | `prefix + Ctrl-d` | Clear all caches (refresh) |
+| `audiodevices` | `prefix + Ctrl-q` | Audio input selector |
+| `audiodevices` | `prefix + Ctrl-u` | Audio output selector |
+| `kubernetes` | `prefix + Ctrl-g` | Context selector |
+| `kubernetes` | `prefix + Ctrl-s` | Namespace selector |
+| `terraform` | `prefix + Ctrl-f` | Workspace selector |
+| `bitwarden` | `prefix + Ctrl-v` | Password selector |
+| `bitwarden` | `prefix + Ctrl-w` | Unlock vault |
 
 See [Interactive Keybindings](Interactive-Keybindings) for full documentation.
 
@@ -189,6 +193,7 @@ See [Interactive Keybindings](Interactive-Keybindings) for full documentation.
 | `audiodevices` | ✅ | ✅ | ✅ |
 | `battery` | ✅ | ✅ | ✅ |
 | `bitbucket` | ✅ | ✅ | ✅ |
+| `bitwarden` | ✅ | ✅ | ✅ |
 | `bluetooth` | ✅ | ✅ | ⚠️ |
 | `brightness` | ✅ | ❌ | ✅ |
 | `camera` | ✅ | ❌ | ❌ |
@@ -244,7 +249,7 @@ set -g @powerkit_plugins 'datetime,nowplaying,volume,audiodevices,microphone'
 
 ### Security Focus
 ```bash
-set -g @powerkit_plugins 'datetime,smartkey,vpn,external_ip,wifi'
+set -g @powerkit_plugins 'datetime,smartkey,bitwarden,vpn,external_ip,wifi'
 ```
 
 ## Next Steps

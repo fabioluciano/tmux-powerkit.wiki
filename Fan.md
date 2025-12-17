@@ -16,7 +16,7 @@ The Fan plugin shows the current fan speed in RPM, useful for monitoring cooling
 | `@powerkit_plugin_fan_icon_fast` | `` | Icon when fan is spinning fast |
 | `@powerkit_plugin_fan_source` | `auto` | Fan source: `auto`, `dell`, `thinkpad`, `hwmon` |
 | `@powerkit_plugin_fan_format` | `raw` | Output format: `raw`, `krpm`, `full` |
-| `@powerkit_plugin_fan_selection` | `auto` | Fan selection: `auto`, `all`, or specific fans like `1,2,6` |
+| `@powerkit_plugin_fan_selection` | `auto` | Fan selection: `auto` or `all` |
 | `@powerkit_plugin_fan_separator` | ` \| ` | Separator when showing multiple fans |
 | `@powerkit_plugin_fan_cache_ttl` | `10` | Cache duration in seconds |
 | `@powerkit_plugin_fan_hide_when_idle` | `false` | Hide when fan is at 0 RPM |
@@ -35,28 +35,24 @@ The Fan plugin shows the current fan speed in RPM, useful for monitoring cooling
 
 | Mode | Description | Example Output |
 |------|-------------|----------------|
-| `auto` or `first` | Show first non-zero fan (default) | `2070` |
+| `auto` | Show first non-zero fan (default) | `2070` |
 | `all` | Show all fans with separator | `2070 \| 1925 \| 4440` |
-| `active` | Show only fans with RPM > 0 | `2070 \| 1925 \| 4440` |
-| `1,2,6` | Show specific fans by number | `2070 / 1925 / 4440` |
-| `6` | Show single specific fan | `4440` |
 
 ## Usage Examples
 
-### Show All Active Fans
+### Default (First Fan)
 
-Display only fans with RPM > 0 separated by " | ":
+Display the first non-zero fan speed:
 
 ```bash
-set -g @powerkit_plugin_fan_selection "active"
-set -g @powerkit_plugin_fan_separator " | "
+set -g @powerkit_plugin_fan_selection "auto"
 ```
 
-**Result**: `2070 | 1925 | 4440`
+**Result**: `2070`
 
 ### Show All Fans
 
-Display all fans (including idle ones) separated by " | ":
+Display all fans separated by " | ":
 
 ```bash
 set -g @powerkit_plugin_fan_selection "all"
@@ -65,81 +61,30 @@ set -g @powerkit_plugin_fan_separator " | "
 
 **Result**: `2070 | 1925 | 0 | 0 | 4440 | 0`
 
-### Show Specific Fans
+### Hide Idle Fans
 
-Display only fans 1, 2, and 6 with custom separator:
-
-```bash
-set -g @powerkit_plugin_fan_selection "1,2,6"
-set -g @powerkit_plugin_fan_separator " / "
-```
-
-**Result**: `2070 / 1925 / 4440`
-
-### Show Single Fan
-
-Display only the highest speed fan (fan 6):
+Display only fans with RPM > 0:
 
 ```bash
-set -g @powerkit_plugin_fan_selection "6"
+set -g @powerkit_plugin_fan_selection "all"
+set -g @powerkit_plugin_fan_hide_when_idle "true"
+set -g @powerkit_plugin_fan_separator " | "
 ```
 
-**Result**: `4440`
+**Result**: `2070 | 1925 | 4440`
 
 ### Compact Display
 
-Show only active fans in thousands format with minimal separator:
+Show all active fans in thousands format with minimal separator:
 
 ```bash
-set -g @powerkit_plugin_fan_selection "active"
+set -g @powerkit_plugin_fan_selection "all"
+set -g @powerkit_plugin_fan_hide_when_idle "true"
 set -g @powerkit_plugin_fan_format "krpm"
 set -g @powerkit_plugin_fan_separator " "
 ```
 
 **Result**: `2.1k 1.9k 4.4k`
-
-## Identifying Fan Numbers
-
-To find which fan numbers are available on your system:
-
-### Linux
-
-```bash
-# List all available fans
-sensors | grep fan
-
-# Or check hwmon directly
-for f in /sys/class/hwmon/hwmon*/fan*_input; do
-    num="${f##*/fan}"; num="${num%_input}"
-    rpm=$(cat "$f" 2>/dev/null)
-    echo "Fan $num: $rpm RPM"
-done
-```
-
-**Example output:**
-```
-Fan 1: 1800 RPM
-Fan 2: 1923 RPM
-Fan 4: 0 RPM
-Fan 5: 0 RPM
-Fan 6: 4455 RPM
-Fan 7: 0 RPM
-```
-
-In this example, fans 1, 2, and 6 are active. You could configure:
-```bash
-set -g @powerkit_plugin_fan_selection "1,2,6"
-```
-
-### macOS
-
-```bash
-# With osx-cpu-temp
-osx-cpu-temp -f
-
-# With istats
-istats fan
-```
 
 ## Platform Support
 

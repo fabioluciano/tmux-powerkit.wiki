@@ -44,13 +44,55 @@ run '~/.tmux/plugins/tpm/tpm'
 ### Tokyo Night
 ```bash
 set -g @powerkit_theme 'tokyo-night'
-set -g @powerkit_theme_variant 'night'   # or: storm, moon, day
+set -g @powerkit_theme_variant 'night'
+```
+
+### Catppuccin
+```bash
+set -g @powerkit_theme 'catppuccin'
+set -g @powerkit_theme_variant 'mocha'   # or: macchiato, frappe, latte
+```
+
+### Dracula
+```bash
+set -g @powerkit_theme 'dracula'
+set -g @powerkit_theme_variant 'dark'
+```
+
+### Gruvbox
+```bash
+set -g @powerkit_theme 'gruvbox'
+set -g @powerkit_theme_variant 'dark'   # or: light
 ```
 
 ### Kiribyte
 ```bash
 set -g @powerkit_theme 'kiribyte'
 set -g @powerkit_theme_variant 'dark'
+```
+
+### Nord
+```bash
+set -g @powerkit_theme 'nord'
+set -g @powerkit_theme_variant 'dark'
+```
+
+### One Dark
+```bash
+set -g @powerkit_theme 'onedark'
+set -g @powerkit_theme_variant 'dark'
+```
+
+### Rose Pine
+```bash
+set -g @powerkit_theme 'rose-pine'
+set -g @powerkit_theme_variant 'main'   # or: moon, dawn
+```
+
+### Solarized
+```bash
+set -g @powerkit_theme 'solarized'
+set -g @powerkit_theme_variant 'dark'   # or: light
 ```
 
 ## Common Configurations
@@ -69,7 +111,7 @@ Focus on system metrics and performance:
 
 ```bash
 set -g @powerkit_theme 'tokyo-night'
-set -g @powerkit_theme_variant 'storm'
+set -g @powerkit_theme_variant 'night'
 set -g @powerkit_plugins 'datetime,cpu,memory,disk,network,loadavg,temperature'
 ```
 
@@ -98,12 +140,16 @@ The theme includes built-in interactive helpers:
 | Keybinding | Description |
 |------------|-------------|
 | `prefix + Ctrl-e` | Options viewer - See all available options |
-| `prefix + Ctrl-g` | Keybindings viewer - Browse all tmux keybindings |
-| `prefix + Ctrl-i` | Audio input device selector |
-| `prefix + Ctrl-s` | Audio output device selector |
-| `prefix + Ctrl-q` | Kubernetes context selector |
-| `prefix + Ctrl-w` | Kubernetes namespace selector |
-| `prefix + Ctrl-x` | Clear all plugin caches |
+| `prefix + Ctrl-y` | Keybindings viewer - Browse all tmux keybindings |
+| `prefix + Ctrl-r` | Theme selector - Switch themes interactively |
+| `prefix + Ctrl-d` | Clear all plugin caches |
+| `prefix + Ctrl-q` | Audio input device selector |
+| `prefix + Ctrl-u` | Audio output device selector |
+| `prefix + Ctrl-g` | Kubernetes context selector |
+| `prefix + Ctrl-s` | Kubernetes namespace selector |
+| `prefix + Ctrl-f` | Terraform workspace selector |
+| `prefix + Ctrl-v` | Bitwarden password selector |
+| `prefix + Ctrl-w` | Bitwarden unlock vault |
 
 ## Transparent Mode
 
@@ -145,7 +191,7 @@ set -g @powerkit_right_separator ''
 
 - [Theme Variations](Theme-Variations) - Explore different color schemes
 - [Global Configuration](Global-Configuration) - Customize status bar, separators, and icons
-- [Plugin System Overview](Plugin-System-Overview) - Learn about all 36+ plugins
+- [Plugin System Overview](Plugin-System-Overview) - Learn about all 37+ plugins
 - [Interactive Keybindings](Interactive-Keybindings) - Discover interactive features
 
 ## Tips
@@ -153,4 +199,4 @@ set -g @powerkit_right_separator ''
 1. **Start simple**: Begin with a few plugins and add more as needed
 2. **Check performance**: Each plugin adds a small overhead
 3. **Use cache wisely**: Adjust cache TTL for frequently updated plugins
-4. **Explore keybindings**: Press `prefix + Ctrl-g` to discover all shortcuts
+4. **Explore keybindings**: Press `prefix + Ctrl-y` to discover all shortcuts

@@ -1,6 +1,6 @@
 # PowerKit for tmux
 
-Welcome to the PowerKit documentation! PowerKit is a powerful, modular tmux status bar framework with 36+ built-in plugins.
+Welcome to the PowerKit documentation! PowerKit is a powerful, modular tmux status bar framework with 37+ built-in plugins and 9 beautiful themes.
 
 > **📢 Note:** This project was formerly known as `tmux-tokyo-night`. See [Migration Guide](Migration-Guide) for upgrade instructions.
 
@@ -12,12 +12,12 @@ Welcome to the PowerKit documentation! PowerKit is a powerful, modular tmux stat
 - [Migration Guide](Migration-Guide) - Upgrade from tmux-tokyo-night
 
 ### Customization
-- [Theme Variations](Theme-Variations) - Explore Tokyo Night and Kiribyte themes
+- [Theme Variations](Theme-Variations) - Explore 9 themes: Tokyo Night, Catppuccin, Dracula, Gruvbox, Kiribyte, Nord, One Dark, Rosé Pine, Solarized
 - [Global Configuration](Global-Configuration) - Status bar, separators, and icons
 - [Custom Colors & Theming](Custom-Colors-Theming) - Semantic color system
 
 ### Features
-- [Plugin System Overview](Plugin-System-Overview) - All 32+ available plugins
+- [Plugin System Overview](Plugin-System-Overview) - All 37+ available plugins
 - [Interactive Keybindings](Interactive-Keybindings) - Popup helpers and selectors
 - [Performance & Caching](Performance-Caching) - Optimize for your workflow
 
@@ -43,7 +43,7 @@ Welcome to the PowerKit documentation! PowerKit is a powerful, modular tmux stat
 - [GitHub](GitHub) | [GitLab](GitLab) | [Bitbucket](Bitbucket)
 
 ### 🔐 Security
-- [SmartKey](SmartKey)
+- [SmartKey](SmartKey) | [Bitwarden](Bitwarden)
 
 ### 🎵 Media & Audio
 - [AudioDevices](AudioDevices) | [Microphone](Microphone)

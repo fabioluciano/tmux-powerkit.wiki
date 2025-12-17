@@ -109,9 +109,9 @@ set -g @powerkit_plugins 'datetime,cpu,memory,disk,network,git,kubernetes,cloud,
 
 ## Clearing Cache
 
-### Manual Clear (`prefix + Ctrl-x`)
+### Manual Clear (`prefix + Ctrl-d`)
 
-Press `prefix + Ctrl-x` to clear all plugin caches:
+Press `prefix + Ctrl-d` to clear all plugin caches:
 - Forces immediate refresh
 - Useful after system changes
 - Helpful for troubleshooting
@@ -269,5 +269,33 @@ set -g @powerkit_plugin_nowplaying_cache_ttl '1'
 ### Stale Data
 
 1. Reduce cache TTL for affected plugin
-2. Press `prefix + Q` to clear cache
+2. Press `prefix + Ctrl-d` to clear cache
 3. Check if plugin is erroring (falls back to cache)
+
+## Advanced: Telemetry System
+
+PowerKit includes an optional telemetry system for performance monitoring:
+
+### Enabling Telemetry
+
+```bash
+# Enable performance telemetry
+set -g @powerkit_telemetry 'true'
+
+# Custom log file (optional)
+set -g @powerkit_telemetry_log_file '/tmp/powerkit-telemetry.log'
+
+# Threshold for "slow" plugins (milliseconds)
+set -g @powerkit_telemetry_slow_threshold '500'
+```
+
+### Reading Telemetry
+
+```bash
+# View telemetry log
+cat ~/.cache/tmux-powerkit/telemetry.log
+
+# Format: timestamp|event_type|source|duration_ms|extra_data
+```
+
+Telemetry logs plugin execution times and cache hit/miss ratios, helping identify performance bottlenecks.
