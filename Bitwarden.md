@@ -1,11 +1,13 @@
 # Bitwarden Plugin
 
-The Bitwarden plugin provides visual feedback for your Bitwarden vault status and enables quick password access directly from tmux through interactive keybindings.
+The Bitwarden plugin provides visual feedback for your Bitwarden vault status and enables quick password and TOTP access directly from tmux through interactive keybindings.
 
 ## Features
 
 - **Vault Status**: Shows locked, unlocked, or logged out state
 - **Password Selector**: Interactive fuzzy finder to copy passwords
+- **TOTP Selector**: Interactive fuzzy finder to copy TOTP codes (Premium feature)
+- **Vault Lock Check**: Automatically prompts to unlock when accessing locked vault
 - **Session Management**: Automatic BW_SESSION handling in tmux environment
 - **Multi-Client Support**: Works with official `bw` CLI and `rbw` (Rust client)
 - **Configurable**: Customizable icons, colors, and behavior
@@ -48,7 +50,10 @@ set -g @powerkit_plugins 'bitwarden'
 | `@powerkit_plugin_bitwarden_unlock_key` | `C-w` | Keybinding to unlock vault |
 | `@powerkit_plugin_bitwarden_unlock_width` | `40%` | Unlock popup width |
 | `@powerkit_plugin_bitwarden_unlock_height` | `40%` | Unlock popup height |
-| `@powerkit_plugin_bitwarden_lock_key` | `C-x` | Keybinding to lock vault |
+| `@powerkit_plugin_bitwarden_lock_key` | `` (disabled) | Keybinding to lock vault |
+| `@powerkit_plugin_bitwarden_totp_selector_key` | `` (disabled) | Keybinding for TOTP selector (Premium) |
+| `@powerkit_plugin_bitwarden_totp_selector_width` | `60%` | TOTP popup width |
+| `@powerkit_plugin_bitwarden_totp_selector_height` | `80%` | TOTP popup height |
 
 ## Display States
 
@@ -78,13 +83,40 @@ When you unlock the vault via `prefix + Ctrl-w`:
 3. All tmux panes can access the unlocked vault
 4. Session persists until locked or tmux closes
 
+### Vault Lock Check
+
+When accessing the password or TOTP selector with a locked vault:
+
+1. A prompt appears informing that the vault is locked
+2. Press **Enter** to proceed to unlock, or **Esc** to cancel
+3. After unlocking, the selector opens automatically
+4. No more empty popups when vault is locked
+
 ### Password Selection
 
 When you press `prefix + Ctrl-v`:
 
-1. Lists all vault items via fuzzy finder (fzf)
-2. Selected password is copied to tmux paste buffer
-3. Use `prefix + ]` to paste the password
+1. If vault is locked, prompts to unlock first
+2. Lists all vault items via fuzzy finder (fzf)
+3. Selected password is copied to clipboard
+4. Toast notification confirms the action
+
+### TOTP Selection (Premium Feature)
+
+> **Note**: TOTP (Time-based One-Time Password) functionality requires a **Bitwarden Premium** subscription or organization membership.
+
+When you press the configured TOTP key (disabled by default):
+
+1. If vault is locked, prompts to unlock first
+2. Lists only items with TOTP configured
+3. Selected TOTP code is copied to clipboard
+4. Toast notification shows the item name and code
+
+To enable TOTP selector:
+
+```bash
+set -g @powerkit_plugin_bitwarden_totp_selector_key 'C-t'
+```
 
 ## Requirements
 
@@ -113,7 +145,7 @@ cargo install rbw
 
 ### Optional Dependencies
 
-- **fzf**: Required for interactive password selection
+- **fzf**: Required for interactive password/TOTP selection
 - **jq**: Faster JSON parsing (optional, falls back to grep/sed)
 
 ```bash
@@ -131,6 +163,7 @@ The plugin includes intelligent caching:
 - **Cache Duration**: 30 seconds (configurable)
 - **Smart Refresh**: Only checks vault status periodically
 - **Minimal Commands**: Uses efficient status checks
+- **Item Cache**: Password list cached for 10 minutes (reduces API calls)
 
 ## Troubleshooting
 
@@ -174,6 +207,18 @@ If vault shows as locked after unlocking:
    bw list items --search test
    ```
 
+### TOTP Not Working
+
+1. **Verify Premium subscription**: TOTP requires Bitwarden Premium
+2. **Enable the keybinding**:
+   ```bash
+   set -g @powerkit_plugin_bitwarden_totp_selector_key 'C-t'
+   ```
+3. **Test CLI directly**:
+   ```bash
+   bw get totp <item-id>
+   ```
+
 ### Plugin Not Showing
 
 1. **Add to plugins list**: Include `bitwarden` in `@powerkit_plugins`
@@ -189,7 +234,8 @@ If vault shows as locked after unlocking:
 - Master password is never logged or cached
 - Session key is stored only in tmux environment
 - Plugin uses read-only status checks
-- Password copying uses secure tmux buffers
+- Password/TOTP copying uses secure clipboard
+- Vault status check before any sensitive operation
 
 ## Compatibility
 
@@ -207,6 +253,7 @@ If vault shows as locked after unlocking:
 | Memory | Higher | Lower |
 | Session | Manual | Auto-managed |
 | Features | Full API | Core features |
+| TOTP | Yes (Premium) | Yes (Premium) |
 
 ## Examples
 
@@ -233,10 +280,33 @@ set -g @powerkit_plugin_bitwarden_password_selector_key 'C-p'
 set -g @powerkit_plugin_bitwarden_unlock_key 'C-u'
 ```
 
-### Performance Tuning
+### Enable TOTP Selector (Premium)
 
 ```bash
 set -g @powerkit_plugins 'bitwarden'
+set -g @powerkit_plugin_bitwarden_totp_selector_key 'C-t'
+```
+
+### Enable Lock Keybinding
+
+```bash
+set -g @powerkit_plugins 'bitwarden'
+set -g @powerkit_plugin_bitwarden_lock_key 'C-l'
+```
+
+### Full Featured Setup
+
+```bash
+set -g @powerkit_plugins 'bitwarden'
+# Status visibility
+set -g @powerkit_plugin_bitwarden_show_when_locked 'true'
+set -g @powerkit_plugin_bitwarden_show_when_unlocked 'true'
+# Keybindings
+set -g @powerkit_plugin_bitwarden_password_selector_key 'C-v'
+set -g @powerkit_plugin_bitwarden_unlock_key 'C-w'
+set -g @powerkit_plugin_bitwarden_lock_key 'C-l'
+set -g @powerkit_plugin_bitwarden_totp_selector_key 'C-t'  # Requires Premium
+# Cache
 set -g @powerkit_plugin_bitwarden_cache_ttl '60'
 ```
 
