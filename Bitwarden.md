@@ -30,7 +30,7 @@ set -g @powerkit_plugins 'bitwarden'
 | `@powerkit_plugin_bitwarden_icon_logged_out` | `` | Icon when logged out |
 | `@powerkit_plugin_bitwarden_cache_ttl` | `30` | Cache duration in seconds |
 | `@powerkit_plugin_bitwarden_show_when_locked` | `true` | Show plugin when vault is locked |
-| `@powerkit_plugin_bitwarden_show_when_unlocked` | `false` | Show plugin when vault is unlocked |
+| `@powerkit_plugin_bitwarden_show_when_unlocked` | `true` | Show plugin when vault is unlocked |
 | `@powerkit_plugin_bitwarden_unlocked_accent_color` | `success` | Color when unlocked |
 | `@powerkit_plugin_bitwarden_unlocked_accent_color_icon` | `success-subtle` | Icon color when unlocked |
 | `@powerkit_plugin_bitwarden_locked_accent_color` | `warning` | Color when locked |
