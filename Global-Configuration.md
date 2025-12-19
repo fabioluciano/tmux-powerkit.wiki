@@ -15,6 +15,7 @@ Configure the overall appearance and behavior of your PowerKit status bar.
 | `@powerkit_status_left_length` | `100` | Left status max length |
 | `@powerkit_status_right_length` | `1000` | Right status max length |
 | `@powerkit_separator_style` | `rounded` | Separator style (`rounded` or `normal`) |
+| `@powerkit_elements_spacing` | `false` | Element spacing (`false`, `both`, `windows`, `plugins`) |
 | `@powerkit_left_separator` | `` | Left separator character |
 | `@powerkit_right_separator` | `` | Right separator character |
 | `@powerkit_left_separator_inverse` | `` | Inverse left separator |
@@ -149,6 +150,58 @@ set -g @powerkit_right_separator_inverse ''
 ```
 
 **Note:** Powerline separators require a [Nerd Font](https://www.nerdfonts.com/) to display correctly.
+
+### Element Spacing
+
+Add visual spacing (gaps) between status bar elements for a more spacious, modern look:
+
+```bash
+# No spacing (default) - elements are directly connected
+set -g @powerkit_elements_spacing 'false'
+
+# Spacing between windows AND plugins
+set -g @powerkit_elements_spacing 'both'
+
+# Spacing only between windows
+set -g @powerkit_elements_spacing 'windows'
+
+# Spacing only between plugins
+set -g @powerkit_elements_spacing 'plugins'
+```
+
+**Visual Comparison:**
+
+Without spacing (`false`):
+```
+[session][win1][win2][win3][plugin1][plugin2][plugin3]
+```
+
+With window spacing (`windows`):
+```
+[session] [win1] [win2] [win3][plugin1][plugin2][plugin3]
+```
+
+With plugin spacing (`plugins`):
+```
+[session][win1][win2][win3] [plugin1] [plugin2] [plugin3]
+```
+
+With both spacing (`both`):
+```
+[session] [win1] [win2] [win3] [plugin1] [plugin2] [plugin3]
+```
+
+**How it works:**
+- Spacing adds a small gap (background-colored segment) between elements
+- In transparent mode, gaps use the terminal background
+- In normal mode, gaps use the theme's surface color
+- Each element still maintains its powerline separator for visual continuity
+
+**When to use:**
+- `windows` - When you have many windows and want to distinguish them clearly
+- `plugins` - When you have many plugins and want better visual separation
+- `both` - For a modern, spacious look with maximum clarity (recommended for wide monitors)
+- `false` - For compact status bar or narrow terminals
 
 ## Session Configuration
 
@@ -329,6 +382,7 @@ set -g @powerkit_session_icon 'auto'
 
 # Separators
 set -g @powerkit_separator_style 'rounded'
+set -g @powerkit_elements_spacing 'false'
 set -g @powerkit_left_separator ''
 set -g @powerkit_right_separator ''
 
