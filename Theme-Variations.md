@@ -1,6 +1,6 @@
 # Theme Variations
 
-PowerKit supports 14 themes with 25+ variants, allowing you to match your terminal aesthetic.
+PowerKit supports 15 themes with 27+ variants, allowing you to match your terminal aesthetic.
 
 ## Available Themes
 
@@ -142,6 +142,20 @@ A dark theme inspired by Atom's One Dark syntax theme.
 
 ```bash
 set -g @powerkit_theme 'onedark'
+set -g @powerkit_theme_variant 'dark'
+```
+
+### Pastel
+
+A soft pastel theme with gentle colors designed for comfort and minimal eye strain.
+
+| Variant | Description | Background |
+|---------|-------------|------------|
+| `dark` | Dark background with soft pastel accents | `#1a1b26` |
+| `light` | Light background with pastel colors | `#fafafa` |
+
+```bash
+set -g @powerkit_theme 'pastel'
 set -g @powerkit_theme_variant 'dark'
 ```
 
@@ -318,52 +332,65 @@ All themes define the same semantic color names, allowing plugins to work consis
 
 ## Creating Custom Themes
 
-You can create your own theme by adding files to `src/themes/<theme_name>/<variant>.sh`:
+PowerKit supports two ways to create custom themes:
+
+### Option 1: External Theme File (Recommended)
+
+Load a custom theme from any location on your filesystem:
+
+**Configuration:**
+
+```bash
+# In ~/.tmux.conf
+set -g @powerkit_theme 'custom'
+set -g @powerkit_custom_theme_path '~/path/to/my-custom-theme.sh'
+```
+
+**Create your theme file:**
 
 ```bash
 #!/usr/bin/env bash
 # My Custom Theme
 
 declare -A THEME_COLORS=(
-    # Backgrounds
+    # Core colors (REQUIRED)
     [background]="#1e1e2e"
     [surface]="#313244"
-    [overlay]="#45475a"
-
-    # Text
     [text]="#cdd6f4"
-    [text-muted]="#a6adc8"
-    [text-disabled]="#6c7086"
+    [border]="#585b70"
 
-    # Borders
-    [border]="#45475a"
-    [border-subtle]="#313244"
-    [border-strong]="#585b70"
-
-    # Semantic
+    # Semantic colors (REQUIRED)
     [primary]="#89b4fa"
-    [secondary]="#74c7ec"
+    [secondary]="#45475a"
     [accent]="#cba6f7"
 
-    # Status
+    # Status colors (REQUIRED)
     [success]="#a6e3a1"
     [warning]="#f9e2af"
     [error]="#f38ba8"
     [info]="#89dceb"
 
-    # Interactive
-    [active]="#89b4fa"
-    [disabled]="#6c7086"
-    [hover]="#313244"
-    [focus]="#89dceb"
+    # Interactive colors (REQUIRED)
+    [active]="#6c7086"
+    [disabled]="#313244"
+    [hover]="#7f849c"
+    [focus]="#89b4fa"
 
-    # Subtle variants
-    [success-subtle]="#94e2d5"
-    [warning-subtle]="#fab387"
-    [error-subtle]="#eba0ac"
-    [info-subtle]="#74c7ec"
+    # Subtle variants (REQUIRED for icons)
+    [primary-subtle]="#313244"
+    [success-subtle]="#313244"
+    [warning-subtle]="#313244"
+    [error-subtle]="#313244"
+    [info-subtle]="#313244"
 
-    # System
+    # Strong variants (REQUIRED for emphasis)
+    [border-strong]="#7f849c"
+    [border-subtle]="#45475a"
+
+    # Optional extended colors
+    [overlay]="#45475a"
+    [text-muted]="#a6adc8"
+    [text-disabled]="#6c7086"
     [white]="#ffffff"
     [black]="#000000"
     [transparent]="NONE"
@@ -372,6 +399,48 @@ declare -A THEME_COLORS=(
 
 export THEME_COLORS
 ```
+
+**Benefits:**
+
+- Theme file can be anywhere on your system
+- Persists across `tmux kill-server` (stored in cache)
+- No need to modify plugin source code
+- Easy to version control separately
+- Appears as "custom" in theme selector (`prefix + Ctrl+r`)
+
+**Required Semantic Colors:**
+
+- **Core:** `background`, `surface`, `text`, `border`
+- **Semantic:** `primary`, `secondary`, `accent`
+- **Status:** `success`, `warning`, `error`, `info`
+- **Interactive:** `active`, `disabled`, `hover`, `focus`
+- **Variants:** `*-subtle`, `*-strong`, `border-strong`, `border-subtle`
+
+**Fallback Behavior:**
+
+If the custom theme file is not found, PowerKit falls back to `tokyo-night/night`.
+
+### Option 2: Add to Plugin Source
+
+For contributing themes to PowerKit, add files directly to the plugin:
+
+1. Create directory: `src/themes/<theme_name>/`
+2. Create variant file: `src/themes/<theme_name>/<variant>.sh`
+3. Use the same `THEME_COLORS` structure as Option 1
+4. Export the array: `export THEME_COLORS`
+
+**Usage:**
+
+```bash
+set -g @powerkit_theme '<theme_name>'
+set -g @powerkit_theme_variant '<variant>'
+```
+
+This method is ideal for:
+
+- Contributing new themes to the project
+- Themes that should be available to all users
+- Themes distributed with the plugin
 
 ## Tips
 

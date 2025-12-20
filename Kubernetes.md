@@ -189,3 +189,13 @@ Press `prefix + Ctrl-s` (default) to open an interactive namespace selector:
 - Lists all namespaces in current cluster
 - Use arrow keys or type to filter
 - Press Enter to switch namespace
+
+## Prerequisites for Keybindings
+
+The interactive keybindings are only set up when the following conditions are met:
+
+1. `kubectl` is installed and available in PATH
+2. Kubeconfig file exists (at `$KUBECONFIG` or `~/.kube/config`)
+3. At least one context is configured in the kubeconfig
+
+If these prerequisites are not met, the keybindings will not be registered, even if configured in your tmux.conf.

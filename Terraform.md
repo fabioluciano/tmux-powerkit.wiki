@@ -54,6 +54,10 @@ set -g @powerkit_plugin_terraform_workspace_key "C-f"
 └─────────────────────────┘
 ```
 
+### Prerequisites
+
+The interactive workspace selector keybinding is only set up when either `terraform` or `tofu` (OpenTofu) is installed and available in PATH. If neither tool is installed, the keybinding will not be registered, even if configured in your tmux.conf.
+
 ## Display States
 
 | State | Indicator | Color |

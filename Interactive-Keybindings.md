@@ -123,8 +123,11 @@ Switch Kubernetes contexts:
 - Works even if current cluster is down
 
 **Requirements:**
-- `kubectl` installed
-- Valid kubeconfig
+- `kubectl` installed and available in PATH
+- Valid kubeconfig exists (at `$KUBECONFIG` or `~/.kube/config`)
+- At least one context configured in kubeconfig
+
+**Note:** Keybindings are only set up when all prerequisites are met. If `kubectl` is not installed or no contexts are configured, the keybindings will not be registered.
 
 **Configuration:**
 ```bash
@@ -162,8 +165,9 @@ Switch Terraform/OpenTofu workspaces:
 - Refreshes status bar immediately
 
 **Requirements:**
-- `terraform` or `tofu` installed
-- Must be in a directory with `.tf` files or `.terraform` folder
+- `terraform` or `tofu` (OpenTofu) installed and available in PATH
+
+**Note:** The keybinding is only set up when either tool is installed. If neither is available, the keybinding will not be registered, even if configured.
 
 **Configuration:**
 ```bash
