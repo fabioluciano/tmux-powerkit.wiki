@@ -11,6 +11,14 @@ Display current cloud provider context (AWS, GCP, Azure) to prevent deploying to
 - ⚡ Intelligent caching
 - 🎨 Customizable format options
 
+## Dependencies
+
+| Dependency | Required | Description |
+|------------|----------|-------------|
+| `aws`, `gcloud`, or `az` | At least one | Cloud provider CLI (depends on which providers you use) |
+
+Note: The plugin works without CLI tools for basic functionality by reading config files and environment variables. CLI tools are only needed for enhanced features like account ID display.
+
 ## Configuration
 
 ### Basic Options

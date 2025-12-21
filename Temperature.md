@@ -8,6 +8,13 @@ The temperature plugin displays CPU temperature with intelligent color coding ba
 
 **🔄 Conditional Plugin**: This plugin automatically detects temperature sensor availability. On systems without temperature sensors, it will not appear in the status bar.
 
+## Dependencies
+
+| Dependency | Required | Description |
+|------------|----------|-------------|
+| `sensors` (Linux) | Yes (Linux) | lm-sensors for reading temperature data |
+| `osx-cpu-temp` (macOS) | No (macOS) | Optional macOS temperature monitoring (not officially supported) |
+
 ## Features
 
 - 🌡️ Real-time CPU temperature monitoring

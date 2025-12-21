@@ -18,6 +18,8 @@ PowerKit includes several interactive features accessible via keybindings. All k
 | `prefix + Ctrl-v` | Bitwarden password selector | bitwarden |
 | `prefix + Ctrl-w` | Bitwarden unlock vault | bitwarden |
 | `prefix + Ctrl-x` | Bitwarden lock vault | bitwarden |
+| `prefix + Ctrl-p` | Toggle pomodoro timer | pomodoro |
+| `prefix + Ctrl-j` | Jira issue selector | jira |
 
 ## Core Features
 
@@ -227,6 +229,48 @@ set -g @powerkit_plugin_bitwarden_lock_key 'C-x'
 
 See [Bitwarden](Bitwarden) for complete documentation.
 
+## Pomodoro Timer
+
+### Toggle Timer (`prefix + Ctrl-p`)
+
+Toggle the Pomodoro timer on/off:
+
+- Starts work session if timer is idle
+- Stops timer if currently running
+- Automatically cycles through work/break phases
+
+**Configuration:**
+```bash
+set -g @powerkit_plugin_pomodoro_toggle_key 'C-p'
+```
+
+See [Pomodoro](Pomodoro) for complete documentation.
+
+## Jira Issue Selector
+
+### Issue Selector (`prefix + Ctrl-j`)
+
+Browse and open your assigned Jira issues:
+
+- Lists all issues assigned to you
+- Grouped by status (Blocked → In Progress → Backlog)
+- Color-coded by status category
+- Opens selected issue in browser
+
+**Requirements:**
+- `curl` and `jq` installed
+- `fzf` for interactive selection
+- Jira URL, email, and API token configured
+
+**Configuration:**
+```bash
+set -g @powerkit_plugin_jira_selector_key 'C-j'
+set -g @powerkit_plugin_jira_selector_width '80%'
+set -g @powerkit_plugin_jira_selector_height '80%'
+```
+
+See [Jira](Jira) for complete documentation.
+
 ## Customizing Keybindings
 
 ### Changing Keys
@@ -293,6 +337,8 @@ set -g @powerkit_plugin_kubernetes_context_selector_height '40%'
 | Kubernetes selectors | `kubectl`, `fzf` | `kubectl`, `fzf` |
 | Terraform workspace selector | `terraform` or `tofu` | `terraform` or `tofu` |
 | Bitwarden features | `bw` or `rbw`, `fzf` | `bw` or `rbw`, `fzf` |
+| Pomodoro timer | - | - |
+| Jira issue selector | `curl`, `jq`, `fzf` | `curl`, `jq`, `fzf` |
 
 ### Installing fzf
 
@@ -370,6 +416,12 @@ set -g @powerkit_plugin_terraform_workspace_key 'C-f'
 set -g @powerkit_plugin_bitwarden_password_selector_key 'C-v'
 set -g @powerkit_plugin_bitwarden_unlock_key 'C-w'
 set -g @powerkit_plugin_bitwarden_lock_key 'C-x'
+
+# Pomodoro timer
+set -g @powerkit_plugin_pomodoro_toggle_key 'C-p'
+
+# Jira issues
+set -g @powerkit_plugin_jira_selector_key 'C-j'
 
 # Popup sizes
 set -g @powerkit_options_width '80%'

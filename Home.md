@@ -1,6 +1,6 @@
 # PowerKit for tmux
 
-Welcome to the PowerKit documentation! PowerKit is a powerful, modular tmux status bar framework with 37+ built-in plugins and 9 beautiful themes.
+Welcome to the PowerKit documentation! PowerKit is a powerful, modular tmux status bar framework with 42+ built-in plugins and 14 beautiful themes.
 
 > **📢 Note:** This project was formerly known as `tmux-tokyo-night`. See [Migration Guide](Migration-Guide) for upgrade instructions.
 
@@ -17,7 +17,7 @@ Welcome to the PowerKit documentation! PowerKit is a powerful, modular tmux stat
 - [Custom Colors & Theming](Custom-Colors-Theming) - Semantic color system
 
 ### Features
-- [Plugin System Overview](Plugin-System-Overview) - All 37+ available plugins
+- [Plugin System Overview](Plugin-System-Overview) - All 42+ available plugins
 - [Interactive Keybindings](Interactive-Keybindings) - Popup helpers and selectors
 - [Performance & Caching](Performance-Caching) - Optimize for your workflow
 
@@ -31,7 +31,7 @@ Welcome to the PowerKit documentation! PowerKit is a powerful, modular tmux stat
 
 ### 🌡️ System Monitoring
 - [CPU](CPU) | [GPU](GPU) | [Memory](Memory) | [Disk](Disk) | [LoadAvg](LoadAvg)
-- [Temperature](Temperature) | [Fan](Fan) | [Uptime](Uptime) | [Brightness](Brightness)
+- [Temperature](Temperature) | [Fan](Fan) | [Uptime](Uptime) | [Brightness](Brightness) | [IOPS](IOPS)
 
 ### 🌐 Network & Connectivity
 - [Network](Network) | [WiFi](WiFi) | [VPN](VPN) | [External IP](External_IP)
@@ -40,7 +40,7 @@ Welcome to the PowerKit documentation! PowerKit is a powerful, modular tmux stat
 ### 💻 Development
 - [Git](Git) | [Kubernetes](Kubernetes) | [Terraform](Terraform)
 - [Cloud](Cloud) | [CloudStatus](CloudStatus)
-- [GitHub](GitHub) | [GitLab](GitLab) | [Bitbucket](Bitbucket)
+- [GitHub](GitHub) | [GitLab](GitLab) | [Bitbucket](Bitbucket) | [Jira](Jira)
 
 ### 🔐 Security
 - [SmartKey](SmartKey) | [Bitwarden](Bitwarden)
@@ -54,3 +54,9 @@ Welcome to the PowerKit documentation! PowerKit is a powerful, modular tmux stat
 
 ### 🖥️ System Info
 - [Battery](Battery) | [Hostname](Hostname)
+
+### ⏱️ Productivity
+- [Pomodoro](Pomodoro)
+
+### 📈 Finance
+- [Crypto](Crypto) | [Stocks](Stocks)

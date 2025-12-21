@@ -6,6 +6,13 @@ Monitor the status of cloud providers and services in your tmux status bar.
 
 The CloudStatus plugin monitors service status for major cloud providers and development tools through their public status APIs. It provides visual indicators when services experience outages or degraded performance.
 
+## Dependencies
+
+| Dependency | Required | Description |
+|------------|----------|-------------|
+| `curl` | Yes | HTTP client for API requests |
+| `jq` | No | JSON processor for parsing (optional, falls back to grep) |
+
 ## Configuration
 
 | Option | Default | Description |

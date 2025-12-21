@@ -10,6 +10,12 @@ The SmartKey plugin provides visual feedback when your hardware security keys (Y
 - ⚡ **Performance**: Intelligent caching to minimize system overhead
 - 🔧 **Configurable**: Customizable icons, colors, and behavior
 
+## Dependencies
+
+| Dependency | Required | Description |
+|------------|----------|-------------|
+| `ykman` | Yes | YubiKey Manager command-line tool |
+
 ## Configuration
 
 ### Basic Setup

@@ -2,6 +2,15 @@
 
 Display battery status with intelligent thresholds and charging indicators.
 
+## Dependencies
+
+| Dependency | Required | Description |
+|------------|----------|-------------|
+| `pmset` (macOS) | Yes (macOS) | Power management utility (built-in on macOS) |
+| `upower` (Linux) | Yes (Linux) | Power management interface |
+
+Note: On Linux, falls back to `acpi` if `upower` is not available.
+
 ## Basic Usage
 
 ```bash

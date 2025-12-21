@@ -6,6 +6,19 @@ Monitor VPN connection status in your status bar.
 
 The VPN plugin displays your current VPN connection status and VPN name. Essential for security-conscious users and remote workers who need to ensure VPN connectivity.
 
+## Dependencies
+
+| Dependency | Required | Description |
+|------------|----------|-------------|
+| `warp-cli` | One of | Cloudflare WARP CLI |
+| `tailscale` | One of | Tailscale VPN client |
+| `wg` | One of | WireGuard tools |
+| `openvpn` | One of | OpenVPN client |
+| `nmcli` | One of (Linux) | NetworkManager CLI |
+| `scutil` | One of (macOS) | macOS System Configuration utility |
+
+**Note:** At least one VPN detection tool must be installed. The plugin will check available tools and use the first one that detects an active VPN connection.
+
 ## Configuration Options
 
 | Option | Default | Description |

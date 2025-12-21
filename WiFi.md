@@ -6,6 +6,15 @@ Monitor WiFi connection status and signal strength in your status bar.
 
 The WiFi plugin displays your current WiFi network name (SSID) and signal strength. Useful for monitoring connectivity, especially on laptops.
 
+## Dependencies
+
+| Dependency | Required | Description |
+|------------|----------|-------------|
+| `nmcli` (Linux) | Yes (Linux) | NetworkManager command-line tool |
+| `airport` (macOS) | Yes (macOS) | WiFi command-line tool (built-in on macOS) |
+
+Note: On Linux, alternatively uses `iwgetid` if NetworkManager is not available.
+
 ## Configuration Options
 
 | Option | Default | Description |

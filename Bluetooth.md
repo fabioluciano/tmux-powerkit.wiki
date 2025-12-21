@@ -6,6 +6,13 @@ Monitor Bluetooth status in your status bar.
 
 The Bluetooth plugin displays Bluetooth connectivity status and connected device information. Useful for monitoring wireless device connections on laptops and desktops.
 
+## Dependencies
+
+| Dependency | Required | Description |
+|------------|----------|-------------|
+| `bluetoothctl` (Linux) | Yes (Linux) | BlueZ Bluetooth management tool |
+| `blueutil` (macOS) | Yes (macOS) | Bluetooth command-line tool |
+
 ## Configuration Options
 
 | Option | Default | Description |

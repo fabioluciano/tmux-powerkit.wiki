@@ -6,7 +6,19 @@ Monitor available package updates across different package managers in your stat
 
 The packages plugin is a unified package manager monitor that automatically detects your system's package manager and displays the number of available updates. It replaces the old separate plugins for Homebrew and yay, providing a single solution for package update monitoring across multiple Linux distributions and macOS.
 
-**🔄 Multi-Platform**: Automatically detects and supports brew, yay, apt, dnf, pacman, and more.
+**Multi-Platform**: Automatically detects and supports brew, yay, apt, dnf, pacman, and more.
+
+## Dependencies
+
+| Dependency | Required | Description |
+|------------|----------|-------------|
+| `brew` | One of | Homebrew package manager (macOS/Linux) |
+| `yay` | One of | AUR helper for Arch Linux |
+| `apt` | One of | APT package manager (Debian/Ubuntu) |
+| `dnf` | One of | DNF package manager (Fedora/RHEL) |
+| `pacman` | One of | Pacman package manager (Arch Linux) |
+
+**Note:** At least one package manager must be installed. The plugin auto-detects the available package manager in this order: brew → yay → dnf → apt → pacman.
 
 ## Features
 

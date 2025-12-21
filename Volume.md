@@ -8,6 +8,13 @@ The volume plugin displays your system's current volume percentage with dynamic 
 
 **🔄 Cross-Platform**: Works seamlessly with PulseAudio/PipeWire (Linux) and Core Audio (macOS).
 
+## Dependencies
+
+| Dependency | Required | Description |
+|------------|----------|-------------|
+| `pactl`, `wpctl`, or `amixer` (Linux) | At least one (Linux) | Audio control utility (PulseAudio, PipeWire, or ALSA) |
+| `osascript` (macOS) | Yes (macOS) | AppleScript command-line tool (built-in on macOS) |
+
 ## Features
 
 - **Dynamic Icons**: Different icons for low, medium, high, and muted volume

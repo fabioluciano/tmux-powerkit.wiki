@@ -6,6 +6,13 @@ Display current weather conditions and temperature in your status bar.
 
 The weather plugin fetches real-time weather data from wttr.in and displays temperature and conditions. Great for keeping an eye on the weather without leaving your terminal.
 
+## Dependencies
+
+| Dependency | Required | Description |
+|------------|----------|-------------|
+| `curl` | Yes | HTTP client for API requests |
+| `jq` | No | JSON processor for parsing (optional, falls back to grep) |
+
 ## Configuration Options
 
 | Option | Default | Description |

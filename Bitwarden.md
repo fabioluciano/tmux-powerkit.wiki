@@ -12,6 +12,13 @@ The Bitwarden plugin provides visual feedback for your Bitwarden vault status an
 - **Multi-Client Support**: Works with official `bw` CLI and `rbw` (Rust client)
 - **Configurable**: Customizable icons, colors, and behavior
 
+## Dependencies
+
+| Dependency | Required | Description |
+|------------|----------|-------------|
+| `bw` or `rbw` | At least one | Bitwarden CLI or Bitwarden Rust CLI (either one is sufficient) |
+| `fzf` | No | Fuzzy finder for interactive password/TOTP selector (optional) |
+
 ## Configuration
 
 ### Basic Setup

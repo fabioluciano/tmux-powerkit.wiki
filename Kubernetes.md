@@ -2,6 +2,13 @@
 
 Display current Kubernetes context and namespace with intelligent connectivity checking.
 
+## Dependencies
+
+| Dependency | Required | Description |
+|------------|----------|-------------|
+| `kubectl` | Yes | Kubernetes command-line tool |
+| `fzf` | No | Fuzzy finder for interactive selectors (optional) |
+
 ## Basic Usage
 
 ```bash

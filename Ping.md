@@ -6,6 +6,12 @@ Display network latency to a configurable target host.
 
 The Ping plugin shows round-trip latency (in milliseconds) to a specified host, useful for monitoring network connectivity and response times.
 
+## Dependencies
+
+| Dependency | Required | Description |
+|------------|----------|-------------|
+| `ping` | Yes | Network connectivity testing tool (usually pre-installed) |
+
 ## Configuration
 
 | Option | Default | Description |

@@ -10,6 +10,14 @@ The camera plugin monitors camera activity in real-time and displays the current
 
 **🔄 Conditional Plugin**: By default, this plugin only appears when the camera is active, showing "ON" in red colors. When inactive, it remains completely hidden to keep your status bar clean.
 
+## Dependencies
+
+| Dependency | Required | Description |
+|------------|----------|-------------|
+| `lsof` or `fuser` (Linux) | No (Linux) | Process monitoring tools (optional for enhanced detection) |
+
+Note: Camera detection works using system process monitoring. No special dependencies required on macOS (uses built-in process detection).
+
 ## Configuration Options
 
 | Option | Default | Description |

@@ -2,6 +2,13 @@
 
 Display and switch audio input/output devices from the status bar.
 
+## Dependencies
+
+| Dependency | Required | Description |
+|------------|----------|-------------|
+| `SwitchAudioSource` (macOS) | Yes (macOS) | Audio device switching utility |
+| `pactl` (Linux) | Yes (Linux) | PulseAudio control utility |
+
 ## Basic Usage
 
 ```bash

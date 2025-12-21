@@ -1,6 +1,6 @@
 # Plugin System Overview
 
-PowerKit includes 37+ built-in plugins organized by category. Each plugin is fully customizable with semantic colors, icons, and behavior options.
+PowerKit includes 42+ built-in plugins organized by category. Each plugin is fully customizable with semantic colors, icons, and behavior options.
 
 ## Enabling Plugins
 
@@ -34,6 +34,7 @@ set -g @powerkit_plugins 'datetime,battery,cpu,memory,git'
 | `fan` | Fan speed (RPM) | [Fan](Fan) |
 | `uptime` | System uptime | [Uptime](Uptime) |
 | `brightness` | Screen brightness | [Brightness](Brightness) |
+| `iops` | Disk I/O statistics | [IOPS](IOPS) |
 
 ### 🌐 Network & Connectivity
 
@@ -60,6 +61,7 @@ set -g @powerkit_plugins 'datetime,battery,cpu,memory,git'
 | `cloud` | Cloud provider (AWS/GCP/Azure) | [Cloud](Cloud) |
 | `cloudstatus` | Cloud provider status pages | [CloudStatus](CloudStatus) |
 | `terraform` | Terraform/OpenTofu workspace | [Terraform](Terraform) |
+| `jira` | Jira issues assigned to you | [Jira](Jira) |
 
 ### 🔐 Security
 
@@ -90,6 +92,19 @@ set -g @powerkit_plugins 'datetime,battery,cpu,memory,git'
 |--------|-------------|---------------|
 | `battery` | Battery status | [Battery](Battery) |
 | `hostname` | System hostname | [Hostname](Hostname) |
+
+### ⏱️ Productivity
+
+| Plugin | Description | Documentation |
+|--------|-------------|---------------|
+| `pomodoro` | Pomodoro timer | [Pomodoro](Pomodoro) |
+
+### 📈 Finance
+
+| Plugin | Description | Documentation |
+|--------|-------------|---------------|
+| `crypto` | Cryptocurrency prices | [Crypto](Crypto) |
+| `stocks` | Stock prices | [Stocks](Stocks) |
 
 ### 🔌 External Plugins
 
@@ -183,6 +198,8 @@ Some plugins provide keybindings even when not visible in the status bar. All ke
 | `terraform` | `prefix + Ctrl-f` | Workspace selector |
 | `bitwarden` | `prefix + Ctrl-v` | Password selector |
 | `bitwarden` | `prefix + Ctrl-w` | Unlock vault |
+| `pomodoro` | `prefix + Ctrl-p` | Toggle timer |
+| `jira` | `prefix + Ctrl-j` | Issue selector |
 
 See [Interactive Keybindings](Interactive-Keybindings) for full documentation.
 
@@ -227,6 +244,11 @@ See [Interactive Keybindings](Interactive-Keybindings) for full documentation.
 | `vpn` | ✅ | ✅ | ⚠️ |
 | `weather` | ✅ | ✅ | ✅ |
 | `wifi` | ✅ | ✅ | ❌ |
+| `pomodoro` | ✅ | ✅ | ✅ |
+| `crypto` | ✅ | ✅ | ✅ |
+| `stocks` | ✅ | ✅ | ✅ |
+| `jira` | ✅ | ✅ | ✅ |
+| `iops` | ✅ | ✅ | ✅ |
 
 **Legend:** ✅ Full | ⚠️ Partial | ❌ Not supported
 

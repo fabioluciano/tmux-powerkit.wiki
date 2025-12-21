@@ -2,6 +2,14 @@
 
 Monitor GitHub repositories for open issues, pull requests, and PR comments.
 
+## Dependencies
+
+| Dependency | Required | Description |
+|------------|----------|-------------|
+| `curl` | Yes | HTTP client for API requests |
+| `jq` | Yes | JSON processor for parsing API responses |
+| `gh` | No | GitHub CLI for enhanced features (optional) |
+
 ## Basic Usage
 
 ```bash

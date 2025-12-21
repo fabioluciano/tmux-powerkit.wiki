@@ -6,6 +6,12 @@ Display GPU utilization and memory usage.
 
 The GPU plugin shows current GPU usage percentage and optionally memory consumption. Supports NVIDIA, AMD, and Intel GPUs on Linux.
 
+## Dependencies
+
+| Dependency | Required | Description |
+|------------|----------|-------------|
+| `nvidia-smi` or `rocm-smi` | At least one | NVIDIA or AMD GPU monitoring tool (GPU vendor-specific) |
+
 ## Configuration
 
 | Option | Default | Description |

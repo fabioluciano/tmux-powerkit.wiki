@@ -6,6 +6,12 @@ Display your public IP address in the status bar.
 
 The External IP plugin fetches and displays your public IP address. Useful for verifying VPN connections, monitoring IP changes, and network troubleshooting.
 
+## Dependencies
+
+| Dependency | Required | Description |
+|------------|----------|-------------|
+| `curl` | Yes | HTTP client for API requests |
+
 ## Configuration Options
 
 | Option | Default | Description |

@@ -8,6 +8,13 @@ The nowplaying plugin displays media information from the best available backend
 
 **🔄 Cross-Platform**: Automatically detects the best available media backend on your system.
 
+## Dependencies
+
+| Dependency | Required | Description |
+|------------|----------|-------------|
+| `playerctl` (Linux) | Yes (Linux) | MPRIS-compatible media player controller |
+| `osascript` (macOS) | Yes (macOS) | AppleScript command-line tool (built-in on macOS) |
+
 ## Features
 
 - **Auto-Detection**: Automatically finds and uses the best available media backend

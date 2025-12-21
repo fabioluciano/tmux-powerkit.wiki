@@ -2,6 +2,14 @@
 
 Display microphone activity status with mute toggle functionality.
 
+## Dependencies
+
+| Dependency | Required | Description |
+|------------|----------|-------------|
+| `pactl` (Linux) | Yes (Linux) | PulseAudio control utility |
+
+Note: On Linux, falls back to `amixer` if PulseAudio is not available. Not supported on macOS.
+
 ## Basic Usage
 
 ```bash

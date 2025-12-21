@@ -2,6 +2,12 @@
 
 Display current git branch with color indication for modified repositories.
 
+## Dependencies
+
+| Dependency | Required | Description |
+|------------|----------|-------------|
+| `git` | Yes | Git version control system |
+
 ## Basic Usage
 
 ```bash

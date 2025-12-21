@@ -48,6 +48,8 @@ set -g @powerkit_plugin_gitlab_separator ' / '
 If there is no activity (0 issues and 0 MRs), the plugin is hidden automatically.
  
 ## Dependencies
- 
-- `curl`
-- `jq`
+
+| Dependency | Required | Description |
+|------------|----------|-------------|
+| `curl` | Yes | HTTP client for API requests |
+| `jq` | Yes | JSON processor for parsing API responses |

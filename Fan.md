@@ -8,6 +8,13 @@ The Fan plugin shows the current fan speed in RPM, useful for monitoring cooling
 
 > **⚠️ Note:** MacBook Air models (M1/M2/M3/M4) are **fanless** and this plugin will not display anything on these devices.
 
+## Dependencies
+
+| Dependency | Required | Description |
+|------------|----------|-------------|
+| `sensors` (Linux) | Yes | lm-sensors for reading fan speed data |
+| Platform-specific tools | Yes | Varies by system (hwmon, dell_smm, ThinkPad ACPI, etc.) |
+
 ## Configuration
 
 | Option | Default | Description |

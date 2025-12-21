@@ -6,6 +6,12 @@ Display Terraform/OpenTofu workspace with production warnings.
 
 The Terraform plugin shows the current workspace when in a directory containing `.tf` files, with visual warnings for production environments.
 
+## Dependencies
+
+| Dependency | Required | Description |
+|------------|----------|-------------|
+| `terraform` or `tofu` | At least one | Terraform or OpenTofu CLI (either one is sufficient) |
+
 ## Configuration
 
 | Option | Default | Description |
