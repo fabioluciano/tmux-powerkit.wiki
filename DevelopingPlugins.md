@@ -15,8 +15,6 @@ POWERKIT_ROOT="${POWERKIT_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && p
 . "${POWERKIT_ROOT}/src/contract/plugin_contract.sh"
 
 # Contract implementation here...
-
-plugin_init "<name>"
 ```
 
 ## Step 1: Dependencies
@@ -241,8 +239,6 @@ plugin_render() {
 plugin_get_icon() {
     printf '%s' "$(get_option 'icon')"
 }
-
-plugin_init "example"
 ```
 
 ## Testing

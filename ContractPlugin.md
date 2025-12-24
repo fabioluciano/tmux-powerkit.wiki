@@ -142,8 +142,6 @@ plugin_render() {
 plugin_get_icon() {
     printf '%s' "$(get_option 'icon')"
 }
-
-plugin_init "example"
 ```
 
 ## Related

@@ -5,10 +5,12 @@ Display current git branch with modified and untracked file counts.
 ## Screenshot
 
 ```
- main              # Clean repository - green/ok
- main ~3           # 3 changed files - yellow/warning
- main ~2 +4        # 2 changed, 4 untracked - yellow/warning
- feature/auth      # Feature branch - ok
+󰊢 main              # Clean repository - green/ok
+󰊢 main ~3           # 3 changed files - yellow/info
+󰊢 main ~2 +4        # 2 changed, 4 untracked - yellow/info
+󰊢 main ↑2           # 2 commits ahead - yellow/warning
+󰊢 main ↓1           # 1 commit behind - yellow/info
+󰊢 feature/auth…     # Truncated branch name (max 15 chars)
 ```
 
 ## Requirements
@@ -50,8 +52,11 @@ set -g @powerkit_plugins "git"
 set -g @powerkit_plugins "git"
 
 # Icons
-set -g @powerkit_plugin_git_icon ""
-set -g @powerkit_plugin_git_icon_modified ""
+set -g @powerkit_plugin_git_icon "󰊢"
+set -g @powerkit_plugin_git_icon_modified "󰊢"
+
+# Display options
+set -g @powerkit_plugin_git_branch_max_length "15"
 
 # Cache duration (seconds)
 set -g @powerkit_plugin_git_cache_ttl "15"
@@ -64,8 +69,9 @@ set -g @powerkit_plugin_git_show_only_on_threshold "false"
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `@powerkit_plugin_git_icon` | icon | `` | Default git icon (clean repository) |
-| `@powerkit_plugin_git_icon_modified` | icon | `` | Icon when repository has changes |
+| `@powerkit_plugin_git_icon` | icon | `󰊢` | Default git icon (clean repository) |
+| `@powerkit_plugin_git_icon_modified` | icon | `󰊢` | Icon when repository has changes |
+| `@powerkit_plugin_git_branch_max_length` | number | `15` | Maximum branch name length (0 to disable truncation) |
 | `@powerkit_plugin_git_cache_ttl` | number | `15` | Cache duration in seconds |
 | `@powerkit_plugin_git_show_only_on_threshold` | bool | `false` | Only show when threshold exceeded (N/A for git) |
 
@@ -80,8 +86,9 @@ set -g @powerkit_plugin_git_show_only_on_threshold "false"
 
 | Level | Condition | Color |
 |-------|-----------|-------|
-| `ok` | Clean working tree (no changes) | Green |
-| `warning` | Modified, staged, or untracked files | Yellow |
+| `ok` | Clean working tree (no changes, no unpushed commits) | Green |
+| `info` | Modified, staged, or untracked files | Yellow |
+| `warning` | Commits ahead (unpushed changes) | Orange |
 
 ## Context Values
 
@@ -89,22 +96,25 @@ set -g @powerkit_plugin_git_show_only_on_threshold "false"
 |---------|-------------|
 | `clean` | No changes in working tree |
 | `modified` | Has modified, staged, or untracked files |
+| `unpushed` | Has commits not pushed to upstream |
 
 ## Display Format
 
 The plugin shows the branch name followed by change indicators:
 
 ```
-branch ~changed +untracked
+branch ~changed +untracked ↑ahead ↓behind
 ```
 
 ### Components
 
 | Component | Example | Description |
 |-----------|---------|-------------|
-| Branch name | `main` | Current git branch |
+| Branch name | `main` | Current git branch (truncated if > max length) |
 | Changed files | `~3` | Modified or staged files count |
 | Untracked files | `+4` | Untracked files count |
+| Ahead | `↑2` | Commits ahead of upstream |
+| Behind | `↓1` | Commits behind upstream |
 
 ### Examples
 
@@ -114,7 +124,10 @@ branch ~changed +untracked
 | `main ~2` | On main branch, 2 changed files |
 | `main +3` | On main branch, 3 untracked files |
 | `main ~2 +3` | On main branch, 2 changed and 3 untracked |
-| `feature/auth ~1` | On feature branch with 1 change |
+| `main ↑2` | On main branch, 2 commits ahead of upstream |
+| `main ↓1` | On main branch, 1 commit behind upstream |
+| `main ~1 ↑2 ↓1` | Changes, ahead and behind |
+| `feature/aut…` | Branch name truncated (exceeds max length) |
 
 ## Git Status Detection
 
@@ -159,6 +172,17 @@ set -g @powerkit_plugin_git_cache_ttl "5"
 ```bash
 set -g @powerkit_plugins "git"
 set -g @powerkit_plugin_git_cache_ttl "30"
+```
+
+### Long Branch Names
+
+```bash
+set -g @powerkit_plugins "git"
+# Show full branch name (no truncation)
+set -g @powerkit_plugin_git_branch_max_length "0"
+
+# Or limit to 25 characters
+set -g @powerkit_plugin_git_branch_max_length "25"
 ```
 
 ## Troubleshooting
