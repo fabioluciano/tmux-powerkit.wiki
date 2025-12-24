@@ -1,0 +1,272 @@
+# Developing Plugins
+
+Step-by-step guide to creating PowerKit plugins.
+
+## Plugin Structure
+
+Create a file in `src/plugins/<name>.sh`:
+
+```bash
+#!/usr/bin/env bash
+# Plugin: <name>
+# Description: <brief description>
+
+POWERKIT_ROOT="${POWERKIT_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+. "${POWERKIT_ROOT}/src/contract/plugin_contract.sh"
+
+# Contract implementation here...
+
+plugin_init "<name>"
+```
+
+## Step 1: Dependencies
+
+Check required commands:
+
+```bash
+plugin_check_dependencies() {
+    # Required dependency
+    require_cmd "curl" || return 1
+
+    # Optional dependency (doesn't fail)
+    require_cmd "jq" 1
+
+    # One of these required
+    require_any_cmd "nvidia-smi" "rocm-smi" || return 1
+
+    return 0
+}
+```
+
+## Step 2: Options
+
+Declare configurable options:
+
+```bash
+plugin_declare_options() {
+    # Option types: string, number, bool, color, icon, key, path, enum
+    declare_option "icon" "icon" $'\uf0e7' "Plugin icon"
+    declare_option "warning_threshold" "number" "70" "Warning threshold"
+    declare_option "critical_threshold" "number" "90" "Critical threshold"
+    declare_option "cache_ttl" "number" "60" "Cache duration in seconds"
+    declare_option "format" "string" "{value}%" "Display format"
+}
+```
+
+## Step 3: Data Collection
+
+Collect data and store it:
+
+```bash
+plugin_collect() {
+    local value
+
+    # External command
+    value=$(some_command 2>/dev/null)
+
+    # API call
+    # value=$(curl -s "api.example.com/data" | jq -r '.value')
+
+    # Store data
+    plugin_data_set "value" "$value"
+    plugin_data_set "timestamp" "$(date +%s)"
+}
+```
+
+## Step 4: Content Type and Presence
+
+```bash
+# Static: rarely changes (hostname)
+# Dynamic: frequently changes (cpu)
+plugin_get_content_type() {
+    printf 'dynamic'
+}
+
+# Always: always visible
+# Conditional: hidden when inactive
+plugin_get_presence() {
+    printf 'conditional'
+}
+```
+
+## Step 5: State and Health
+
+```bash
+plugin_get_state() {
+    local value
+    value=$(plugin_data_get "value")
+
+    if [[ -z "$value" ]]; then
+        printf 'inactive'
+    elif [[ "$value" == "error" ]]; then
+        printf 'failed'
+    else
+        printf 'active'
+    fi
+}
+
+plugin_get_health() {
+    local value warn crit
+    value=$(plugin_data_get "value")
+    warn=$(get_option "warning_threshold")
+    crit=$(get_option "critical_threshold")
+
+    if (( value >= crit )); then
+        printf 'error'
+    elif (( value >= warn )); then
+        printf 'warning'
+    else
+        printf 'ok'
+    fi
+}
+```
+
+## Step 6: Context (Optional)
+
+Provide additional context:
+
+```bash
+plugin_get_context() {
+    local status
+    status=$(plugin_data_get "status")
+
+    # Return context flags
+    [[ "$status" == "charging" ]] && printf 'charging'
+}
+```
+
+## Step 7: Render
+
+Return plain text only:
+
+```bash
+plugin_render() {
+    local value format
+    value=$(plugin_data_get "value")
+    format=$(get_option "format")
+
+    # Simple substitution
+    printf '%s' "${format//\{value\}/$value}"
+}
+```
+
+## Step 8: Icon
+
+Return icon based on state (not health):
+
+```bash
+plugin_get_icon() {
+    local value context
+    value=$(plugin_data_get "value")
+    context=$(plugin_get_context)
+
+    # Context-based icon
+    if [[ "$context" == "charging" ]]; then
+        printf '%s' "$(get_option 'icon_charging')"
+        return
+    fi
+
+    # Value-based icon
+    if (( value < 20 )); then
+        printf '%s' "$(get_option 'icon_low')"
+    else
+        printf '%s' "$(get_option 'icon')"
+    fi
+}
+```
+
+## Step 9: Keybindings (Optional)
+
+```bash
+plugin_setup_keybindings() {
+    local key
+    key=$(get_option "keybinding_action")
+
+    [[ -z "$key" ]] && return 0
+
+    tmux bind-key "$key" run-shell "${POWERKIT_ROOT}/src/helpers/my_helper.sh"
+}
+```
+
+## Complete Example
+
+```bash
+#!/usr/bin/env bash
+# Plugin: example
+# Description: Example plugin demonstrating all contracts
+
+POWERKIT_ROOT="${POWERKIT_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+. "${POWERKIT_ROOT}/src/contract/plugin_contract.sh"
+
+plugin_check_dependencies() {
+    require_cmd "example_cmd" || return 1
+    return 0
+}
+
+plugin_declare_options() {
+    declare_option "icon" "icon" $'\uf0e7' "Default icon"
+    declare_option "warning_threshold" "number" "70" "Warning level"
+    declare_option "critical_threshold" "number" "90" "Critical level"
+    declare_option "cache_ttl" "number" "30" "Cache TTL"
+}
+
+plugin_collect() {
+    local value
+    value=$(example_cmd --get-value 2>/dev/null)
+    plugin_data_set "value" "${value:-0}"
+}
+
+plugin_get_content_type() { printf 'dynamic'; }
+plugin_get_presence() { printf 'conditional'; }
+
+plugin_get_state() {
+    local value=$(plugin_data_get "value")
+    [[ -n "$value" ]] && printf 'active' || printf 'inactive'
+}
+
+plugin_get_health() {
+    local value=$(plugin_data_get "value")
+    local warn=$(get_option "warning_threshold")
+    local crit=$(get_option "critical_threshold")
+
+    (( value >= crit )) && { printf 'error'; return; }
+    (( value >= warn )) && { printf 'warning'; return; }
+    printf 'ok'
+}
+
+plugin_render() {
+    printf '%s%%' "$(plugin_data_get 'value')"
+}
+
+plugin_get_icon() {
+    printf '%s' "$(get_option 'icon')"
+}
+
+plugin_init "example"
+```
+
+## Testing
+
+```bash
+# Validate syntax
+bash -n src/plugins/example.sh
+
+# Test plugin execution
+POWERKIT_ROOT="$(pwd)" ./bin/powerkit-plugin example
+
+# Validate contract compliance
+./tests/test_contracts.sh
+```
+
+## Common Mistakes
+
+1. **Adding colors**: Never use `#[fg=...]` in render
+2. **Health-based icons**: Icons should reflect data, not health
+3. **Slow collection**: Use caching for external commands
+4. **Missing return**: Always return proper state/health
+
+## Related
+
+- [Plugin Contract](ContractPlugin) - Contract specification
+- [Architecture](Architecture) - System overview
+- [Configuration](Configuration) - Option types

@@ -1,0 +1,122 @@
+# Architecture
+
+PowerKit v2 uses a contract-based architecture with strict separation of concerns.
+
+## Design Principles
+
+1. **Separation of Concerns**: Data collection is separate from visual presentation
+2. **Contract-Based**: All components follow defined contracts
+3. **Plugin Independence**: Plugins don't know about each other
+4. **Theme Independence**: Themes only define colors, not logic
+5. **Renderer Ownership**: Only the renderer decides visual presentation
+
+## Module Structure
+
+```
+src/
+├── core/           # Core framework
+├── contract/       # Contract definitions
+├── renderer/       # Visual rendering
+├── plugins/        # Status bar plugins
+├── helpers/        # Interactive UI helpers
+├── themes/         # Color definitions
+└── utils/          # Utility functions
+```
+
+## Component Responsibilities
+
+### Core (`src/core/`)
+
+Orchestration and infrastructure:
+- **bootstrap.sh**: Module loading and initialization
+- **lifecycle.sh**: Plugin lifecycle phases
+- **datastore.sh**: Plugin data storage
+- **cache.sh**: TTL-based caching
+- **options.sh**: Option management
+- **logger.sh**: Logging system
+
+### Plugins (`src/plugins/`)
+
+Data collection and semantics:
+- Collect data via `plugin_data_set()`
+- Report state: `inactive|active|degraded|failed`
+- Report health: `ok|info|warning|error`
+- Return plain text in `plugin_render()`
+- **Never** decide colors or formatting
+
+### Renderer (`src/renderer/`)
+
+Visual presentation:
+- Resolve colors based on state/health
+- Build segments with separators
+- Apply tmux formatting codes
+- **Never** collect data or run commands
+
+### Themes (`src/themes/`)
+
+Color definitions only:
+- Declare 22 base colors
+- Auto-generated variants (lighter/darker)
+- **Never** contain logic or functions
+
+## Data Flow
+
+```
+Bootstrap → Discover Plugins → Load Options
+     ↓
+For each plugin:
+     ↓
+plugin_collect() → plugin_data_set()
+     ↓
+plugin_get_state() + plugin_get_health()
+     ↓
+Renderer: resolve_plugin_colors(state, health)
+     ↓
+plugin_render() → text only
+     ↓
+Renderer: build_segment(text, colors, icon)
+     ↓
+Output: #[fg=...,bg=...]text
+```
+
+## Plugin Lifecycle
+
+1. **BOOTSTRAP**: Load core modules
+2. **DISCOVER**: Parse `@powerkit_plugins`
+3. **VALIDATE**: Check contract compliance
+4. **INITIALIZE**: Call `declare_options`, `setup_keybindings`
+5. **COLLECT**: Cache check → `plugin_collect()` → store data
+6. **RESOLVE**: Get state/health/context
+7. **RENDER**: Build segments with colors/icons
+8. **OUTPUT**: Apply to tmux status bar
+
+## Color Resolution
+
+```
+Plugin reports:
+  state="active", health="warning"
+          ↓
+color_palette.sh:
+  health="warning" → base="warning-base"
+          ↓
+color_generator.sh:
+  content_bg = warning-base
+  icon_bg = warning-base-lighter
+  content_fg = warning-base-darkest
+          ↓
+segment_builder.sh:
+  #[fg=#...,bg=#...]icon #[fg=#...,bg=#...]text
+```
+
+## Caching Strategy
+
+- **Plugin data**: Cached per TTL (default 60s)
+- **Theme colors**: Cached per theme/variant for 24h
+- **Per-cycle cache**: In-memory for single render cycle
+- **Location**: `~/.cache/tmux-powerkit/`
+
+## Related
+
+- [Plugin Contract](ContractPlugin) - Plugin interface
+- [Theme Contract](ContractTheme) - Theme interface
+- [Developing Plugins](DevelopingPlugins) - Create plugins

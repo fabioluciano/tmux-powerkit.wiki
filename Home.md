@@ -1,62 +1,54 @@
-# PowerKit for tmux
+# PowerKit v2
 
-Welcome to the PowerKit documentation! PowerKit is a powerful, modular tmux status bar framework with 42+ built-in plugins and 14 beautiful themes.
+Welcome to the PowerKit documentation. PowerKit is a comprehensive tmux status bar framework that provides 42 plugins, 13 themes, and a contract-based architecture for extensibility.
 
-> **📢 Note:** This project was formerly known as `tmux-tokyo-night`. See [Migration Guide](Migration-Guide) for upgrade instructions.
+## What is PowerKit?
 
-## Quick Links
+PowerKit transforms your tmux status bar into an informative dashboard with real-time system metrics, development tool integrations, and productivity features. It uses a modern contract-based architecture that separates data collection from visual presentation.
+
+## Quick Navigation
 
 ### Getting Started
-- [Installation](Installation) - Setup with TPM or manual installation
+- [Installation](Installation) - Setup guide for TPM and manual installation
 - [Quick Start](Quick-Start) - Get up and running in minutes
-- [Migration Guide](Migration-Guide) - Upgrade from tmux-tokyo-night
+- [Configuration](Configuration) - All configuration options
 
-### Customization
-- [Theme Variations](Theme-Variations) - Explore 9 themes: Tokyo Night, Catppuccin, Dracula, Gruvbox, Kiribyte, Nord, One Dark, Rosé Pine, Solarized
-- [Global Configuration](Global-Configuration) - Status bar, separators, and icons
-- [Custom Colors & Theming](Custom-Colors-Theming) - Semantic color system
+### Architecture
+- [Architecture Overview](Architecture) - How PowerKit works internally
 
-### Features
-- [Plugin System Overview](Plugin-System-Overview) - All 42+ available plugins
-- [Interactive Keybindings](Interactive-Keybindings) - Popup helpers and selectors
-- [Performance & Caching](Performance-Caching) - Optimize for your workflow
+### Contracts
+- [Plugin Contract](ContractPlugin) - How plugins provide data and semantics
+- [Theme Contract](ContractTheme) - How themes define colors
+- [Helper Contract](ContractHelper) - How helpers provide UI interactions
+- [Session Contract](ContractSession) - Session state representation
+- [Window Contract](ContractWindow) - Window state representation
 
-### Help
-- [Troubleshooting](Troubleshooting) - Common issues and solutions
+### Development
+- [Developing Plugins](DevelopingPlugins) - Create your own plugins
+- [Developing Helpers](DevelopingHelpers) - Create interactive menus
+- [Developing Themes](DevelopingThemes) - Create custom themes
+- [Keybindings](Keybindings) - Keybinding system and conflict resolution
 
-## Available Plugins
+### Reference
+- [Available Themes](Themes) - All 13 themes with 27 variants
+- [Global Helpers](Helpers) - System-wide helpers
 
-### 📅 Time & Date
-- [Datetime](Datetime) | [Timezones](Timezones)
+### Plugins (42 available)
 
-### 🌡️ System Monitoring
-- [CPU](CPU) | [GPU](GPU) | [Memory](Memory) | [Disk](Disk) | [LoadAvg](LoadAvg)
-- [Temperature](Temperature) | [Fan](Fan) | [Uptime](Uptime) | [Brightness](Brightness) | [IOPS](IOPS)
+| Category | Plugins |
+|----------|---------|
+| System | [battery](PluginBattery), [cpu](PluginCpu), [memory](PluginMemory), [disk](PluginDisk), [loadavg](PluginLoadavg), [uptime](PluginUptime), [temperature](PluginTemperature), [fan](PluginFan), [gpu](PluginGpu), [iops](PluginIops), [hostname](PluginHostname) |
+| Network | [network](PluginNetwork), [wifi](PluginWifi), [vpn](PluginVpn), [ping](PluginPing), [external_ip](PluginExternalip), [ssh](PluginSsh), [weather](PluginWeather) |
+| Media | [volume](PluginVolume), [brightness](PluginBrightness), [nowplaying](PluginNowplaying), [audiodevices](PluginAudiodevices), [camera](PluginCamera), [microphone](PluginMicrophone), [bluetooth](PluginBluetooth) |
+| Development | [git](PluginGit), [github](PluginGithub), [gitlab](PluginGitlab), [bitbucket](PluginBitbucket), [jira](PluginJira), [kubernetes](PluginKubernetes), [terraform](PluginTerraform), [cloud](PluginCloud), [cloudstatus](PluginCloudstatus), [packages](PluginPackages) |
+| Productivity | [datetime](PluginDatetime), [timezones](PluginTimezones), [pomodoro](PluginPomodoro), [bitwarden](PluginBitwarden), [smartkey](PluginSmartkey) |
+| Financial | [crypto](PluginCrypto), [stocks](PluginStocks) |
 
-### 🌐 Network & Connectivity
-- [Network](Network) | [WiFi](WiFi) | [VPN](VPN) | [External IP](External_IP)
-- [Ping](Ping) | [SSH](SSH) | [Bluetooth](Bluetooth) | [Weather](Weather)
+## Version
 
-### 💻 Development
-- [Git](Git) | [Kubernetes](Kubernetes) | [Terraform](Terraform)
-- [Cloud](Cloud) | [CloudStatus](CloudStatus)
-- [GitHub](GitHub) | [GitLab](GitLab) | [Bitbucket](Bitbucket) | [Jira](Jira)
+PowerKit v2 - Contract-based plugin architecture with strict separation of concerns.
 
-### 🔐 Security
-- [SmartKey](SmartKey) | [Bitwarden](Bitwarden)
+## Support
 
-### 🎵 Media & Audio
-- [AudioDevices](AudioDevices) | [Microphone](Microphone)
-- [NowPlaying](NowPlaying) | [Volume](Volume) | [Camera](Camera)
-
-### 📦 Package Managers
-- [Packages](Packages)
-
-### 🖥️ System Info
-- [Battery](Battery) | [Hostname](Hostname)
-
-### ⏱️ Productivity
-- [Pomodoro](Pomodoro)
-
-### 📈 Finance
-- [Crypto](Crypto) | [Stocks](Stocks)
+- [GitHub Issues](https://github.com/fabioluciano/tmux-powerkit/issues)
+- [GitHub Discussions](https://github.com/fabioluciano/tmux-powerkit/discussions)
