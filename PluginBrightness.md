@@ -16,27 +16,37 @@ Display screen brightness level with multi-monitor support and context-aware ico
 | Property | Value |
 |----------|-------|
 | **Platform** | macOS (Intel & Apple Silicon), Linux |
-| **Dependencies** | `ioreg` (macOS built-in), `BetterDisplay` (recommended for Apple Silicon), `brightnessctl`/`light`/`xbacklight` (Linux optional), `/sys/class/backlight` (Linux) |
+| **Dependencies** | Native helper `powerkit-brightness` (macOS, recommended), `ioreg` (macOS fallback), `brightnessctl`/`light`/`xbacklight` (Linux optional), `/sys/class/backlight` (Linux) |
 | **Content Type** | dynamic |
 | **Presence** | conditional |
 
 ## Installation
 
+### macOS (Recommended)
+
+The plugin includes a native helper that uses the DisplayServices API for reliable brightness reading on Apple Silicon. To compile:
+
 ```bash
-# macOS Intel - uses built-in ioreg (no installation needed)
+cd ~/.tmux/plugins/tmux-powerkit/bin/macos
+make
+```
 
-# macOS Apple Silicon - BetterDisplay recommended for accurate values
-# Download from: https://betterdisplay.pro
-# Or use Homebrew:
-brew install --cask betterdisplay
+**Requirements:** Xcode Command Line Tools (`xcode-select --install`)
 
-# Linux (Debian/Ubuntu)
+### macOS (Fallback)
+
+If the native helper is not compiled, the plugin falls back to `ioreg` (may have stale values on Apple Silicon).
+
+### Linux
+
+```bash
+# Debian/Ubuntu
 sudo apt install brightnessctl
 
-# Linux (Arch)
+# Arch
 sudo pacman -S brightnessctl
 
-# Linux (Fedora)
+# Fedora
 sudo dnf install brightnessctl
 ```
 
@@ -53,8 +63,8 @@ set -g @powerkit_plugins "brightness"
 # Enable plugin
 set -g @powerkit_plugins "brightness"
 
-# Display selection (macOS with BetterDisplay only)
-set -g @powerkit_plugin_brightness_display "builtin"  # builtin, external, all, Display:N
+# Display selection
+set -g @powerkit_plugin_brightness_display "builtin"  # builtin, external, all, or display ID
 set -g @powerkit_plugin_brightness_separator " | "
 
 # Display options
@@ -76,7 +86,7 @@ set -g @powerkit_plugin_brightness_show_only_on_threshold "false"
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `@powerkit_plugin_brightness_display` | string | `builtin` | Display selection: `builtin`, `external`, `all`, or `Display:N` (macOS BetterDisplay only) |
+| `@powerkit_plugin_brightness_display` | string | `builtin` | Display selection: `builtin`, `external`, `all`, or display ID |
 | `@powerkit_plugin_brightness_separator` | string | ` \| ` | Separator when showing multiple displays |
 | `@powerkit_plugin_brightness_show_percentage` | bool | `true` | Show percentage symbol (%) |
 | `@powerkit_plugin_brightness_icon` | icon | `` | Icon for high brightness (>70%) |
@@ -108,19 +118,35 @@ set -g @powerkit_plugin_brightness_show_only_on_threshold "false"
 
 ## Platform-Specific Notes
 
-### macOS Intel
+### macOS (Native Helper - Recommended)
 
-- Uses built-in `ioreg` command
-- Reads from `AppleBacklight` or `IODisplayParameters`
+The plugin includes a native Objective-C helper (`bin/macos/powerkit-brightness`) that uses the DisplayServices private framework for reliable brightness reading.
+
+**Features:**
+- Accurate real-time values on Apple Silicon
+- Lists all connected displays with their type (builtin/external)
+- No external dependencies
+
+**Output format:**
+```
+<display_id>:<type>:<brightness>
+```
+
+Example:
+```
+1:builtin:69
+2:external:-1
+3:external:-1
+```
+
+> **Note:** External monitors using DDC/CI return `-1` as they don't support the DisplayServices API. For DDC/CI monitors, consider using tools like `ddcctl` or MonitorControl.
+
+### macOS (ioreg Fallback)
+
+If the native helper is not available, the plugin falls back to `ioreg`:
+- Reads from `AppleARMBacklight` (Apple Silicon) or `IODisplayParameters` (Intel)
+- May report stale/cached values on Apple Silicon
 - Works with internal displays only
-- Accurate real-time values
-
-### macOS Apple Silicon
-
-- **BetterDisplay recommended** for accurate values
-- Built-in `ioreg` may report stale values on Apple Silicon
-- Supports both internal and external displays via BetterDisplay
-- Falls back to `ioreg` if BetterDisplay not available
 
 ### Linux
 
@@ -131,14 +157,115 @@ Multiple detection methods (in order of preference):
 3. **light** - Alternative CLI tool
 4. **xbacklight** - X11-based (legacy)
 
-## Display Selection (macOS with BetterDisplay)
+## Native Helper (powerkit-brightness)
+
+### About
+
+The `powerkit-brightness` is a native macOS utility written in Objective-C that provides reliable brightness reading using the DisplayServices private framework. This is the recommended method for Apple Silicon Macs where `ioreg` may return stale/cached values.
+
+### Source Code
+
+The source code is located at `bin/macos/powerkit-brightness.m`:
+
+```objc
+#import <Foundation/Foundation.h>
+#import <IOKit/graphics/IOGraphicsLib.h>
+#import <ApplicationServices/ApplicationServices.h>
+
+// DisplayServices private framework declaration
+extern int DisplayServicesGetBrightness(CGDirectDisplayID display, float *brightness);
+
+int main(int argc, const char * argv[]) {
+    @autoreleasepool {
+        CGDirectDisplayID displays[16];
+        uint32_t displayCount = 0;
+        
+        CGError err = CGGetActiveDisplayList(16, displays, &displayCount);
+        if (err != kCGErrorSuccess || displayCount == 0) {
+            return 1;
+        }
+        
+        for (uint32_t i = 0; i < displayCount; i++) {
+            CGDirectDisplayID displayID = displays[i];
+            float brightness = -1;
+            int gotBrightness = 0;
+            
+            BOOL isBuiltin = CGDisplayIsBuiltin(displayID);
+            const char *type = isBuiltin ? "builtin" : "external";
+            
+            int dsResult = DisplayServicesGetBrightness(displayID, &brightness);
+            if (dsResult == 0 && brightness >= 0) {
+                gotBrightness = 1;
+            }
+            
+            if (gotBrightness) {
+                int percentage = (int)(brightness * 100 + 0.5);
+                printf("%u:%s:%d\n", displayID, type, percentage);
+            } else {
+                printf("%u:%s:-1\n", displayID, type);
+            }
+        }
+    }
+    return 0;
+}
+```
+
+### Compiling
+
+**Prerequisites:**
+- Xcode Command Line Tools: `xcode-select --install`
+
+**Using Makefile (recommended):**
+
+```bash
+cd ~/.tmux/plugins/tmux-powerkit/bin/macos
+make
+```
+
+**Manual compilation:**
+
+```bash
+cd ~/.tmux/plugins/tmux-powerkit/bin/macos
+clang -framework Foundation -framework IOKit -framework ApplicationServices \
+      -F /System/Library/PrivateFrameworks -framework DisplayServices \
+      powerkit-brightness.m -o powerkit-brightness
+```
+
+### Testing
+
+```bash
+# Run the helper directly
+~/.tmux/plugins/tmux-powerkit/bin/macos/powerkit-brightness
+
+# Expected output (example):
+# 1:builtin:69
+# 2:external:-1
+# 3:external:-1
+```
+
+### Output Format
+
+Each line represents a display:
+- **Field 1**: Display ID (CGDirectDisplayID)
+- **Field 2**: Display type (`builtin` or `external`)
+- **Field 3**: Brightness percentage (0-100) or `-1` if not available
+
+### Limitations
+
+- **External monitors**: DDC/CI monitors don't support DisplayServices API and will return `-1`
+- **Private framework**: Uses DisplayServices which is a private Apple framework (may change in future macOS versions)
+- **macOS only**: This helper is specific to macOS
+
+## Display Selection
 
 | Mode | Description | Example |
 |------|-------------|---------|
 | `builtin` | Built-in display only (default) | ` 65%` |
-| `external` | External monitors only | ` 80%` |
+| `external` | External monitors only (if supported) | ` 80%` |
 | `all` | All displays with brightness control | ` 65% \| 80%` |
-| `Display:N` | Specific display by ID (N = BetterDisplay ID) | ` 75%` |
+| `<id>` | Specific display by ID | ` 75%` |
+
+> **Note:** External monitor brightness is only available if the monitor supports software brightness control via DisplayServices API.
 
 ## Examples
 
@@ -183,20 +310,26 @@ set -g @powerkit_plugin_brightness_show_percentage "false"
 
 ### Brightness Not Detected (macOS)
 
-1. Check if display supports brightness control:
+1. Compile the native helper:
    ```bash
-   ioreg -c AppleBacklight
+   cd ~/.tmux/plugins/tmux-powerkit/bin/macos
+   make
+   ```
+
+2. Test the helper directly:
+   ```bash
+   ~/.tmux/plugins/tmux-powerkit/bin/macos/powerkit-brightness
+   ```
+
+3. If compilation fails, ensure Xcode Command Line Tools are installed:
+   ```bash
+   xcode-select --install
+   ```
+
+4. Check fallback ioreg values:
+   ```bash
+   ioreg -c AppleARMBacklight -r
    ioreg -r -k IODisplayParameters
-   ```
-
-2. For Apple Silicon, install BetterDisplay:
-   ```bash
-   brew install --cask betterdisplay
-   ```
-
-3. Verify BetterDisplay preferences are accessible:
-   ```bash
-   defaults read pro.betterdisplay.BetterDisplay
    ```
 
 ### Brightness Not Detected (Linux)
@@ -218,22 +351,26 @@ set -g @powerkit_plugin_brightness_show_percentage "false"
 
 ### Stale Values (macOS Apple Silicon)
 
-- `ioreg` may cache values on Apple Silicon
-- Install **BetterDisplay** for real-time accurate readings
-- BetterDisplay uses its own monitoring system that updates immediately
+- The `ioreg` fallback may cache values on Apple Silicon
+- Compile and use the native helper for real-time accurate readings:
+  ```bash
+  cd ~/.tmux/plugins/tmux-powerkit/bin/macos && make
+  ```
 
-### External Monitor Not Showing
+### External Monitor Not Showing Brightness
 
-1. Ensure BetterDisplay is installed and running
-2. Check that external display has brightness control (DDC)
-3. Verify display appears in BetterDisplay settings
-4. Use `display="all"` or `display="external"`
+External monitors using DDC/CI don't support the DisplayServices API. The helper will list them with brightness `-1`.
 
-### Multiple Displays Not Working
+For DDC/CI monitor brightness control, consider:
+- [ddcctl](https://github.com/kfix/ddcctl) - Command line tool
+- [MonitorControl](https://github.com/MonitorControl/MonitorControl) - Menu bar app
 
-- Only works with BetterDisplay on macOS
+### Multiple Displays
+
+- The native helper lists all displays with their type (`builtin` or `external`)
+- Only displays with software brightness control will show values
+- Use `display="all"` to show all available brightness values
 - Linux shows first active backlight device only (sysfs limitation)
-- Use `display="all"` to enable multi-display mode
 
 ## Related Plugins
 

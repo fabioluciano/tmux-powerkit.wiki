@@ -63,8 +63,8 @@ helper_confirm "Are you sure?" && do_action
 # Show popup
 helper_popup "title" "content"
 
-# Show toast notification
-helper_toast "Message to display"
+# Show toast notification (styles: simple, warning, error, success)
+toast "Message to display" "simple"
 
 # Show in pager
 helper_pager "title" "long content..."
@@ -117,7 +117,7 @@ _do_select() {
     selected=$(helper_filter "Select item:" "$items")
     [[ -z "$selected" ]] && return 1
 
-    helper_toast "Selected: $selected"
+    toast "Selected: $selected" "success"
     echo "$selected"
 }
 

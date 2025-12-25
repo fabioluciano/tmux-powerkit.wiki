@@ -58,8 +58,8 @@ pass=$(helper_password "Enter password:")
 ### Display
 
 ```bash
-# Toast notification (brief)
-helper_toast "Operation complete!"
+# Toast notification (styles: simple, warning, error, success)
+toast "Operation complete!" "success"
 
 # Popup window
 helper_popup "Title" "Content to display"
@@ -115,7 +115,7 @@ _apply_theme() {
     # Trigger reload
     tmux refresh-client -S
 
-    helper_toast "Theme: $theme/$variant"
+    toast "Theme: $theme/$variant" "success"
 }
 
 _do_select() {
@@ -195,11 +195,11 @@ _do_action() {
     local result
 
     result=$(risky_operation 2>&1) || {
-        helper_toast "Error: $result"
+        toast "Error: $result" "error"
         return 1
     }
 
-    helper_toast "Success!"
+    toast "Success!" "success"
 }
 ```
 
@@ -219,7 +219,7 @@ POWERKIT_DEBUG=true ./src/helpers/my_helper.sh
 ## Best Practices
 
 1. **Default action**: Always handle missing action
-2. **Error feedback**: Use `helper_toast` for errors
+2. **Error feedback**: Use `toast` with "error" style for errors
 3. **Cancellation**: Handle empty selection gracefully
 4. **Clipboard**: Offer copy option when appropriate
 5. **Documentation**: Document available actions

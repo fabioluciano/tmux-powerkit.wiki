@@ -5,10 +5,11 @@ Display current weather conditions from wttr.in with customizable location, unit
 ## Screenshot
 
 ```
- 15°C              # Temperature only (default)
- ☀️ 15°C Clear    # With condition icon and text
- 15°C  ↗5km/h    # Temperature with wind
- 15°C  65%       # Temperature with humidity
+☀️ 15°C            # Dynamic icon mode (default)
+󰖐 15°C             # Static icon mode
+☀️ 15°C Clear      # With condition text
+🌧️ 8°C ↗5km/h     # Temperature with wind
+❄️ -5°C 65%        # Negative temperature with humidity
 ```
 
 ## Requirements
@@ -57,8 +58,14 @@ set -g @powerkit_plugin_weather_format "%t"
 # Language code (optional)
 set -g @powerkit_plugin_weather_language ""
 
-# Icon
-set -g @powerkit_plugin_weather_icon ""
+# Hide + sign on positive temperatures (default: true)
+set -g @powerkit_plugin_weather_hide_plus_sign "true"
+
+# Icon (used when icon_mode is static)
+set -g @powerkit_plugin_weather_icon "󰖐"
+
+# Icon mode: static (use icon option) or dynamic (use weather condition symbol from API)
+set -g @powerkit_plugin_weather_icon_mode "dynamic"
 
 # Cache duration (seconds) - weather updates slowly
 set -g @powerkit_plugin_weather_cache_ttl "1800"
@@ -75,9 +82,18 @@ set -g @powerkit_plugin_weather_show_only_on_threshold "false"
 | `@powerkit_plugin_weather_units` | string | `m` | Units: `m` (metric/°C), `u` (US/°F), `M` (SI/K) |
 | `@powerkit_plugin_weather_format` | string | `%t` | Format string (see Format Codes below) |
 | `@powerkit_plugin_weather_language` | string | `` | Language code (`pt`, `es`, `fr`, `de`, etc.) |
-| `@powerkit_plugin_weather_icon` | icon | `` | Plugin icon |
+| `@powerkit_plugin_weather_hide_plus_sign` | bool | `true` | Hide `+` sign on positive temperatures |
+| `@powerkit_plugin_weather_icon` | icon | `󰖐` | Plugin icon (used when icon_mode is static) |
+| `@powerkit_plugin_weather_icon_mode` | string | `dynamic` | Icon mode: `static` or `dynamic` (API symbol) |
 | `@powerkit_plugin_weather_cache_ttl` | number | `1800` | Cache duration in seconds (30 min) |
 | `@powerkit_plugin_weather_show_only_on_threshold` | bool | `false` | Only show when threshold exceeded (N/A) |
+
+## Icon Modes
+
+| Mode | Description | Example |
+|------|-------------|---------|
+| `dynamic` | Uses weather condition symbol from API (☀️, 🌧️, ❄️, etc.) | `☀️ 15°C` |
+| `static` | Uses the configured icon option | `󰖐 15°C` |
 
 ## States
 
@@ -168,7 +184,7 @@ For full list, see [wttr.in language support](https://github.com/chubin/wttr.in#
 set -g @powerkit_plugins "weather"
 ```
 
-Output: ` 15°C`
+Output: `☀️ 15°C`
 
 ### Specific Location
 
@@ -177,7 +193,7 @@ set -g @powerkit_plugins "weather"
 set -g @powerkit_plugin_weather_location "London"
 ```
 
-Output: ` 12°C`
+Output: `☀️ 12°C`
 
 ### Fahrenheit Units
 
@@ -186,25 +202,44 @@ set -g @powerkit_plugins "weather"
 set -g @powerkit_plugin_weather_units "u"
 ```
 
-Output: ` 59°F`
+Output: `☀️ 59°F`
 
-### With Weather Condition
+### Static Icon Mode
 
 ```bash
 set -g @powerkit_plugins "weather"
-set -g @powerkit_plugin_weather_format "%c %t"
+set -g @powerkit_plugin_weather_icon_mode "static"
+set -g @powerkit_plugin_weather_icon "󰖐"
 ```
 
-Output: ` ☀️ 15°C`
+Output: `󰖐 15°C`
+
+### Show Plus Sign on Positive Temperatures
+
+```bash
+set -g @powerkit_plugins "weather"
+set -g @powerkit_plugin_weather_hide_plus_sign "false"
+```
+
+Output: `☀️ +15°C`
+
+### With Weather Condition Text
+
+```bash
+set -g @powerkit_plugins "weather"
+set -g @powerkit_plugin_weather_format "%t %C"
+```
+
+Output: `☀️ 15°C Clear`
 
 ### Full Weather Display
 
 ```bash
 set -g @powerkit_plugins "weather"
-set -g @powerkit_plugin_weather_format "%c %t %C"
+set -g @powerkit_plugin_weather_format "%t %C"
 ```
 
-Output: ` ☀️ 15°C Clear`
+Output: `☀️ 15°C Clear`
 
 ### With Wind and Humidity
 
@@ -213,17 +248,17 @@ set -g @powerkit_plugins "weather"
 set -g @powerkit_plugin_weather_format "%t %w %h"
 ```
 
-Output: ` 15°C ↗5km/h 65%`
+Output: `☀️ 15°C ↗5km/h 65%`
 
 ### Portuguese Language
 
 ```bash
 set -g @powerkit_plugins "weather"
-set -g @powerkit_plugin_weather_format "%c %t %C"
+set -g @powerkit_plugin_weather_format "%t %C"
 set -g @powerkit_plugin_weather_language "pt"
 ```
 
-Output: ` ☀️ 15°C Limpo`
+Output: `☀️ 15°C Limpo`
 
 ### Frequent Updates
 
