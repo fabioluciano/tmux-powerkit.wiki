@@ -2,6 +2,8 @@
 
 Complete reference for all PowerKit global configuration options.
 
+> **📋 Quick Reference:** A complete configuration file with all options is available at [`assets/powerkit-options.conf`](../assets/powerkit-options.conf). Copy the options you need to your `~/.tmux.conf`.
+
 ## Table of Contents
 
 - [Plugin Selection](#plugin-selection)
