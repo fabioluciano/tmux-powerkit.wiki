@@ -74,7 +74,7 @@ The color generator creates 6 variants for each base color:
 |---------|-----------|--------|---------|
 | `-light` | Toward white | +10% | Subtle lightening |
 | `-lighter` | Toward white | +20% | Medium lightening |
-| `-lightest` | Toward white | +55% | Strong lightening |
+| `-lightest` | Toward white | +80% | Strong lightening |
 | `-dark` | Toward black | -10% | Subtle darkening |
 | `-darker` | Toward black | -20% | Medium darkening |
 | `-darkest` | Toward black | -55% | Strong darkening |

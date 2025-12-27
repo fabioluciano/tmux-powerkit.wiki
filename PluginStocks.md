@@ -15,14 +15,14 @@ Display stock prices from Yahoo Finance.
 | Platform | macOS, Linux |
 | Dependencies | `curl` |
 | Content Type | dynamic |
-| Presence | conditional |
+| Presence | always |
 
 ## Quick Start
 
 ```bash
 # Add to your tmux.conf
 set -g @powerkit_plugins "stocks"
-set -g @powerkit_plugin_stocks_symbols "AAPL,GOOGL"
+set -g @powerkit_plugin_stocks_tickers "AAPL,GOOGL"
 ```
 
 ## Configuration Example
@@ -30,12 +30,18 @@ set -g @powerkit_plugin_stocks_symbols "AAPL,GOOGL"
 ```bash
 set -g @powerkit_plugins "stocks"
 
-# Stock symbols to track (comma-separated)
-set -g @powerkit_plugin_stocks_symbols "AAPL,GOOGL,MSFT,TSLA"
+# Stock tickers to track (comma-separated)
+set -g @powerkit_plugin_stocks_tickers "AAPL,GOOGL,MSFT,TSLA"
+
+# Display format: short or full
+set -g @powerkit_plugin_stocks_format "short"
 
 # Display options
-set -g @powerkit_plugin_stocks_show_symbol "true"
+set -g @powerkit_plugin_stocks_show_ticker "true"
 set -g @powerkit_plugin_stocks_show_change "true"
+
+# Separator between stocks
+set -g @powerkit_plugin_stocks_separator " | "
 
 # Icon
 set -g @powerkit_plugin_stocks_icon "󰹨"
@@ -48,9 +54,11 @@ set -g @powerkit_plugin_stocks_cache_ttl "300"
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `@powerkit_plugin_stocks_symbols` | string | `AAPL` | Stock symbols (comma-separated) |
-| `@powerkit_plugin_stocks_show_symbol` | bool | `true` | Show stock symbol in output |
-| `@powerkit_plugin_stocks_show_change` | bool | `true` | Show price change |
+| `@powerkit_plugin_stocks_tickers` | string | `AAPL` | Stock tickers (comma-separated) |
+| `@powerkit_plugin_stocks_format` | string | `short` | Display format: `short` or `full` |
+| `@powerkit_plugin_stocks_show_ticker` | bool | `true` | Show stock ticker symbol in output |
+| `@powerkit_plugin_stocks_show_change` | bool | `true` | Show price change with direction |
+| `@powerkit_plugin_stocks_separator` | string | ` \| ` | Separator between stocks |
 | `@powerkit_plugin_stocks_icon` | icon | `󰹨` | Plugin icon |
 | `@powerkit_plugin_stocks_cache_ttl` | number | `300` | Cache duration in seconds |
 | `@powerkit_plugin_stocks_show_only_on_threshold` | bool | `false` | Only show when threshold exceeded |
@@ -60,7 +68,8 @@ set -g @powerkit_plugin_stocks_cache_ttl "300"
 | State | Condition |
 |-------|-----------|
 | `active` | Prices successfully retrieved |
-| `inactive` | No prices available or no symbols configured |
+| `degraded` | No tickers configured (needs setup) |
+| `inactive` | No prices available |
 
 ## Health Levels
 
@@ -68,35 +77,42 @@ set -g @powerkit_plugin_stocks_cache_ttl "300"
 |-------|-----------|
 | `ok` | All stocks up or stable |
 | `warning` | Any stock is down |
+| `error` | No tickers configured |
 
 ## Context Values
 
 | Context | Condition |
 |---------|-----------|
-| `up` | Positive change |
-| `down` | Negative change |
+| `up` | All stocks rising or stable |
+| `down` | Some stocks declining |
 | `unavailable` | No price data |
+| `not_configured` | No tickers defined |
 
 ## Display Examples
 
-**Full display (with symbol and change):**
+**Short format (with ticker and change):**
 ```
-󰹨 AAPL $195.50 +1.25 GOOGL $142.30 -0.85
+󰹨 AAPL 195.50 ↑1.2% | GOOGL 142.30 ↓0.8%
 ```
 
-**Without symbol:**
+**Full format (with $ sign):**
 ```
-󰹨 $195.50 +1.25 $142.30 -0.85
+󰹨 AAPL $195.50 ↑1.2% | GOOGL $142.30 ↓0.8%
+```
+
+**Without ticker:**
+```
+󰹨 195.50 ↑1.2% | 142.30 ↓0.8%
 ```
 
 **Without change:**
 ```
-󰹨 AAPL $195.50 GOOGL $142.30
+󰹨 AAPL 195.50 | GOOGL 142.30
 ```
 
 **Single stock:**
 ```
-󰹨 AAPL $195.50 +1.25
+󰹨 AAPL 195.50 ↑1.2%
 ```
 
 ## Common Stock Symbols
@@ -167,17 +183,17 @@ Track ETFs and indices:
 
 ### Portfolio Tracking
 ```bash
-set -g @powerkit_plugin_stocks_symbols "AAPL,GOOGL,MSFT,AMZN"
+set -g @powerkit_plugin_stocks_tickers "AAPL,GOOGL,MSFT,AMZN"
 ```
 
 ### Index Watching
 ```bash
-set -g @powerkit_plugin_stocks_symbols "SPY,QQQ,DIA"
+set -g @powerkit_plugin_stocks_tickers "SPY,QQQ,DIA"
 ```
 
 ### Single Stock Focus
 ```bash
-set -g @powerkit_plugin_stocks_symbols "NVDA"
+set -g @powerkit_plugin_stocks_tickers "NVDA"
 set -g @powerkit_plugin_stocks_show_change "true"
 ```
 

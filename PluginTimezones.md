@@ -14,8 +14,8 @@ Display time in multiple time zones.
 |----------|-------|
 | Platform | macOS, Linux |
 | Dependencies | None (uses TZ environment variable) |
-| Content Type | static |
-| Presence | conditional |
+| Content Type | dynamic |
+| Presence | always |
 
 ## Quick Start
 
@@ -46,7 +46,7 @@ set -g @powerkit_plugin_timezones_separator " | "
 set -g @powerkit_plugin_timezones_icon "󰥔"
 
 # Cache duration
-set -g @powerkit_plugin_timezones_cache_ttl "30"
+set -g @powerkit_plugin_timezones_cache_ttl "60"
 ```
 
 ## Options Reference
@@ -55,10 +55,10 @@ set -g @powerkit_plugin_timezones_cache_ttl "30"
 |--------|------|---------|-------------|
 | `@powerkit_plugin_timezones_zones` | string | `` | Comma-separated list of timezones |
 | `@powerkit_plugin_timezones_format` | string | `%H:%M` | Time format (strftime) |
-| `@powerkit_plugin_timezones_show_label` | bool | `false` | Show timezone label |
+| `@powerkit_plugin_timezones_show_label` | bool | `true` | Show timezone label |
 | `@powerkit_plugin_timezones_separator` | string | ` \| ` | Separator between timezones |
 | `@powerkit_plugin_timezones_icon` | icon | `󰥔` | Plugin icon |
-| `@powerkit_plugin_timezones_cache_ttl` | number | `30` | Cache duration in seconds |
+| `@powerkit_plugin_timezones_cache_ttl` | number | `60` | Cache duration in seconds |
 | `@powerkit_plugin_timezones_show_only_on_threshold` | bool | `false` | Only show when threshold exceeded |
 
 ## Common Time Formats
@@ -102,21 +102,23 @@ set -g @powerkit_plugin_timezones_cache_ttl "30"
 
 | State | Condition |
 |-------|-----------|
-| `active` | Zones are configured |
-| `inactive` | No zones configured |
+| `active` | Zones are configured and displaying |
+| `degraded` | No zones configured (needs setup) |
+| `inactive` | No timezone data available |
 
 ## Health Levels
 
 | Level | Condition |
 |-------|-----------|
-| `ok` | Always |
+| `ok` | Zones configured and working |
+| `error` | No zones configured |
 
 ## Context Values
 
 | Context | Condition |
 |---------|-----------|
-| `configured` | Zones are set |
-| `unconfigured` | No zones configured |
+| `configured` | Zones are set up |
+| `not_configured` | No zones defined |
 
 ## Display Examples
 

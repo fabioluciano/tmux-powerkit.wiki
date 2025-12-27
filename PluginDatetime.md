@@ -18,7 +18,7 @@ Display current date/time with advanced formatting options and timezone support.
 |----------|-------|
 | **Platform** | macOS, Linux, BSD, WSL |
 | **Dependencies** | None (uses built-in `date` command) |
-| **Content Type** | static |
+| **Content Type** | dynamic |
 | **Presence** | always |
 
 ## Installation
@@ -54,7 +54,7 @@ set -g @powerkit_plugin_datetime_separator " "
 set -g @powerkit_plugin_datetime_icon ""
 
 # Cache duration (seconds)
-set -g @powerkit_plugin_datetime_cache_ttl "30"
+set -g @powerkit_plugin_datetime_cache_ttl "5"
 
 # Only show on threshold (not applicable for datetime - always visible)
 set -g @powerkit_plugin_datetime_show_only_on_threshold "false"
@@ -69,7 +69,7 @@ set -g @powerkit_plugin_datetime_show_only_on_threshold "false"
 | `@powerkit_plugin_datetime_show_week` | bool | `false` | Show ISO week number prefix |
 | `@powerkit_plugin_datetime_separator` | string | ` ` | Separator between datetime elements |
 | `@powerkit_plugin_datetime_icon` | icon | `` | Plugin icon |
-| `@powerkit_plugin_datetime_cache_ttl` | number | `30` | Cache duration in seconds |
+| `@powerkit_plugin_datetime_cache_ttl` | number | `5` | Cache duration in seconds |
 | `@powerkit_plugin_datetime_show_only_on_threshold` | bool | `false` | Only show when threshold exceeded (N/A for datetime) |
 
 ## States

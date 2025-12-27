@@ -54,12 +54,15 @@ set -g @powerkit_plugins "wifi"
 # Enable plugin
 set -g @powerkit_plugins "wifi"
 
-# Display options
-set -g @powerkit_plugin_wifi_show_ssid "true"
-set -g @powerkit_plugin_wifi_show_ip "false"
-set -g @powerkit_plugin_wifi_show_signal "false"
+# Visibility control: connected, disconnected, always
+set -g @powerkit_plugin_wifi_show_when "connected"
 
-# Icons - signal-based
+# Display format: ssid, ip, signal (comma-separated for multiple)
+set -g @powerkit_plugin_wifi_format "ssid"
+set -g @powerkit_plugin_wifi_separator " | "
+set -g @powerkit_plugin_wifi_max_length "20"
+
+# Icons - signal-based (auto-selected)
 set -g @powerkit_plugin_wifi_icon "󰤨"
 set -g @powerkit_plugin_wifi_icon_excellent "󰤨"
 set -g @powerkit_plugin_wifi_icon_good "󰤥"
@@ -76,9 +79,10 @@ set -g @powerkit_plugin_wifi_cache_ttl "5"
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `@powerkit_plugin_wifi_show_ssid` | bool | `true` | Show WiFi network name |
-| `@powerkit_plugin_wifi_show_ip` | bool | `false` | Show IP address instead of SSID |
-| `@powerkit_plugin_wifi_show_signal` | bool | `false` | Show signal strength percentage |
+| `@powerkit_plugin_wifi_show_when` | string | `connected` | When to show: `connected`, `disconnected`, `always` |
+| `@powerkit_plugin_wifi_format` | string | `ssid` | Display format: `ssid`, `ip`, `signal` (comma-separated for multiple) |
+| `@powerkit_plugin_wifi_separator` | string | ` \| ` | Separator for composite format |
+| `@powerkit_plugin_wifi_max_length` | number | `20` | Maximum length for display text |
 | `@powerkit_plugin_wifi_icon` | icon | `󰤨` | Connected icon (full signal) |
 | `@powerkit_plugin_wifi_icon_excellent` | icon | `󰤨` | Excellent signal (80-100%) |
 | `@powerkit_plugin_wifi_icon_good` | icon | `󰤥` | Good signal (60-80%) |
@@ -87,14 +91,15 @@ set -g @powerkit_plugin_wifi_cache_ttl "5"
 | `@powerkit_plugin_wifi_icon_poor` | icon | `󰤯` | Poor signal (0-20%) |
 | `@powerkit_plugin_wifi_icon_disconnected` | icon | `󰖪` | Disconnected icon |
 | `@powerkit_plugin_wifi_cache_ttl` | number | `5` | Cache duration in seconds |
-| `@powerkit_plugin_wifi_show_only_on_threshold` | bool | `false` | Only show when connected |
 
 ## States
 
 | State | Condition | Visibility |
 |-------|-----------|------------|
-| `active` | Connected to WiFi network | Visible |
-| `inactive` | Not connected | Hidden |
+| `active` | Connected (when `show_when=connected`) or Disconnected (when `show_when=disconnected`) | Visible |
+| `inactive` | Not matching `show_when` condition | Hidden |
+
+**Note**: When `show_when=always`, the plugin is always visible regardless of connection state.
 
 ## Health Levels
 
@@ -147,13 +152,14 @@ The plugin tries multiple methods in order:
 
 ## Display Modes
 
+The `format` option controls what information is displayed. Use comma-separated values for multiple fields.
+
 ### SSID Mode (default)
 
 Show network name:
 
 ```bash
-set -g @powerkit_plugin_wifi_show_ssid "true"
-set -g @powerkit_plugin_wifi_show_ip "false"
+set -g @powerkit_plugin_wifi_format "ssid"
 ```
 
 Output: `󰤨 MyNetwork`
@@ -163,32 +169,39 @@ Output: `󰤨 MyNetwork`
 Show IP instead of SSID:
 
 ```bash
-set -g @powerkit_plugin_wifi_show_ssid "false"
-set -g @powerkit_plugin_wifi_show_ip "true"
+set -g @powerkit_plugin_wifi_format "ip"
 ```
 
 Output: `󰤨 192.168.1.100`
 
-### With Signal Percentage
+### Signal Only
 
 Show signal strength:
 
 ```bash
-set -g @powerkit_plugin_wifi_show_signal "true"
+set -g @powerkit_plugin_wifi_format "signal"
 ```
 
-Output: `󰤨 MyNetwork (85%)`
+Output: `󰤨 85%`
 
-### Combined
+### Combined Formats
 
 Show SSID and signal:
 
 ```bash
-set -g @powerkit_plugin_wifi_show_ssid "true"
-set -g @powerkit_plugin_wifi_show_signal "true"
+set -g @powerkit_plugin_wifi_format "ssid,signal"
 ```
 
-Output: `󰤨 MyNetwork (85%)`
+Output: `󰤨 MyNetwork | 85%`
+
+Show all information:
+
+```bash
+set -g @powerkit_plugin_wifi_format "ssid,ip,signal"
+set -g @powerkit_plugin_wifi_separator " • "
+```
+
+Output: `󰤨 MyNetwork • 192.168.1.100 • 85%`
 
 ## Examples
 
@@ -202,23 +215,28 @@ set -g @powerkit_plugins "wifi"
 
 ```bash
 set -g @powerkit_plugins "wifi"
-set -g @powerkit_plugin_wifi_show_ip "true"
-set -g @powerkit_plugin_wifi_show_ssid "false"
+set -g @powerkit_plugin_wifi_format "ip"
 ```
 
 ### Show Signal Strength
 
 ```bash
 set -g @powerkit_plugins "wifi"
-set -g @powerkit_plugin_wifi_show_signal "true"
+set -g @powerkit_plugin_wifi_format "ssid,signal"
 ```
 
 ### Network Monitoring Setup
 
 ```bash
-set -g @powerkit_plugins "wifi,ping,network"
-set -g @powerkit_plugin_wifi_show_ssid "true"
-set -g @powerkit_plugin_wifi_show_signal "true"
+set -g @powerkit_plugins "wifi,ping,netspeed"
+set -g @powerkit_plugin_wifi_format "ssid,signal"
+```
+
+### Always Show (Even When Disconnected)
+
+```bash
+set -g @powerkit_plugins "wifi"
+set -g @powerkit_plugin_wifi_show_when "always"
 ```
 
 ### Custom Icons
@@ -227,6 +245,14 @@ set -g @powerkit_plugin_wifi_show_signal "true"
 set -g @powerkit_plugins "wifi"
 set -g @powerkit_plugin_wifi_icon_excellent "📶"
 set -g @powerkit_plugin_wifi_icon_poor "📵"
+```
+
+### Custom Separator
+
+```bash
+set -g @powerkit_plugins "wifi"
+set -g @powerkit_plugin_wifi_format "ssid,signal"
+set -g @powerkit_plugin_wifi_separator " → "
 ```
 
 ## Common WiFi Issues
@@ -386,7 +412,7 @@ Track which network you're on:
 
 ```bash
 set -g @powerkit_plugins "wifi"
-set -g @powerkit_plugin_wifi_show_ssid "true"
+set -g @powerkit_plugin_wifi_format "ssid"
 ```
 
 ### Network Debugging
@@ -394,9 +420,8 @@ set -g @powerkit_plugin_wifi_show_ssid "true"
 Show connection details:
 
 ```bash
-set -g @powerkit_plugins "wifi,ping,network"
-set -g @powerkit_plugin_wifi_show_signal "true"
-set -g @powerkit_plugin_wifi_show_ip "true"
+set -g @powerkit_plugins "wifi,ping,netspeed"
+set -g @powerkit_plugin_wifi_format "ssid,ip,signal"
 ```
 
 ### Signal Quality Monitoring
@@ -405,23 +430,23 @@ Visual indicator of connection quality:
 
 ```bash
 set -g @powerkit_plugins "wifi"
-set -g @powerkit_plugin_wifi_show_signal "true"
-# Icon changes based on signal strength
+set -g @powerkit_plugin_wifi_format "signal"
+# Icon changes based on signal strength automatically
 ```
 
 ### Minimal Information
 
-Just show you're connected:
+Just show you're connected (icon only):
 
 ```bash
 set -g @powerkit_plugins "wifi"
-set -g @powerkit_plugin_wifi_show_ssid "false"
+set -g @powerkit_plugin_wifi_max_length "0"
 # Only shows icon when connected
 ```
 
 ## Related Plugins
 
-- [PluginNetwork](PluginNetwork) - Network traffic monitoring
+- [PluginNetspeed](PluginNetspeed) - Network traffic monitoring
 - [PluginPing](PluginPing) - Network latency
 - [PluginVpn](PluginVpn) - VPN status
 - [PluginExternalip](PluginExternalip) - Public IP address

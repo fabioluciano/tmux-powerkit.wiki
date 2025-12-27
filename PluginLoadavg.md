@@ -1,32 +1,27 @@
 # Plugin: loadavg
 
-Display system load average with CPU core-relative thresholds for accurate system load monitoring.
+Display system load average with CPU core-aware thresholds.
 
-## Screenshots
+## Screenshot
 
 ```
-󰓅 1.25/8
-󰓅 3.5/4
-󰓅 0.8
+󰓅 1.25                    # 1-minute load average
+󰓅 1.25 | 2.30 | 3.15      # All load averages (format=all)
 ```
 
 ## Requirements
 
 | Property | Value |
 |----------|-------|
-| Platform | macOS, Linux, FreeBSD |
-| Dependencies | `uptime` (built-in), `sysctl` (macOS), `nproc` (Linux) |
-| Content Type | dynamic |
-| Presence | always |
+| **Platform** | macOS, Linux |
+| **Dependencies** | None (uses `/proc/loadavg`, `sysctl`, or `uptime`) |
+| **Content Type** | dynamic |
+| **Presence** | always |
 
 ## Quick Start
 
 ```bash
-# Add to your tmux configuration
 set -g @powerkit_plugins "loadavg"
-
-# Reload tmux configuration
-tmux source-file ~/.tmux.conf
 ```
 
 ## Configuration Example
@@ -34,16 +29,18 @@ tmux source-file ~/.tmux.conf
 ```bash
 set -g @powerkit_plugins "loadavg"
 
-# Display options
-set -g @powerkit_plugin_loadavg_period "1"
-set -g @powerkit_plugin_loadavg_show_cores "true"
+# Display format: 1, 5, 15, or all
+set -g @powerkit_plugin_loadavg_format "1"
 
-# Icons
+# Separator (when format=all)
+set -g @powerkit_plugin_loadavg_separator " | "
+
+# Icon
 set -g @powerkit_plugin_loadavg_icon "󰓅"
 
-# Thresholds (multiplied by number of cores)
-set -g @powerkit_plugin_loadavg_warning_multiplier "0.7"
-set -g @powerkit_plugin_loadavg_critical_multiplier "1.0"
+# Thresholds (multiplied by CPU cores)
+set -g @powerkit_plugin_loadavg_warning_threshold_multiplier "2"
+set -g @powerkit_plugin_loadavg_critical_threshold_multiplier "4"
 
 # Cache
 set -g @powerkit_plugin_loadavg_cache_ttl "10"
@@ -53,12 +50,22 @@ set -g @powerkit_plugin_loadavg_cache_ttl "10"
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `@powerkit_plugin_loadavg_period` | string | `1` | Load average period: `1`, `5`, or `15` minutes |
-| `@powerkit_plugin_loadavg_show_cores` | bool | `true` | Show number of CPU cores |
+| `@powerkit_plugin_loadavg_format` | string | `1` | Load average format: `1`, `5`, `15`, or `all` |
+| `@powerkit_plugin_loadavg_separator` | string | ` \| ` | Separator between values (when format=all) |
 | `@powerkit_plugin_loadavg_icon` | icon | `󰓅` | Load average icon |
-| `@powerkit_plugin_loadavg_warning_multiplier` | number | `0.7` | Warning threshold (cores × multiplier) |
-| `@powerkit_plugin_loadavg_critical_multiplier` | number | `1.0` | Critical threshold (cores × multiplier) |
+| `@powerkit_plugin_loadavg_warning_threshold_multiplier` | number | `2` | Warning threshold (cores x multiplier) |
+| `@powerkit_plugin_loadavg_critical_threshold_multiplier` | number | `4` | Critical threshold (cores x multiplier) |
 | `@powerkit_plugin_loadavg_cache_ttl` | number | `10` | Cache duration in seconds |
+| `@powerkit_plugin_loadavg_show_only_on_threshold` | bool | `false` | Only show when threshold exceeded |
+
+## Format Options
+
+| Format | Description | Example Output |
+|--------|-------------|----------------|
+| `1` | 1-minute load average (default) | `1.25` |
+| `5` | 5-minute load average | `2.30` |
+| `15` | 15-minute load average | `3.15` |
+| `all` | All three load averages | `1.25 \| 2.30 \| 3.15` |
 
 ## States
 
@@ -72,9 +79,17 @@ Thresholds are multiplied by CPU core count for accurate system load assessment.
 
 | Level | Condition |
 |-------|-----------|
-| `ok` | Load < (warning_multiplier × cores) |
-| `warning` | Load >= (warning_multiplier × cores) and < (critical_multiplier × cores) |
-| `error` | Load >= (critical_multiplier × cores) |
+| `ok` | Load < (cores x warning_multiplier) |
+| `warning` | Load >= (cores x warning_multiplier) and < (cores x critical_multiplier) |
+| `error` | Load >= (cores x critical_multiplier) |
+
+### Example (4-core system with defaults)
+
+| Load | Calculation | Status | Color |
+|------|-------------|--------|-------|
+| 4.0 | 4 < (4 x 2) | Normal | Green |
+| 10.0 | 10 >= (4 x 2) | Warning | Yellow |
+| 18.0 | 18 >= (4 x 4) | Critical | Red |
 
 ## Context Values
 
@@ -82,7 +97,7 @@ Thresholds are multiplied by CPU core count for accurate system load assessment.
 |---------|-------------|
 | `normal_load` | Load is within normal operating range |
 | `high_load` | Load is elevated (warning threshold) |
-| `critical_load` | Load is critically high (critical threshold) |
+| `critical_load` | Load is critically high |
 
 ## Examples
 
@@ -96,22 +111,23 @@ set -g @powerkit_plugins "loadavg"
 
 ```bash
 set -g @powerkit_plugins "loadavg"
-set -g @powerkit_plugin_loadavg_period "5"
+set -g @powerkit_plugin_loadavg_format "5"
 ```
 
-### Hide Core Count
+### Show All Averages
 
 ```bash
 set -g @powerkit_plugins "loadavg"
-set -g @powerkit_plugin_loadavg_show_cores "false"
+set -g @powerkit_plugin_loadavg_format "all"
+set -g @powerkit_plugin_loadavg_separator " / "
 ```
 
-### Aggressive Thresholds
+### Custom Thresholds (More Sensitive)
 
 ```bash
 set -g @powerkit_plugins "loadavg"
-set -g @powerkit_plugin_loadavg_warning_multiplier "0.5"
-set -g @powerkit_plugin_loadavg_critical_multiplier "0.8"
+set -g @powerkit_plugin_loadavg_warning_threshold_multiplier "1"
+set -g @powerkit_plugin_loadavg_critical_threshold_multiplier "2"
 ```
 
 ### Combined System Monitoring
@@ -122,7 +138,9 @@ set -g @powerkit_plugins "cpu,loadavg,memory,disk"
 
 ## Understanding Load Average
 
-Load average represents the average system load over a period. The three values shown by `uptime` represent:
+Load average represents the average number of processes waiting for CPU time over a period.
+
+### The Three Values
 
 - **1 minute**: Short-term load, good for detecting spikes
 - **5 minutes**: Medium-term load, balanced view
@@ -134,26 +152,10 @@ On a system with **N cores**:
 
 | Load Value | Status | Description |
 |------------|--------|-------------|
-| < N × 0.7 | Normal | System has spare capacity |
-| N × 0.7 to N | Busy | System is fully utilized but responsive |
-| N to N × 1.5 | Overloaded | System may experience slowdowns |
-| > N × 1.5 | Critical | Processes are waiting for CPU time |
-
-### Example (8-core system)
-
-| Load | Status | Color |
-|------|--------|-------|
-| 2.5 | Normal | OK (green) |
-| 5.6 | Busy | Warning (yellow) |
-| 8.0 | Fully loaded | Warning (yellow) |
-| 12.0 | Overloaded | Error (red) |
-
-## Display Format
-
-| Option | Output | Example |
-|--------|--------|---------|
-| `show_cores = true` | `load/cores` | `2.5/8` |
-| `show_cores = false` | `load` | `2.5` |
+| < N | Normal | System has spare capacity |
+| N to N x 2 | Busy | System is fully utilized |
+| N x 2 to N x 4 | Overloaded | Processes are waiting |
+| > N x 4 | Critical | Severe resource contention |
 
 ## Platform-Specific Behavior
 
@@ -162,10 +164,7 @@ On a system with **N cores**:
 Uses `sysctl -n vm.loadavg` for load average and `sysctl -n hw.ncpu` for core count.
 
 ```bash
-# Check load average
 sysctl -n vm.loadavg
-
-# Check CPU count
 sysctl -n hw.ncpu
 ```
 
@@ -174,10 +173,7 @@ sysctl -n hw.ncpu
 Uses `/proc/loadavg` for load average and `nproc` or `/proc/cpuinfo` for core count.
 
 ```bash
-# Check load average
 cat /proc/loadavg
-
-# Check CPU count
 nproc
 ```
 
@@ -189,72 +185,41 @@ nproc
    ```bash
    # macOS
    sysctl -n vm.loadavg
-   sysctl -n hw.ncpu
 
    # Linux
    cat /proc/loadavg
-   nproc
    ```
 
-2. Check if plugin is enabled:
-   ```bash
-   tmux show-options -g | grep powerkit_plugins
-   ```
-
-3. Test plugin directly:
+2. Test plugin directly:
    ```bash
    POWERKIT_ROOT="/path/to/tmux-powerkit" ./bin/powerkit-plugin loadavg
    ```
-
-### Incorrect Core Count
-
-If the core count seems wrong:
-
-```bash
-# macOS: Check physical vs logical cores
-sysctl -n hw.ncpu          # Logical cores (with hyperthreading)
-sysctl -n hw.physicalcpu   # Physical cores
-
-# Linux: Check core count
-nproc                      # All cores
-nproc --all               # Including offline cores
-lscpu | grep "^CPU(s):"   # Detailed info
-```
-
-The plugin uses logical core count (including hyperthreading) as this matches the system's scheduling capacity.
 
 ### Thresholds Not Triggering
 
-If colors don't change when load is high:
+Check your core count and calculate expected thresholds:
 
-1. Verify threshold calculations:
-   ```bash
-   # For 8-core system with defaults:
-   # Warning: 8 × 0.7 = 5.6
-   # Critical: 8 × 1.0 = 8.0
-   ```
+```bash
+# Get core count
+# macOS
+sysctl -n hw.ncpu
 
-2. Check current health level:
-   ```bash
-   POWERKIT_ROOT="/path/to/tmux-powerkit" ./bin/powerkit-plugin loadavg
-   # Look for health in output
-   ```
+# Linux
+nproc
 
-3. Adjust multipliers if needed:
-   ```bash
-   set -g @powerkit_plugin_loadavg_warning_multiplier "0.6"
-   set -g @powerkit_plugin_loadavg_critical_multiplier "0.9"
-   ```
+# With 8 cores and default multipliers:
+# Warning: 8 x 2 = 16
+# Critical: 8 x 4 = 32
+```
 
 ## Comparison with CPU Plugin
 
 | Metric | loadavg | cpu |
 |--------|---------|-----|
-| What it shows | Average number of processes waiting | Instant CPU usage percentage |
+| What it shows | Processes waiting for CPU | Instant CPU usage % |
 | Time scale | 1/5/15 minute average | Current snapshot |
-| Best for | Long-term trends, system saturation | Instant utilization, burst detection |
+| Best for | System saturation | Instant utilization |
 | Value range | 0 to infinity | 0% to 100% |
-| Updates | Smoothed over time | Immediate |
 
 Use both plugins together for comprehensive CPU monitoring:
 ```bash
@@ -263,6 +228,6 @@ set -g @powerkit_plugins "cpu,loadavg"
 
 ## Related Plugins
 
-- [PluginCpu](PluginCpu) - Display instant CPU usage percentage
-- [PluginUptime](PluginUptime) - Display system uptime
-- [PluginMemory](PluginMemory) - Display memory usage
+- [PluginCpu](PluginCpu) - CPU usage percentage
+- [PluginUptime](PluginUptime) - System uptime
+- [PluginMemory](PluginMemory) - Memory usage

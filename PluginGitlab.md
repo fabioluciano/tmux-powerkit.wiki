@@ -73,7 +73,7 @@ set -g @powerkit_plugin_gitlab_token ""  # Or use env vars
 # Display options
 set -g @powerkit_plugin_gitlab_show_issues "true"
 set -g @powerkit_plugin_gitlab_show_mrs "true"
-set -g @powerkit_plugin_gitlab_separator " / "
+set -g @powerkit_plugin_gitlab_separator " | "
 
 # Icons
 set -g @powerkit_plugin_gitlab_icon ""
@@ -81,7 +81,8 @@ set -g @powerkit_plugin_gitlab_icon_issue ""
 set -g @powerkit_plugin_gitlab_icon_mr ""
 
 # Thresholds
-set -g @powerkit_plugin_gitlab_warning_threshold "10"
+set -g @powerkit_plugin_gitlab_warning_threshold_issues "10"
+set -g @powerkit_plugin_gitlab_warning_threshold_mrs "5"
 
 # Cache (5 minutes)
 set -g @powerkit_plugin_gitlab_cache_ttl "300"
@@ -96,11 +97,12 @@ set -g @powerkit_plugin_gitlab_cache_ttl "300"
 | `@powerkit_plugin_gitlab_token` | string | `` | GitLab personal access token |
 | `@powerkit_plugin_gitlab_show_issues` | bool | `true` | Show open issues count |
 | `@powerkit_plugin_gitlab_show_mrs` | bool | `true` | Show open merge requests count |
-| `@powerkit_plugin_gitlab_separator` | string | ` / ` | Separator between metrics |
+| `@powerkit_plugin_gitlab_separator` | string | ` \| ` | Separator between metrics |
 | `@powerkit_plugin_gitlab_icon` | icon | `` | GitLab icon |
 | `@powerkit_plugin_gitlab_icon_issue` | icon | `` | Issues icon (optional) |
 | `@powerkit_plugin_gitlab_icon_mr` | icon | `` | Merge request icon (optional) |
-| `@powerkit_plugin_gitlab_warning_threshold` | number | `10` | Warning when total exceeds threshold |
+| `@powerkit_plugin_gitlab_warning_threshold_issues` | number | `10` | Warning when issues exceed threshold |
+| `@powerkit_plugin_gitlab_warning_threshold_mrs` | number | `5` | Warning when MRs exceed threshold |
 | `@powerkit_plugin_gitlab_cache_ttl` | number | `300` | Cache duration in seconds (5 minutes) |
 
 ## States

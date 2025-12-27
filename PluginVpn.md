@@ -35,41 +35,33 @@ tmux source-file ~/.tmux.conf
 ```bash
 set -g @powerkit_plugins "vpn"
 
-# Display options
-set -g @powerkit_plugin_vpn_show_name "true"
+# Display format: name, ip, provider
+set -g @powerkit_plugin_vpn_format "name"
 set -g @powerkit_plugin_vpn_max_length "20"
-set -g @powerkit_plugin_vpn_truncate_suffix "…"
 
-# Interface detection fallback
-set -g @powerkit_plugin_vpn_interfaces "tun,tap,ppp,utun,ipsec,wg"
+# Interface detection fallback (Linux only)
+set -g @powerkit_plugin_vpn_interfaces "tun,tap,ppp,wg"
 
-# Icons
-set -g @powerkit_plugin_vpn_icon "󰖂"
-set -g @powerkit_plugin_vpn_icon_disconnected "󰿆"
+# macOS: Detect iCloud Private Relay as VPN
+set -g @powerkit_plugin_vpn_detect_private_relay "false"
 
-# Provider-specific icons (optional)
-set -g @powerkit_plugin_vpn_icon_warp ""
-set -g @powerkit_plugin_vpn_icon_tailscale ""
-set -g @powerkit_plugin_vpn_icon_wireguard ""
+# Icon
+set -g @powerkit_plugin_vpn_icon "󱒃"
 
 # Cache
-set -g @powerkit_plugin_vpn_cache_ttl "10"
+set -g @powerkit_plugin_vpn_cache_ttl "5"
 ```
 
 ## Options Reference
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `@powerkit_plugin_vpn_show_name` | bool | `true` | Show VPN connection/provider name |
-| `@powerkit_plugin_vpn_max_length` | number | `20` | Maximum length for VPN name |
-| `@powerkit_plugin_vpn_truncate_suffix` | string | `…` | Suffix when name is truncated |
-| `@powerkit_plugin_vpn_interfaces` | string | `tun,tap,ppp,utun,ipsec,wg` | VPN interface prefixes (comma-separated) |
-| `@powerkit_plugin_vpn_icon` | icon | `󰖂` | VPN connected icon |
-| `@powerkit_plugin_vpn_icon_disconnected` | icon | `󰿆` | VPN disconnected icon |
-| `@powerkit_plugin_vpn_icon_warp` | icon | `` | Cloudflare WARP icon (optional) |
-| `@powerkit_plugin_vpn_icon_tailscale` | icon | `` | Tailscale icon (optional) |
-| `@powerkit_plugin_vpn_icon_wireguard` | icon | `` | WireGuard icon (optional) |
-| `@powerkit_plugin_vpn_cache_ttl` | number | `10` | Cache duration in seconds |
+| `@powerkit_plugin_vpn_format` | string | `name` | Display format: `name`, `ip`, `provider` |
+| `@powerkit_plugin_vpn_max_length` | number | `20` | Maximum length for display text |
+| `@powerkit_plugin_vpn_interfaces` | string | `tun,tap,ppp,wg` | VPN interface prefixes for fallback detection (Linux only) |
+| `@powerkit_plugin_vpn_detect_private_relay` | bool | `false` | Detect iCloud Private Relay as VPN (macOS only) |
+| `@powerkit_plugin_vpn_icon` | icon | `󱒃` | VPN connected icon |
+| `@powerkit_plugin_vpn_cache_ttl` | number | `5` | Cache duration in seconds |
 
 ## States
 
@@ -82,10 +74,13 @@ set -g @powerkit_plugin_vpn_cache_ttl "10"
 
 | Level | Condition |
 |-------|-----------|
-| `ok` | VPN connected successfully |
-| `info` | VPN disconnected (informational, not an error) |
+| `info` | VPN connected (always returns `info` when connected) |
+
+**Note**: The plugin is hidden when disconnected, so there's no "disconnected" health level.
 
 ## Context Values
+
+The context returns the detected provider name:
 
 | Context | Description |
 |---------|-------------|
@@ -95,6 +90,7 @@ set -g @powerkit_plugin_vpn_cache_ttl "10"
 | `tailscale` | Tailscale |
 | `openvpn` | OpenVPN |
 | `system` | macOS/NetworkManager native VPN |
+| `private_relay` | iCloud Private Relay (macOS, requires `detect_private_relay=true`) |
 | `interface` | Generic tun/tap interface detected |
 
 ## Examples
@@ -105,18 +101,25 @@ set -g @powerkit_plugin_vpn_cache_ttl "10"
 set -g @powerkit_plugins "vpn"
 ```
 
-### Show Only Indicator (No Name)
+### Show IP Address Instead of Name
 
 ```bash
 set -g @powerkit_plugins "vpn"
-set -g @powerkit_plugin_vpn_show_name "false"
+set -g @powerkit_plugin_vpn_format "ip"
 ```
 
-### Custom Interface Prefixes
+### Show Provider Type
 
 ```bash
 set -g @powerkit_plugins "vpn"
-set -g @powerkit_plugin_vpn_interfaces "tun,tap,wg,utun,vpn"
+set -g @powerkit_plugin_vpn_format "provider"
+```
+
+### Custom Interface Prefixes (Linux)
+
+```bash
+set -g @powerkit_plugins "vpn"
+set -g @powerkit_plugin_vpn_interfaces "tun,tap,wg,vpn"
 ```
 
 ### Truncate Long Names
@@ -126,13 +129,11 @@ set -g @powerkit_plugins "vpn"
 set -g @powerkit_plugin_vpn_max_length "15"
 ```
 
-### Provider-Specific Icons
+### Detect iCloud Private Relay (macOS)
 
 ```bash
 set -g @powerkit_plugins "vpn"
-set -g @powerkit_plugin_vpn_icon_warp ""
-set -g @powerkit_plugin_vpn_icon_tailscale "󰖂"
-set -g @powerkit_plugin_vpn_icon_wireguard ""
+set -g @powerkit_plugin_vpn_detect_private_relay "true"
 ```
 
 ## Supported VPN Providers
@@ -164,12 +165,14 @@ Providers are checked in order of specificity (most specific first):
 
 ## Display Format
 
-| Condition | Output |
-|-----------|--------|
-| `show_name = true` | `Provider Name` (e.g., "Cloudflare WARP") |
-| `show_name = true`, truncated | `Truncated Name…` |
-| `show_name = false` | `VPN` |
-| Disconnected | (hidden) |
+| Format | Output | Description |
+|--------|--------|-------------|
+| `name` (default) | `Cloudflare WARP` | VPN connection name |
+| `ip` | `100.64.0.1` | VPN IP address (falls back to name if unavailable) |
+| `provider` | `tailscale` | Provider type |
+| Disconnected | (hidden) | Plugin is hidden when no VPN connected |
+
+If the output exceeds `max_length`, it will be truncated with `…`.
 
 ## Platform-Specific Behavior
 
@@ -288,10 +291,10 @@ If seeing "tun0" instead of provider name, it means the plugin couldn't detect a
 2. VPN client CLI isn't available
 3. VPN is using a generic interface
 
-To customize:
+The `format` option can be used to display different information:
 ```bash
-# Show generic "VPN" instead of interface name
-set -g @powerkit_plugin_vpn_show_name "false"
+# Show provider type instead of connection name
+set -g @powerkit_plugin_vpn_format "provider"
 ```
 
 ### Slow Performance
@@ -381,6 +384,6 @@ pgrep openfortivpn
 ## Related Plugins
 
 - [PluginWifi](PluginWifi) - WiFi SSID and signal strength
-- [PluginNetwork](PluginNetwork) - Network upload/download speed
+- [PluginNetspeed](PluginNetspeed) - Network upload/download speed
 - [PluginExternalip](PluginExternalip) - Public IP address
 - [PluginPing](PluginPing) - Network latency

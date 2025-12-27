@@ -1,13 +1,14 @@
 # Plugin: ssh
 
-Display SSH session indicator with optional user and hostname information.
+Display SSH connection indicator for both incoming and outgoing sessions.
 
 ## Screenshot
 
 ```
- user@server     # SSH session - green/ok
- SSH             # SSH session (minimal) - green/ok
-(hidden)          # Local session - not shown
+󰣀 user@server     # Incoming SSH session (you SSH'd into this machine)
+󰣀 admin@prod      # Outgoing SSH from tmux pane (you SSH'd from tmux)
+󰣀 SSH             # Indicator format (minimal)
+(hidden)           # Local session - not shown
 ```
 
 ## Requirements
@@ -15,8 +16,8 @@ Display SSH session indicator with optional user and hostname information.
 | Property | Value |
 |----------|-------|
 | **Platform** | macOS, Linux, FreeBSD |
-| **Dependencies** | None (uses environment variables) |
-| **Content Type** | static |
+| **Dependencies** | None (uses environment variables and process detection) |
+| **Content Type** | dynamic |
 | **Presence** | conditional |
 
 ## Quick Start
@@ -32,46 +33,72 @@ set -g @powerkit_plugins "ssh"
 # Enable plugin
 set -g @powerkit_plugins "ssh"
 
-# Display options
+# Display format: auto, host, user, indicator
+set -g @powerkit_plugin_ssh_format "auto"
+
+# Text for indicator format
+set -g @powerkit_plugin_ssh_text "SSH"
+
+# Detection mode: current (both), session (incoming only), pane (outgoing only)
+set -g @powerkit_plugin_ssh_detection_mode "current"
+
+# Show plugin even when not in SSH
+set -g @powerkit_plugin_ssh_show_when_local "false"
+
+# Legacy options (used when format=auto)
 set -g @powerkit_plugin_ssh_show_user "true"
 set -g @powerkit_plugin_ssh_show_host "true"
 
 # Icon
-set -g @powerkit_plugin_ssh_icon ""
+set -g @powerkit_plugin_ssh_icon "󰣀"
 
-# Cache duration (seconds) - long since SSH state rarely changes
-set -g @powerkit_plugin_ssh_cache_ttl "600"
+# Cache duration (seconds)
+set -g @powerkit_plugin_ssh_cache_ttl "5"
 ```
 
 ## Options Reference
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `@powerkit_plugin_ssh_show_user` | bool | `true` | Show username in SSH sessions |
-| `@powerkit_plugin_ssh_show_host` | bool | `true` | Show hostname in SSH sessions |
-| `@powerkit_plugin_ssh_icon` | icon | `` | SSH session icon |
-| `@powerkit_plugin_ssh_cache_ttl` | number | `600` | Cache duration in seconds (10 minutes) |
+| `@powerkit_plugin_ssh_format` | string | `auto` | Display format: `auto`, `host`, `user`, `indicator` |
+| `@powerkit_plugin_ssh_text` | string | `SSH` | Text to display when format is `indicator` |
+| `@powerkit_plugin_ssh_detection_mode` | string | `current` | Detection: `current` (both), `session` (incoming), `pane` (outgoing) |
+| `@powerkit_plugin_ssh_show_when_local` | bool | `false` | Show plugin even when not in SSH session |
+| `@powerkit_plugin_ssh_show_user` | bool | `true` | Show username (when format=auto) |
+| `@powerkit_plugin_ssh_show_host` | bool | `true` | Show hostname (when format=auto) |
+| `@powerkit_plugin_ssh_icon` | icon | `󰣀` | SSH session icon |
+| `@powerkit_plugin_ssh_cache_ttl` | number | `5` | Cache duration in seconds |
 | `@powerkit_plugin_ssh_show_only_on_threshold` | bool | `false` | Not applicable for this plugin |
 
 ## States
 
 | State | Condition | Visibility |
 |-------|-----------|------------|
-| `active` | Inside SSH session | Visible |
-| `inactive` | Local terminal session | Hidden |
+| `active` | In SSH session (incoming or outgoing) | Visible |
+| `active` | show_when_local=true and not in SSH | Visible (shows "local") |
+| `inactive` | Local terminal and show_when_local=false | Hidden |
 
 ## Health Levels
 
 | Level | Condition | Color |
 |-------|-----------|-------|
-| `ok` | Always (SSH sessions are normal) | Green |
+| `info` | Always (SSH sessions are informational) | Blue |
 
 ## Context Values
 
 | Context | Description |
 |---------|-------------|
-| `remote` | Inside SSH session |
-| `local` | Local terminal (not SSH) |
+| `incoming` | SSH session from remote to this host (you SSH'd into this machine) |
+| `outgoing` | SSH connection from this host to remote (SSH running in tmux pane) |
+| `local` | Not in SSH session |
+
+## Detection Modes
+
+| Mode | Description | Use Case |
+|------|-------------|----------|
+| `current` | Detects both incoming and outgoing SSH (default) | General use |
+| `session` | Only detects incoming SSH sessions | When you SSH into a server and start tmux |
+| `pane` | Only detects outgoing SSH in current pane | Monitor SSH connections made from within tmux |
 
 ## SSH Detection Methods
 
@@ -87,49 +114,48 @@ The plugin detects SSH sessions using multiple methods:
 
 ## Display Formats
 
-### Full Format (default)
+### Auto Format (default)
 
-Shows `user@hostname`:
+Shows `user@hostname` using legacy options:
 
 ```bash
+set -g @powerkit_plugin_ssh_format "auto"
 set -g @powerkit_plugin_ssh_show_user "true"
 set -g @powerkit_plugin_ssh_show_host "true"
 ```
 
-Output: ` user@server.example.com`
+Output: `󰣀 user@server.example.com`
 
 ### Host Only
 
-Shows hostname without username:
+Shows hostname only:
 
 ```bash
-set -g @powerkit_plugin_ssh_show_user "false"
-set -g @powerkit_plugin_ssh_show_host "true"
+set -g @powerkit_plugin_ssh_format "host"
 ```
 
-Output: ` server.example.com`
+Output: `󰣀 server.example.com`
 
 ### User Only
 
-Shows username without hostname:
+Shows username only:
 
 ```bash
-set -g @powerkit_plugin_ssh_show_user "true"
-set -g @powerkit_plugin_ssh_show_host "false"
+set -g @powerkit_plugin_ssh_format "user"
 ```
 
-Output: ` user`
+Output: `󰣀 user`
 
-### Icon Only
+### Indicator Only
 
-Shows only the SSH indicator:
+Shows custom text indicator:
 
 ```bash
-set -g @powerkit_plugin_ssh_show_user "false"
-set -g @powerkit_plugin_ssh_show_host "false"
+set -g @powerkit_plugin_ssh_format "indicator"
+set -g @powerkit_plugin_ssh_text "REMOTE"
 ```
 
-Output: ` SSH`
+Output: `󰣀 REMOTE`
 
 ## Examples
 
@@ -279,12 +305,24 @@ Host myserver
 
 ## SSH Sessions vs SSH Plugin
 
-**Important distinction:**
+The plugin can detect both scenarios depending on `detection_mode`:
+
+### detection_mode="session" (incoming only)
 
 - **tmux in SSH**: You SSH first, then start tmux → Plugin detects SSH ✓
 - **SSH from tmux**: You start tmux first, then SSH → Plugin won't detect ✗
 
-The plugin detects the environment tmux was started in, not SSH connections made within tmux.
+### detection_mode="pane" (outgoing only)
+
+- **tmux in SSH**: You SSH first, then start tmux → Plugin won't detect ✗
+- **SSH from tmux**: You start tmux first, then SSH → Plugin detects SSH ✓
+
+### detection_mode="current" (default - both)
+
+- **tmux in SSH**: You SSH first, then start tmux → Plugin detects SSH ✓
+- **SSH from tmux**: You start tmux first, then SSH → Plugin detects SSH ✓
+
+The default mode detects both incoming sessions (environment-based) and outgoing connections (pane process detection).
 
 ## Platform Support
 

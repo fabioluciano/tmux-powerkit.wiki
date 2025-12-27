@@ -15,9 +15,37 @@ Display microphone activity status with mute detection on macOS and Linux.
 | Property | Value |
 |----------|-------|
 | Platform | macOS, Linux |
-| Dependencies | macOS: `osascript` (built-in), Linux: `pactl` or `amixer` (optional) |
+| Dependencies | macOS: `powerkit-microphone` binary, Linux: `pactl` or `amixer` (optional) |
 | Content Type | dynamic |
 | Presence | conditional (hidden when inactive) |
+
+## macOS Native Binary
+
+This plugin uses a native macOS binary for efficient microphone status detection using CoreAudio APIs.
+
+| Property | Value |
+|----------|-------|
+| **Binary** | `bin/macos/powerkit-microphone` |
+| **Source** | `bin/macos/powerkit-microphone.m` |
+| **Frameworks** | Foundation, CoreAudio, AudioToolbox |
+
+### Compilation
+
+```bash
+cd bin/macos && make powerkit-microphone
+```
+
+### Fallback
+
+If the binary is not available, the plugin returns `inactive` state on macOS.
+
+### Binary Features
+
+The native binary provides:
+- Active microphone usage detection (`-a`)
+- Mute status detection (`-m`)
+- Input volume level (`-v`)
+- List all input devices (`-l`)
 
 ## Quick Start
 

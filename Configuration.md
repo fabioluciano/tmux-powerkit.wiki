@@ -1,138 +1,481 @@
 # Configuration
 
-Complete reference for all PowerKit configuration options.
+Complete reference for all PowerKit global configuration options.
 
-## Global Options
+## Table of Contents
 
-### Plugin Selection
+- [Plugin Selection](#plugin-selection)
+- [Theme Configuration](#theme-configuration)
+- [Status Bar](#status-bar)
+- [Separators](#separators)
+- [Session](#session)
+- [Window](#window)
+- [Pane](#pane)
+- [Clock](#clock)
+- [Keybindings](#keybindings)
+- [Cache Management](#cache-management)
+- [Advanced Options](#advanced-options)
+- [Environment Variables](#environment-variables)
+
+---
+
+## Plugin Selection
 
 ```bash
 # Comma-separated list of plugins to enable
-set -g @powerkit_plugins "battery,cpu,memory,datetime"
+set -g @powerkit_plugins "datetime,battery,cpu,memory,hostname,git"
 ```
 
-### Theme Configuration
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `@powerkit_plugins` | string | `"datetime,battery,cpu,memory,hostname,git"` | Comma-separated list of plugins to display |
+
+See [available plugins](Home#available-plugins) for the complete list.
+
+---
+
+## Theme Configuration
 
 ```bash
-set -g @powerkit_theme "tokyo-night"           # Theme name
-set -g @powerkit_theme_variant "night"         # Theme variant
-set -g @powerkit_transparent "false"           # Transparent backgrounds
+set -g @powerkit_theme "tokyo-night"
+set -g @powerkit_theme_variant "night"
+set -g @powerkit_transparent "false"
+set -g @powerkit_custom_theme_path ""
 ```
 
-### Separators
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `@powerkit_theme` | string | `"tokyo-night"` | Theme name |
+| `@powerkit_theme_variant` | string | `"night"` | Theme variant (depends on theme) |
+| `@powerkit_transparent` | bool | `"false"` | Use transparent backgrounds |
+| `@powerkit_custom_theme_path` | path | `""` | Path to custom theme file |
+
+### Available Themes
+
+| Theme | Variants |
+|-------|----------|
+| `tokyo-night` | `night`, `storm`, `day` |
+| `catppuccin` | `mocha`, `macchiato`, `frappe`, `latte` |
+| `rose-pine` | `main`, `moon`, `dawn` |
+| `dracula` | `dark` |
+| `nord` | `dark` |
+| `gruvbox` | `dark`, `light` |
+| `solarized` | `dark`, `light` |
+| `onedark` | `dark` |
+| `everforest` | `dark`, `light` |
+| `kanagawa` | `dragon`, `lotus` |
+| `github` | `dark`, `light` |
+| `pastel` | `dark`, `light` |
+| `kiribyte` | `dark`, `light` |
+
+See [Themes](Themes) for detailed theme documentation.
+
+---
+
+## Status Bar
 
 ```bash
-set -g @powerkit_separator_style "normal"      # normal, rounded, flame, pixel, honeycomb, none
-set -g @powerkit_edge_separator_style "same"   # same, or specific style
-set -g @powerkit_elements_spacing "false"      # false, true, both, windows, plugins
+set -g @powerkit_status_interval "5"
+set -g @powerkit_status_position "top"
+set -g @powerkit_status_justify "left"
+set -g @powerkit_status_left_length "100"
+set -g @powerkit_status_right_length "500"
+set -g @powerkit_bar_layout "single"
+set -g @powerkit_status_order "session,plugins"
 ```
 
-### Status Bar
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `@powerkit_status_interval` | number | `"5"` | Status bar refresh interval (seconds) |
+| `@powerkit_status_position` | enum | `"top"` | Status bar position: `top`, `bottom` |
+| `@powerkit_status_justify` | enum | `"left"` | Window list alignment: `left`, `centre`, `right` |
+| `@powerkit_status_left_length` | number | `"100"` | Maximum length of status-left |
+| `@powerkit_status_right_length` | number | `"500"` | Maximum length of status-right |
+| `@powerkit_bar_layout` | enum | `"single"` | Status bar layout: `single`, `double` |
+| `@powerkit_status_order` | string | `"session,plugins"` | Element order in status bar |
+
+### Bar Layout
+
+| Value | Description |
+|-------|-------------|
+| `single` | Traditional single status line with session, windows, and plugins |
+| `double` | Two status lines: Line 0 = Session + Windows, Line 1 = Plugins |
+
+### Status Order
+
+Controls the order of elements in the status bar:
+
+| Value | Description |
+|-------|-------------|
+| `session,plugins` | Session/windows on left, plugins on right (default) |
+| `plugins,session` | Plugins on left, session/windows on right |
+
+---
+
+## Separators
 
 ```bash
-set -g @powerkit_status_interval "5"           # Refresh interval in seconds
+set -g @powerkit_separator_style "normal"
+set -g @powerkit_edge_separator_style "rounded"
+set -g @powerkit_initial_separator_style ""
+set -g @powerkit_elements_spacing "false"
 ```
 
-### Keybindings
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `@powerkit_separator_style` | enum | `"normal"` | Main separator style |
+| `@powerkit_edge_separator_style` | enum | `"rounded"` | Edge/final separator style |
+| `@powerkit_initial_separator_style` | enum | `""` | Initial separator style (empty = use edge style) |
+| `@powerkit_elements_spacing` | enum | `"false"` | Add gaps between elements |
+
+### Separator Styles
+
+| Style | Right Glyph | Left Glyph | Description |
+|-------|-------------|------------|-------------|
+| `normal` | `` | `` | Solid powerline arrows |
+| `rounded` | `` | `` | Rounded powerline |
+| `flame` | `` | `` | Flame/fire style |
+| `pixel` | `` | `` | Pixelated blocks |
+| `honeycomb` | `` | `` | Hexagonal pattern |
+| `none` | (none) | (none) | No separators |
+
+### Elements Spacing
+
+| Value | Description |
+|-------|-------------|
+| `"false"` | No spacing (connected segments) |
+| `"true"` | Spacing everywhere |
+| `"both"` | Same as `true` |
+| `"windows"` | Spacing only between windows |
+| `"plugins"` | Spacing only between plugins |
+
+---
+
+## Session
 
 ```bash
-set -g @powerkit_options_key "C-e"             # Options viewer
-set -g @powerkit_keybindings_key "C-y"         # Keybindings viewer
-set -g @powerkit_theme_selector_key "C-r"      # Theme selector
-set -g @powerkit_cache_clear_key "C-d"         # Clear cache
+set -g @powerkit_session_icon "auto"
+set -g @powerkit_session_prefix_icon ""
+set -g @powerkit_session_copy_icon ""
+set -g @powerkit_session_command_icon ""
+set -g @powerkit_session_search_icon ""
+set -g @powerkit_session_normal_color "session-bg"
+set -g @powerkit_session_prefix_color "session-prefix-bg"
+set -g @powerkit_session_copy_mode_color "session-copy-bg"
 ```
 
-### Conflict Resolution
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `@powerkit_session_icon` | string | `"auto"` | Session icon (`auto` = OS icon) |
+| `@powerkit_session_prefix_icon` | icon | `` | Icon when prefix is pressed |
+| `@powerkit_session_copy_icon` | icon | `` | Icon in copy mode |
+| `@powerkit_session_command_icon` | icon | `` | Icon in command prompt mode |
+| `@powerkit_session_search_icon` | icon | `` | Icon in search mode |
+| `@powerkit_session_normal_color` | color | `"session-bg"` | Normal state background |
+| `@powerkit_session_prefix_color` | color | `"session-prefix-bg"` | Prefix mode background |
+| `@powerkit_session_copy_mode_color` | color | `"session-copy-bg"` | Copy mode background |
+
+See [Session Contract](ContractSession) for more details.
+
+---
+
+## Window
+
+### Window Icons
 
 ```bash
-# Action when keybinding conflicts with existing bindings
-# warn: Show notification but still bind
-# skip: Don't bind if conflict exists
-# force: Override existing binding
+set -g @powerkit_active_window_icon ""
+set -g @powerkit_inactive_window_icon ""
+set -g @powerkit_zoomed_window_icon "󰊓"
+set -g @powerkit_pane_synchronized_icon "✵"
+set -g @powerkit_window_default_icon ""
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `@powerkit_active_window_icon` | icon | `` | Active window icon |
+| `@powerkit_inactive_window_icon` | icon | `` | Inactive window icon |
+| `@powerkit_zoomed_window_icon` | icon | `󰊓` | Zoomed pane indicator |
+| `@powerkit_pane_synchronized_icon` | icon | `✵` | Synchronized panes indicator |
+| `@powerkit_window_default_icon` | icon | `` | Default icon when no command match |
+
+### Window Title
+
+```bash
+set -g @powerkit_active_window_title "#W"
+set -g @powerkit_inactive_window_title "#W"
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `@powerkit_active_window_title` | string | `"#W"` | Active window title format |
+| `@powerkit_inactive_window_title` | string | `"#W"` | Inactive window title format |
+
+Title format supports tmux variables like `#W` (window name), `#I` (index), `#F` (flags).
+
+### Window Index Icons
+
+```bash
+set -g @powerkit_window_index_icons "false"
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `@powerkit_window_index_icons` | bool | `"false"` | Use numeric icons instead of numbers |
+
+When enabled, window indices 1-10 display as icons:
+
+| Index | Icon | Index | Icon |
+|-------|------|-------|------|
+| 1 | 󰎤 | 6 | 󰎳 |
+| 2 | 󰎧 | 7 | 󰎶 |
+| 3 | 󰎪 | 8 | 󰎹 |
+| 4 | 󰎭 | 9 | 󰎼 |
+| 5 | 󰎱 | 10 | 󰽽 |
+
+For indices > 10, the numeric value is displayed.
+
+See [Window Contract](ContractWindow) for more details.
+
+---
+
+## Pane
+
+```bash
+set -g @powerkit_pane_border_lines "single"
+set -g @powerkit_active_pane_border_color "pane-border-active"
+set -g @powerkit_inactive_pane_border_color "pane-border-inactive"
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `@powerkit_pane_border_lines` | enum | `"single"` | Border style: `single`, `double`, `heavy`, `simple`, `number` |
+| `@powerkit_active_pane_border_color` | color | `"pane-border-active"` | Active pane border color |
+| `@powerkit_inactive_pane_border_color` | color | `"pane-border-inactive"` | Inactive pane border color |
+
+---
+
+## Clock
+
+```bash
+set -g @powerkit_clock_style "24"
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `@powerkit_clock_style` | enum | `"24"` | Clock format: `12` or `24` |
+
+---
+
+## Keybindings
+
+### Helper Keybindings
+
+```bash
+set -g @powerkit_show_options_key "C-e"
+set -g @powerkit_show_options_width "80%"
+set -g @powerkit_show_options_height "80%"
+
+set -g @powerkit_show_keybindings_key "C-y"
+set -g @powerkit_show_keybindings_width "80%"
+set -g @powerkit_show_keybindings_height "80%"
+
+set -g @powerkit_theme_selector_key "C-r"
+
+set -g @powerkit_cache_clear_key "M-x"
+
+set -g @powerkit_log_viewer_key "M-l"
+set -g @powerkit_log_viewer_width "90%"
+set -g @powerkit_log_viewer_height "80%"
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `@powerkit_show_options_key` | key | `"C-e"` | Options viewer (prefix + key) |
+| `@powerkit_show_options_width` | string | `"80%"` | Options popup width |
+| `@powerkit_show_options_height` | string | `"80%"` | Options popup height |
+| `@powerkit_show_keybindings_key` | key | `"C-y"` | Keybindings viewer (prefix + key) |
+| `@powerkit_show_keybindings_width` | string | `"80%"` | Keybindings popup width |
+| `@powerkit_show_keybindings_height` | string | `"80%"` | Keybindings popup height |
+| `@powerkit_theme_selector_key` | key | `"C-r"` | Theme selector (prefix + key) |
+| `@powerkit_cache_clear_key` | key | `"M-x"` | Clear cache (prefix + key) |
+| `@powerkit_log_viewer_key` | key | `"M-l"` | Log viewer (prefix + key) |
+| `@powerkit_log_viewer_width` | string | `"90%"` | Log viewer popup width |
+| `@powerkit_log_viewer_height` | string | `"80%"` | Log viewer popup height |
+
+### Key Notation
+
+| Notation | Meaning |
+|----------|---------|
+| `C-x` | Ctrl + x |
+| `M-x` | Alt/Meta + x |
+| `S-x` | Shift + x |
+
+### Conflict Handling
+
+```bash
 set -g @powerkit_keybinding_conflict_action "warn"
 ```
 
-### Debugging
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `@powerkit_keybinding_conflict_action` | enum | `"warn"` | Action when keybinding conflicts |
+
+| Value | Behavior |
+|-------|----------|
+| `warn` | Show notification, still bind |
+| `skip` | Don't bind if conflict exists |
+| `ignore` | Don't check for conflicts |
+
+See [Keybindings](Keybindings) for complete keybinding reference.
+
+---
+
+## Cache Management
+
+PowerKit caches plugin data to improve performance.
+
+### Clear Cache
 
 ```bash
-set -g @powerkit_debug "false"                 # Enable debug logging
+# Via keybinding (default: prefix + Alt+x)
+prefix + M-x
+
+# Or manually via shell
+rm -rf ~/.cache/tmux-powerkit/
 ```
 
-## Plugin Options
+### Cache TTL
 
-Each plugin supports these common options:
+Each plugin can configure its cache duration:
 
 ```bash
-set -g @powerkit_plugin_<name>_icon ""         # Plugin icon
-set -g @powerkit_plugin_<name>_cache_ttl "60"  # Cache duration in seconds
-set -g @powerkit_plugin_<name>_show_only_on_threshold "false"  # Only show when threshold exceeded
+set -g @powerkit_plugin_<name>_cache_ttl "60"  # seconds
 ```
 
-### Threshold-Based Plugins
+Common TTL values:
+- Short: `60` (1 minute) - fast-changing data
+- Medium: `300` (5 minutes) - moderate updates
+- Long: `3600` (1 hour) - slow-changing data
+- Day: `86400` (24 hours) - rarely changing data
 
-Plugins like `battery`, `cpu`, `memory`, `disk` support thresholds:
+---
+
+## Advanced Options
+
+These options are for advanced users and debugging.
 
 ```bash
-set -g @powerkit_plugin_cpu_warning_threshold "70"
-set -g @powerkit_plugin_cpu_critical_threshold "90"
+set -g @powerkit_debug "false"
+set -g @powerkit_ui_backend "auto"
+set -g @powerkit_segment_template ""
 ```
 
-### API-Based Plugins
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `@powerkit_debug` | bool | `"false"` | Enable debug logging to `~/.cache/tmux-powerkit/powerkit.log` |
+| `@powerkit_ui_backend` | enum | `"auto"` | Force UI backend: `auto`, `gum`, `fzf`, `basic` |
+| `@powerkit_segment_template` | string | `""` | Override global segment template |
 
-Plugins that call external APIs support timeouts:
+### UI Backend
+
+PowerKit auto-detects available UI tools for interactive helpers:
+
+| Value | Description |
+|-------|-------------|
+| `auto` | Auto-detect: gum → fzf → basic (default) |
+| `gum` | Force [gum](https://github.com/charmbracelet/gum) |
+| `fzf` | Force [fzf](https://github.com/junegunn/fzf) |
+| `basic` | Use basic shell prompts (no dependencies) |
+
+### Segment Template
+
+Custom template for plugin segments. Variables available:
+
+| Variable | Description |
+|----------|-------------|
+| `{icon}` | Plugin icon |
+| `{content}` | Plugin text content |
+| `{sep_left}` | Left separator |
+| `{sep_right}` | Right separator |
+
+Per-plugin templates: `@powerkit_plugin_<name>_template`
+
+---
+
+## Environment Variables
 
 ```bash
-set -g @powerkit_plugin_weather_timeout "5"    # Request timeout in seconds
-set -g @powerkit_plugin_weather_cache_ttl "3600"
+export POWERKIT_DEBUG=true              # Enable debug logging
+export POWERKIT_ROOT=/path/to/powerkit  # Override installation path
 ```
 
-## Option Types
+| Variable | Description |
+|----------|-------------|
+| `POWERKIT_DEBUG` | Enable verbose debug logging |
+| `POWERKIT_ROOT` | Override PowerKit installation directory |
+
+---
+
+## Option Types Reference
 
 | Type | Description | Example |
 |------|-------------|---------|
 | `string` | Text value | `"value"` |
 | `number` | Numeric value | `"30"` |
 | `bool` | Boolean | `"true"` or `"false"` |
-| `color` | Hex color | `"#ff0000"` |
-| `icon` | Icon character | `""` |
+| `color` | Color name or hex | `"primary"` or `"#ff0000"` |
+| `icon` | Nerd Font icon | `""` |
 | `key` | Keybinding | `"C-e"` |
-| `path` | File path | `"/path/to/file"` |
+| `path` | File system path | `"/path/to/file"` |
 | `enum` | Predefined values | `"warn"` |
 
-## Environment Variables
+---
+
+## Complete Example
 
 ```bash
-export POWERKIT_DEBUG=true                     # Enable debug mode
-export POWERKIT_ROOT=/path/to/powerkit         # Override installation path
+# ~/.tmux.conf
+
+# Theme
+set -g @powerkit_theme "catppuccin"
+set -g @powerkit_theme_variant "mocha"
+set -g @powerkit_transparent "false"
+
+# Plugins
+set -g @powerkit_plugins "git,kubernetes,cpu,memory,datetime"
+
+# Separators
+set -g @powerkit_separator_style "rounded"
+set -g @powerkit_edge_separator_style "rounded"
+set -g @powerkit_elements_spacing "false"
+
+# Status bar
+set -g @powerkit_status_interval "5"
+set -g @powerkit_status_position "top"
+set -g @powerkit_bar_layout "single"
+
+# Window index icons
+set -g @powerkit_window_index_icons "true"
+
+# Session icons
+set -g @powerkit_session_icon "auto"
+
+# Keybindings
+set -g @powerkit_show_options_key "C-e"
+set -g @powerkit_theme_selector_key "C-r"
+set -g @powerkit_keybinding_conflict_action "warn"
+
+# Initialize PowerKit (keep this at the end)
+run-shell ~/.tmux/plugins/tmux-powerkit/tmux-powerkit.tmux
 ```
 
-## Cache Management
-
-PowerKit caches plugin data to improve performance:
-
-```bash
-# Clear all cache
-prefix + C-d
-
-# Or manually
-rm -rf ~/.cache/tmux-powerkit/
-```
-
-## Segment Templates
-
-Customize how segments are rendered:
-
-```bash
-set -g @powerkit_segment_template "{sep_left}{icon_section}{content_section}{sep_right}"
-```
-
-Template variables:
-- `{sep_left}`, `{sep_right}` - Separators
-- `{icon}`, `{content}` - Icon and text
-- `{icon_section}`, `{content_section}` - Complete sections with colors
+---
 
 ## Related
 
-- [Quick Start](Quick-Start) - Basic setup
+- [Quick Start](Quick-Start) - Basic setup guide
 - [Themes](Themes) - Theme configuration
-- [Keybindings](Keybindings) - Keybinding configuration
+- [Keybindings](Keybindings) - Keybinding reference
+- [Helpers](Helpers) - Helper utilities
+- [Architecture](Architecture) - System architecture

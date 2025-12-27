@@ -58,7 +58,7 @@ set -g @powerkit_plugin_crypto_cache_ttl "300"
 | `@powerkit_plugin_crypto_coins` | string | `BTC,ETH` | Crypto symbols (comma-separated) |
 | `@powerkit_plugin_crypto_currency` | string | `USD` | Fiat currency for prices |
 | `@powerkit_plugin_crypto_format` | string | `full` | Price format: `full` or `short` |
-| `@powerkit_plugin_crypto_show_change` | bool | `false` | Show 24h price change percentage |
+| `@powerkit_plugin_crypto_show_change` | bool | `true` | Show 24h price change percentage |
 | `@powerkit_plugin_crypto_separator` | string | ` \| ` | Separator between coin prices |
 | `@powerkit_plugin_crypto_icon` | icon | `󰠓` | Plugin icon |
 | `@powerkit_plugin_crypto_cache_ttl` | number | `300` | Cache duration in seconds |

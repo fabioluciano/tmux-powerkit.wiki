@@ -64,8 +64,8 @@ set -g @powerkit_plugin_cloud_icon_gcp "󱇶"
 set -g @powerkit_plugin_cloud_icon_azure "󰠅"
 set -g @powerkit_plugin_cloud_icon_multi "󰅟"
 
-# Cache duration
-set -g @powerkit_plugin_cloud_cache_ttl "60"
+# Cache duration (5 minutes)
+set -g @powerkit_plugin_cloud_cache_ttl "300"
 ```
 
 ## Options Reference
@@ -80,7 +80,7 @@ set -g @powerkit_plugin_cloud_cache_ttl "60"
 | `@powerkit_plugin_cloud_icon_gcp` | icon | `󱇶` | GCP icon |
 | `@powerkit_plugin_cloud_icon_azure` | icon | `󰠅` | Azure icon |
 | `@powerkit_plugin_cloud_icon_multi` | icon | `󰅟` | Multi-provider icon |
-| `@powerkit_plugin_cloud_cache_ttl` | number | `60` | Cache duration in seconds |
+| `@powerkit_plugin_cloud_cache_ttl` | number | `300` | Cache duration in seconds (5 minutes) |
 | `@powerkit_plugin_cloud_show_only_on_threshold` | bool | `false` | Only show when threshold exceeded |
 
 ## Provider Detection
@@ -130,7 +130,7 @@ Session validation:
 
 | Level | Condition |
 |-------|-----------|
-| `ok` | Session is active and valid |
+| `good` | Session is active and valid |
 | `warning` | Session expired or not authenticated |
 
 ## Context Values

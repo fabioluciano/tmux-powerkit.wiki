@@ -37,8 +37,8 @@ set -g @powerkit_plugins "uptime"
 # Icons
 set -g @powerkit_plugin_uptime_icon ""
 
-# Cache
-set -g @powerkit_plugin_uptime_cache_ttl "60"
+# Cache (uptime changes slowly, default is 5 minutes)
+set -g @powerkit_plugin_uptime_cache_ttl "300"
 ```
 
 ## Options Reference
@@ -46,7 +46,7 @@ set -g @powerkit_plugin_uptime_cache_ttl "60"
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `@powerkit_plugin_uptime_icon` | icon | `` | Uptime icon |
-| `@powerkit_plugin_uptime_cache_ttl` | number | `60` | Cache duration in seconds |
+| `@powerkit_plugin_uptime_cache_ttl` | number | `300` | Cache duration in seconds (default: 5 minutes) |
 
 ## States
 

@@ -301,7 +301,7 @@ set -g @powerkit_plugin_ping_warning_threshold "50"
 Combined with other network plugins:
 
 ```bash
-set -g @powerkit_plugins "network,ping,wifi"
+set -g @powerkit_plugins "netspeed,ping,wifi"
 set -g @powerkit_plugin_ping_host "8.8.8.8"
 ```
 
@@ -317,7 +317,7 @@ set -g @powerkit_plugin_ping_cache_ttl "15"
 
 ## Related Plugins
 
-- [PluginNetwork](PluginNetwork) - Network traffic monitoring
+- [PluginNetspeed](PluginNetspeed) - Network traffic monitoring
 - [PluginWifi](PluginWifi) - WiFi signal strength
 - [PluginVpn](PluginVpn) - VPN connection status
 - [PluginExternalip](PluginExternalip) - Public IP address

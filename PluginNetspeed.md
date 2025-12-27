@@ -1,6 +1,8 @@
-# Plugin: network
+# Plugin: netspeed
 
 Display real-time network traffic with upload and download speeds.
+
+> **Note:** This plugin was renamed from `network` to `netspeed` to better reflect its purpose (speed monitoring) and avoid confusion with other network-related plugins.
 
 ## Screenshot
 
@@ -39,45 +41,43 @@ sudo pacman -S ifstat
 
 ```bash
 # Enable plugin
-set -g @powerkit_plugins "network"
+set -g @powerkit_plugins "netspeed"
 ```
 
 ## Configuration Example
 
 ```bash
 # Enable plugin
-set -g @powerkit_plugins "network"
+set -g @powerkit_plugins "netspeed"
 
 # Network interface (auto-detect if not set)
-set -g @powerkit_plugin_network_interface "auto"
+set -g @powerkit_plugin_netspeed_interface "auto"
 
-# Display options
-set -g @powerkit_plugin_network_show_upload "true"
-set -g @powerkit_plugin_network_show_download "true"
-set -g @powerkit_plugin_network_separator " "
+# Display mode: both, upload, download
+set -g @powerkit_plugin_netspeed_display "both"
+set -g @powerkit_plugin_netspeed_separator " | "
 
 # Icons
-set -g @powerkit_plugin_network_icon "󰛳"
-set -g @powerkit_plugin_network_icon_upload "󰕒"
-set -g @powerkit_plugin_network_icon_download "󰇚"
+set -g @powerkit_plugin_netspeed_icon "󰈀"
+set -g @powerkit_plugin_netspeed_icon_upload "󰕒"
+set -g @powerkit_plugin_netspeed_icon_download "󰇚"
 
 # Cache duration (seconds)
-set -g @powerkit_plugin_network_cache_ttl "2"
+set -g @powerkit_plugin_netspeed_cache_ttl "2"
 ```
 
 ## Options Reference
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `@powerkit_plugin_network_interface` | string | `auto` | Network interface to monitor (auto-detects active interface) |
-| `@powerkit_plugin_network_show_upload` | bool | `true` | Show upload speed |
-| `@powerkit_plugin_network_show_download` | bool | `true` | Show download speed |
-| `@powerkit_plugin_network_separator` | string | ` ` | Separator between upload and download |
-| `@powerkit_plugin_network_icon` | icon | `󰛳` | Main network icon |
-| `@powerkit_plugin_network_icon_upload` | icon | `󰕒` | Upload icon (not used in render) |
-| `@powerkit_plugin_network_icon_download` | icon | `󰇚` | Download icon (not used in render) |
-| `@powerkit_plugin_network_cache_ttl` | number | `2` | Cache duration in seconds |
-| `@powerkit_plugin_network_show_only_on_threshold` | bool | `false` | Only show when traffic detected |
+| `@powerkit_plugin_netspeed_interface` | string | `auto` | Network interface to monitor (auto-detects active interface) |
+| `@powerkit_plugin_netspeed_display` | enum | `both` | What to display: `both`, `upload`, `download` |
+| `@powerkit_plugin_netspeed_separator` | string | ` \| ` | Separator between upload and download speeds |
+| `@powerkit_plugin_netspeed_icon` | icon | `󰈀` | Main plugin icon |
+| `@powerkit_plugin_netspeed_icon_upload` | icon | `󰕒` | Upload speed icon (shown before upload value) |
+| `@powerkit_plugin_netspeed_icon_download` | icon | `󰇚` | Download speed icon (shown before download value) |
+| `@powerkit_plugin_netspeed_cache_ttl` | number | `2` | Cache duration in seconds |
+| `@powerkit_plugin_netspeed_show_only_on_threshold` | bool | `false` | Only show when traffic detected |
 
 ## States
 
@@ -123,9 +123,9 @@ Automatically detects the active network interface:
 Specify interface explicitly:
 
 ```bash
-set -g @powerkit_plugin_network_interface "en0"     # macOS WiFi
-set -g @powerkit_plugin_network_interface "eth0"    # Linux Ethernet
-set -g @powerkit_plugin_network_interface "wlan0"   # Linux WiFi
+set -g @powerkit_plugin_netspeed_interface "en0"     # macOS WiFi
+set -g @powerkit_plugin_netspeed_interface "eth0"    # Linux Ethernet
+set -g @powerkit_plugin_netspeed_interface "wlan0"   # Linux WiFi
 ```
 
 ## Detection Methods
@@ -143,37 +143,35 @@ The plugin tries multiple methods in order of preference:
 ### Minimal Configuration
 
 ```bash
-set -g @powerkit_plugins "network"
+set -g @powerkit_plugins "netspeed"
 ```
 
 ### Show Only Download Speed
 
 ```bash
-set -g @powerkit_plugins "network"
-set -g @powerkit_plugin_network_show_upload "false"
-set -g @powerkit_plugin_network_show_download "true"
+set -g @powerkit_plugins "netspeed"
+set -g @powerkit_plugin_netspeed_display "download"
 ```
 
 ### Show Only Upload Speed
 
 ```bash
-set -g @powerkit_plugins "network"
-set -g @powerkit_plugin_network_show_upload "true"
-set -g @powerkit_plugin_network_show_download "false"
+set -g @powerkit_plugins "netspeed"
+set -g @powerkit_plugin_netspeed_display "upload"
 ```
 
 ### Monitor Specific Interface
 
 ```bash
-set -g @powerkit_plugins "network"
-set -g @powerkit_plugin_network_interface "eth0"
+set -g @powerkit_plugins "netspeed"
+set -g @powerkit_plugin_netspeed_interface "eth0"
 ```
 
 ### Custom Separator
 
 ```bash
-set -g @powerkit_plugins "network"
-set -g @powerkit_plugin_network_separator " | "
+set -g @powerkit_plugins "netspeed"
+set -g @powerkit_plugin_netspeed_separator " | "
 ```
 
 Output: ` ↓125K | ↑45K`
@@ -181,8 +179,8 @@ Output: ` ↓125K | ↑45K`
 ### Show Only When Active
 
 ```bash
-set -g @powerkit_plugins "network"
-set -g @powerkit_plugin_network_show_only_on_threshold "true"
+set -g @powerkit_plugins "netspeed"
+set -g @powerkit_plugin_netspeed_show_only_on_threshold "true"
 ```
 
 ## Common Interface Names
@@ -241,7 +239,7 @@ ip link show  # Linux
 ifconfig      # macOS
 
 # Set it manually
-set -g @powerkit_plugin_network_interface "YOUR_INTERFACE"
+set -g @powerkit_plugin_netspeed_interface "YOUR_INTERFACE"
 ```
 
 ### Zero Traffic Always

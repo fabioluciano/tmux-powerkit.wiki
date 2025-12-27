@@ -98,9 +98,9 @@ set -g @powerkit_plugin_pomodoro_cache_ttl "1"
 
 | Level | Condition |
 |-------|-----------|
-| `ok` | Work session with >5 minutes remaining |
-| `warning` | Work session with <5 minutes remaining |
-| `info` | Break session active |
+| `info` | Work session with >5 minutes remaining |
+| `warning` | Work session with <5 minutes remaining or break session active |
+| `ok` | Timer is stopped |
 
 ## Context Values
 

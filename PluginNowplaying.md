@@ -5,9 +5,9 @@ Display currently playing music track from various media players with customizab
 ## Screenshot
 
 ```
-  Drake - God's Plan         # Playing
-  Beethoven - Symphony No. 9  # Playing (classical)
-  Taylor Swift - Anti...      # Truncated title
+󰎈 Drake - God's Plan         # Playing
+󰏤 Beethoven - Symphony No. 9  # Paused
+󰎈 Taylor Swift - Anti...      # Truncated title
 ```
 
 ## Requirements
@@ -15,16 +15,43 @@ Display currently playing music track from various media players with customizab
 | Property | Value |
 |----------|-------|
 | **Platform** | macOS, Linux |
-| **Dependencies** | `osascript` (macOS) or `nowplaying-cli` (macOS), `playerctl` (Linux) |
+| **Dependencies** | `powerkit-nowplaying` binary (macOS), `playerctl` (Linux) |
 | **Content Type** | dynamic |
 | **Presence** | conditional |
+
+## macOS Native Binary
+
+This plugin uses a native macOS binary for efficient now playing detection using ScriptingBridge.
+
+| Property | Value |
+|----------|-------|
+| **Binary** | `bin/macos/powerkit-nowplaying` |
+| **Source** | `bin/macos/powerkit-nowplaying.m` |
+| **Frameworks** | Foundation, ScriptingBridge |
+
+### Compilation
+
+```bash
+cd bin/macos && make powerkit-nowplaying
+```
+
+### Binary Features
+
+The native binary provides:
+- Direct access to Spotify and Music apps via ScriptingBridge
+- Faster and more reliable than osascript
+- Returns: state, artist, title, album, and app name
+- Automatic player icon detection
+
+### Fallback
+
+If the binary is not available, the plugin returns `inactive` state on macOS.
 
 ## Installation
 
 ```bash
-# macOS - osascript is built-in (supports Music and Spotify only)
-# For broader app support, install nowplaying-cli:
-brew install nowplaying-cli
+# macOS - compile the binary
+cd bin/macos && make powerkit-nowplaying
 
 # Linux (Debian/Ubuntu)
 sudo apt install playerctl
@@ -39,17 +66,15 @@ sudo dnf install playerctl
 ## Quick Start
 
 ```bash
-# Enable plugin
 set -g @powerkit_plugins "nowplaying"
 ```
 
 ## Configuration Example
 
 ```bash
-# Enable plugin
 set -g @powerkit_plugins "nowplaying"
 
-# Format string (%artist%, %title%, %album%)
+# Format string (%artist%, %title%, %album%, %app%)
 set -g @powerkit_plugin_nowplaying_format "%artist% - %title%"
 
 # Maximum display length
@@ -59,21 +84,18 @@ set -g @powerkit_plugin_nowplaying_truncate_suffix "..."
 # Text when not playing (empty = hide plugin)
 set -g @powerkit_plugin_nowplaying_not_playing ""
 
-# Backend selection
-set -g @powerkit_plugin_nowplaying_backend "auto"  # auto, nowplaying-cli, osascript, playerctl
-
-# Ignore specific players (Linux only, comma-separated)
+# Ignore specific players (comma-separated)
 set -g @powerkit_plugin_nowplaying_ignore_players "chromium,firefox"
 
+# Show info health when paused (blue color)
+set -g @powerkit_plugin_nowplaying_info_when_paused "false"
+
 # Icons
-set -g @powerkit_plugin_nowplaying_icon ""       # Playing icon
-set -g @powerkit_plugin_nowplaying_icon_paused ""  # Paused icon
+set -g @powerkit_plugin_nowplaying_icon "󰎈"       # Playing icon
+set -g @powerkit_plugin_nowplaying_icon_paused "󰏤"  # Paused icon
 
 # Cache duration (seconds)
 set -g @powerkit_plugin_nowplaying_cache_ttl "5"
-
-# Show only on threshold (not applicable for nowplaying)
-set -g @powerkit_plugin_nowplaying_show_only_on_threshold "false"
 ```
 
 ## Options Reference
@@ -84,25 +106,25 @@ set -g @powerkit_plugin_nowplaying_show_only_on_threshold "false"
 | `@powerkit_plugin_nowplaying_max_length` | number | `40` | Maximum display length (truncates if exceeded) |
 | `@powerkit_plugin_nowplaying_truncate_suffix` | string | `...` | Suffix for truncated text |
 | `@powerkit_plugin_nowplaying_not_playing` | string | `` | Text when not playing (empty = hide plugin) |
-| `@powerkit_plugin_nowplaying_backend` | string | `auto` | Backend: `auto`, `nowplaying-cli`, `osascript`, `playerctl` |
-| `@powerkit_plugin_nowplaying_ignore_players` | string | `` | Comma-separated player names to ignore (Linux only) |
-| `@powerkit_plugin_nowplaying_icon` | icon | `` | Icon when music is playing |
-| `@powerkit_plugin_nowplaying_icon_paused` | icon | `` | Icon when music is paused |
+| `@powerkit_plugin_nowplaying_ignore_players` | string | `` | Comma-separated player names to ignore |
+| `@powerkit_plugin_nowplaying_info_when_paused` | bool | `false` | Use info health (blue) when paused |
+| `@powerkit_plugin_nowplaying_icon` | icon | `󰎈` | Icon when music is playing |
+| `@powerkit_plugin_nowplaying_icon_paused` | icon | `󰏤` | Icon when music is paused |
 | `@powerkit_plugin_nowplaying_cache_ttl` | number | `5` | Cache duration in seconds |
-| `@powerkit_plugin_nowplaying_show_only_on_threshold` | bool | `false` | Only show when warning or critical threshold exceeded |
 
 ## States
 
 | State | Condition | Visibility |
 |-------|-----------|------------|
-| `active` | Music is playing | Visible |
-| `inactive` | No music playing or paused | Hidden (unless `not_playing` is set) |
+| `active` | Music is playing or paused | Visible |
+| `inactive` | No music playing | Hidden (unless `not_playing` is set) |
 
 ## Health Levels
 
 | Level | Condition | Color |
 |-------|-----------|-------|
-| `ok` | Always | Green |
+| `ok` | Playing or paused (default) | Green |
+| `info` | Paused with `info_when_paused=true` | Blue |
 
 ## Context Values
 
@@ -121,6 +143,7 @@ The `format` option supports these placeholders:
 | `%artist%` | Artist name | `Drake` |
 | `%title%` | Track title | `God's Plan` |
 | `%album%` | Album name | `Scorpion` |
+| `%app%` | Player app name | `spotify` |
 
 ### Format Examples
 
@@ -129,40 +152,27 @@ The `format` option supports these placeholders:
 | `%artist% - %title%` | `Drake - God's Plan` |
 | `%title%` | `God's Plan` |
 | `%title% (%artist%)` | `God's Plan (Drake)` |
-| `🎵 %title%` | `🎵 God's Plan` |
 | `%artist% / %title% / %album%` | `Drake / God's Plan / Scorpion` |
+| `%title% [%app%]` | `God's Plan [spotify]` |
 
-## Backend Selection
+## Player Icons
 
-### macOS
+The plugin automatically detects the player app and displays app-specific icons:
 
-| Backend | Apps Supported | Installation | Notes |
-|---------|---------------|--------------|-------|
-| `nowplaying-cli` | **ALL** (Music, Spotify, Safari, Chrome, VLC, etc.) | `brew install nowplaying-cli` | **Recommended** - works with any app using macOS Now Playing API |
-| `osascript` | Music, Spotify only | Built-in | Faster but limited app support |
-| `auto` | Tries `nowplaying-cli` first, falls back to `osascript` | - | Default |
-
-### Linux
-
-| Backend | Notes |
-|---------|-------|
-| `playerctl` | Supports all MPRIS2-compatible players |
-| `auto` | Uses `playerctl` |
+| Player | Icon |
+|--------|------|
+| Spotify |  |
+| Apple Music | 󰎈 |
+| YouTube |  |
+| VLC |  |
+| Firefox |  |
+| Chrome |  |
+| Safari |  |
+| Other | Default icon |
 
 ## Supported Applications
 
-### macOS (with nowplaying-cli)
-
-- Apple Music
-- Spotify
-- Safari (web players)
-- Google Chrome/Chromium (web players)
-- Firefox (web players)
-- VLC
-- QuickTime
-- Any app using macOS Now Playing API
-
-### macOS (with osascript)
+### macOS (with powerkit-nowplaying binary)
 
 - Apple Music
 - Spotify
@@ -216,25 +226,25 @@ set -g @powerkit_plugins "nowplaying"
 set -g @powerkit_plugin_nowplaying_not_playing "♪ No music"
 ```
 
-### Force Specific Backend (macOS)
-
-```bash
-set -g @powerkit_plugins "nowplaying"
-set -g @powerkit_plugin_nowplaying_backend "nowplaying-cli"
-```
-
-### Ignore Browsers (Linux)
+### Ignore Browsers
 
 ```bash
 set -g @powerkit_plugins "nowplaying"
 set -g @powerkit_plugin_nowplaying_ignore_players "chromium,firefox"
 ```
 
+### Blue Color When Paused
+
+```bash
+set -g @powerkit_plugins "nowplaying"
+set -g @powerkit_plugin_nowplaying_info_when_paused "true"
+```
+
 ## Truncation Behavior
 
 When track info exceeds `max_length`:
 
-1. Full text is truncated to `max_length - suffix_length`
+1. Full text is truncated at word boundaries
 2. Truncation suffix is appended
 3. Leading/trailing separators are cleaned up
 
@@ -243,31 +253,25 @@ Example with `max_length="20"` and `format="%artist% - %title%"`:
 | Original | Truncated |
 |----------|-----------|
 | `The Beatles - Hey Jude` | `The Beatles - He...` |
-| `Drake - God's Plan` | `Drake - God's Pl...` |
+| `Drake - God's Plan` | `Drake - God's...` |
 
 ## Troubleshooting
 
 ### Plugin Not Showing (macOS)
 
-1. Check if music is playing:
+1. Check if binary exists:
    ```bash
-   osascript -e 'tell application "Music" to player state'
-   # or
-   nowplaying-cli get playbackRate
+   ls -la ~/.tmux/plugins/tmux-powerkit/bin/macos/powerkit-nowplaying
    ```
 
-2. Verify backend is working:
+2. Compile if missing:
    ```bash
-   # For osascript
-   osascript -e 'tell application "Spotify" to name of current track'
-
-   # For nowplaying-cli
-   nowplaying-cli get title
+   cd ~/.tmux/plugins/tmux-powerkit/bin/macos && make powerkit-nowplaying
    ```
 
-3. Install nowplaying-cli for broader app support:
+3. Test the binary:
    ```bash
-   brew install nowplaying-cli
+   ~/.tmux/plugins/tmux-powerkit/bin/macos/powerkit-nowplaying
    ```
 
 ### Plugin Not Showing (Linux)
@@ -312,12 +316,6 @@ set -g @powerkit_plugin_nowplaying_ignore_players "chromium,firefox"
   ```bash
   set -g @powerkit_plugin_nowplaying_format "%title%"
   ```
-
-### "null" or "literal null" Showing
-
-- Some backends return literal "null" for missing data
-- Plugin automatically filters these out
-- If issue persists, try different backend
 
 ## Related Plugins
 

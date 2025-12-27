@@ -71,7 +71,31 @@ set -g @powerkit_window_show_flags "true"
 
 # Icon for current directory
 set -g @powerkit_window_directory_icon ""
+
+# Use numeric icons instead of numbers for window index (1-10)
+set -g @powerkit_window_index_icons "true"
 ```
+
+## Window Index Icons
+
+When `@powerkit_window_index_icons` is enabled, window indices are displayed as icons instead of numbers:
+
+| Index | Icon | Unicode | Nerd Font |
+|-------|------|---------|-----------|
+| 0 | 󰬹 | U+F0B39 | nf-md-numeric_0 |
+| 1 | 󰬺 | U+F0B3A | nf-md-numeric_1 |
+| 2 | 󰬻 | U+F0B3B | nf-md-numeric_2 |
+| 3 | 󰬼 | U+F0B3C | nf-md-numeric_3 |
+| 4 | 󰬽 | U+F0B3D | nf-md-numeric_4 |
+| 5 | 󰬾 | U+F0B3E | nf-md-numeric_5 |
+| 6 | 󰬿 | U+F0B3F | nf-md-numeric_6 |
+| 7 | 󰭀 | U+F0B40 | nf-md-numeric_7 |
+| 8 | 󰭁 | U+F0B41 | nf-md-numeric_8 |
+| 9 | 󰭂 | U+F0B42 | nf-md-numeric_9 |
+
+For indices 10-99, composite icons are generated dynamically (e.g., 10 = 󰬺󰬹, 11 = 󰬺󰬺).
+
+For indices >= 100, the numeric value is displayed.
 
 ## State Indicators
 

@@ -38,12 +38,10 @@ tmux source-file ~/.tmux.conf
 ```bash
 set -g @powerkit_plugins "terraform"
 
-# Tool selection
-set -g @powerkit_plugin_terraform_tool "terraform"
+# Tool selection (auto detects terraform or tofu)
+set -g @powerkit_plugin_terraform_tool "auto"
 
 # Display options
-set -g @powerkit_plugin_terraform_show_workspace "true"
-set -g @powerkit_plugin_terraform_show_only_in_dir "false"
 set -g @powerkit_plugin_terraform_show_pending "true"
 
 # Production warning
@@ -67,9 +65,7 @@ set -g @powerkit_plugin_terraform_cache_ttl "5"
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `@powerkit_plugin_terraform_tool` | string | `terraform` | Preferred tool: `terraform` or `tofu` |
-| `@powerkit_plugin_terraform_show_workspace` | bool | `true` | Show workspace name |
-| `@powerkit_plugin_terraform_show_only_in_dir` | bool | `false` | Only show in Terraform directories |
+| `@powerkit_plugin_terraform_tool` | enum | `auto` | Preferred tool: `auto`, `terraform`, or `tofu` |
 | `@powerkit_plugin_terraform_show_pending` | bool | `true` | Show indicator for pending changes |
 | `@powerkit_plugin_terraform_warn_on_prod` | bool | `true` | Warn when in production workspace |
 | `@powerkit_plugin_terraform_prod_keywords` | string | `prod,production,prd` | Comma-separated production keywords |

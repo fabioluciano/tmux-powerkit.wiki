@@ -54,8 +54,7 @@ set -g @powerkit_plugin_github_filter_user "myusername"
 # Display options
 set -g @powerkit_plugin_github_show_issues "true"
 set -g @powerkit_plugin_github_show_prs "true"
-set -g @powerkit_plugin_github_show_comments "false"
-set -g @powerkit_plugin_github_format "simple"
+set -g @powerkit_plugin_github_format "detailed"
 set -g @powerkit_plugin_github_separator " | "
 
 # Icons
@@ -64,7 +63,8 @@ set -g @powerkit_plugin_github_icon_issue ""
 set -g @powerkit_plugin_github_icon_pr ""
 
 # Thresholds
-set -g @powerkit_plugin_github_warning_threshold "10"
+set -g @powerkit_plugin_github_warning_threshold_issues "10"
+set -g @powerkit_plugin_github_warning_threshold_prs "5"
 
 # Cache duration (5 minutes)
 set -g @powerkit_plugin_github_cache_ttl "300"
@@ -79,13 +79,13 @@ set -g @powerkit_plugin_github_cache_ttl "300"
 | `@powerkit_plugin_github_filter_user` | string | `` | Filter issues/PRs by username |
 | `@powerkit_plugin_github_show_issues` | bool | `true` | Show open issues count |
 | `@powerkit_plugin_github_show_prs` | bool | `true` | Show open PRs count |
-| `@powerkit_plugin_github_show_comments` | bool | `false` | Show PR comments count |
-| `@powerkit_plugin_github_format` | string | `simple` | Format: `simple` or `detailed` |
+| `@powerkit_plugin_github_format` | string | `detailed` | Format: `simple` or `detailed` |
 | `@powerkit_plugin_github_separator` | string | ` \| ` | Separator between metrics |
 | `@powerkit_plugin_github_icon` | icon | `` | Plugin icon |
 | `@powerkit_plugin_github_icon_issue` | icon | `` | Issues icon |
 | `@powerkit_plugin_github_icon_pr` | icon | `` | PR icon |
-| `@powerkit_plugin_github_warning_threshold` | number | `10` | Warning when total exceeds threshold |
+| `@powerkit_plugin_github_warning_threshold_issues` | number | `10` | Warning when issues exceed threshold |
+| `@powerkit_plugin_github_warning_threshold_prs` | number | `5` | Warning when PRs exceed threshold |
 | `@powerkit_plugin_github_cache_ttl` | number | `300` | Cache duration in seconds |
 | `@powerkit_plugin_github_show_only_on_threshold` | bool | `false` | Only show when threshold exceeded |
 

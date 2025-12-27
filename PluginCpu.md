@@ -31,12 +31,9 @@ set -g @powerkit_plugins "cpu"
 # Enable plugin
 set -g @powerkit_plugins "cpu"
 
-# Thresholds
+# Thresholds (higher = worse)
 set -g @powerkit_plugin_cpu_warning_threshold "70"
 set -g @powerkit_plugin_cpu_critical_threshold "90"
-
-# Threshold mode: normal (higher=worse), inverted, or none
-set -g @powerkit_plugin_cpu_threshold_mode "normal"
 
 # Icons
 set -g @powerkit_plugin_cpu_icon ""
@@ -57,7 +54,6 @@ set -g @powerkit_plugin_cpu_cache_ttl "5"
 | `@powerkit_plugin_cpu_icon` | icon | `` | Default CPU icon |
 | `@powerkit_plugin_cpu_icon_warning` | icon | `` | Icon when warning (empty = use default) |
 | `@powerkit_plugin_cpu_icon_critical` | icon | `` | Icon when critical (empty = use default) |
-| `@powerkit_plugin_cpu_threshold_mode` | string | `normal` | Threshold mode: `none`, `normal`, `inverted` |
 | `@powerkit_plugin_cpu_warning_threshold` | number | `70` | Warning threshold percentage |
 | `@powerkit_plugin_cpu_critical_threshold` | number | `90` | Critical threshold percentage |
 | `@powerkit_plugin_cpu_sample_interval` | number | `0.1` | Sampling interval in seconds (Linux only) |
@@ -86,35 +82,6 @@ set -g @powerkit_plugin_cpu_cache_ttl "5"
 | `normal_load` | CPU usage below warning threshold |
 | `high_load` | CPU usage at warning level |
 | `critical_load` | CPU usage at critical level |
-
-## Threshold Modes
-
-### Normal Mode (default)
-
-Higher values are worse. Used for typical CPU monitoring.
-
-```bash
-set -g @powerkit_plugin_cpu_threshold_mode "normal"
-```
-
-- 70%+ = Warning (yellow)
-- 90%+ = Critical (red)
-
-### Inverted Mode
-
-Lower values are worse. Rarely used for CPU.
-
-```bash
-set -g @powerkit_plugin_cpu_threshold_mode "inverted"
-```
-
-### None Mode
-
-No threshold coloring - always shows `ok` (green).
-
-```bash
-set -g @powerkit_plugin_cpu_threshold_mode "none"
-```
 
 ## Platform Support
 

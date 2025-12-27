@@ -80,13 +80,23 @@ set -g @powerkit_plugin_weather_show_only_on_threshold "false"
 |--------|------|---------|-------------|
 | `@powerkit_plugin_weather_location` | string | `` | Location (city name, empty for auto-detect) |
 | `@powerkit_plugin_weather_units` | string | `m` | Units: `m` (metric/°C), `u` (US/°F), `M` (SI/K) |
-| `@powerkit_plugin_weather_format` | string | `%t` | Format string (see Format Codes below) |
+| `@powerkit_plugin_weather_format` | string | `compact` | Format preset or custom string (see Format Presets) |
 | `@powerkit_plugin_weather_language` | string | `` | Language code (`pt`, `es`, `fr`, `de`, etc.) |
 | `@powerkit_plugin_weather_hide_plus_sign` | bool | `true` | Hide `+` sign on positive temperatures |
 | `@powerkit_plugin_weather_icon` | icon | `󰖐` | Plugin icon (used when icon_mode is static) |
 | `@powerkit_plugin_weather_icon_mode` | string | `dynamic` | Icon mode: `static` or `dynamic` (API symbol) |
 | `@powerkit_plugin_weather_cache_ttl` | number | `1800` | Cache duration in seconds (30 min) |
 | `@powerkit_plugin_weather_show_only_on_threshold` | bool | `false` | Only show when threshold exceeded (N/A) |
+
+## Format Presets
+
+| Preset | Resolves To | Example Output |
+|--------|-------------|----------------|
+| `compact` | `%t %c` | `15°C ☀️` |
+| `full` | `%t %c H:%h` | `15°C ☀️ H:65%` |
+| `minimal` | `%t` | `15°C` |
+| `detailed` | `%l: %t %c` | `London: 15°C ☀️` |
+| (custom) | Pass-through | Your custom format |
 
 ## Icon Modes
 

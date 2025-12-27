@@ -15,7 +15,7 @@ Display count of pending package updates across multiple package managers with t
 | Property | Value |
 |----------|-------|
 | Platform | macOS, Linux |
-| Dependencies | Package manager: `brew`, `apt`, `yum`, or `pacman` |
+| Dependencies | Package manager: `brew`, `yay`, `apt`, `dnf`, `yum`, or `pacman` |
 | Content Type | dynamic |
 | Presence | conditional (hidden when no updates) |
 
@@ -34,11 +34,17 @@ tmux source-file ~/.tmux.conf
 ```bash
 set -g @powerkit_plugins "packages"
 
+# Backend selection (auto, brew, yay, apt, dnf, yum, pacman)
+set -g @powerkit_plugin_packages_backend "auto"
+
+# Brew-specific options
+set -g @powerkit_plugin_packages_brew_options "--greedy"
+
 # Display options
 set -g @powerkit_plugin_packages_show_count "true"
 
 # Icons
-set -g @powerkit_plugin_packages_icon "󰏔"
+set -g @powerkit_plugin_packages_icon ""
 
 # Thresholds
 set -g @powerkit_plugin_packages_warning_threshold "10"
@@ -52,8 +58,10 @@ set -g @powerkit_plugin_packages_cache_ttl "3600"
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
+| `@powerkit_plugin_packages_backend` | enum | `auto` | Package manager: `auto`, `brew`, `yay`, `apt`, `dnf`, `yum`, `pacman` |
+| `@powerkit_plugin_packages_brew_options` | string | `--greedy` | Additional options for `brew outdated` command |
 | `@powerkit_plugin_packages_show_count` | bool | `true` | Show update count |
-| `@powerkit_plugin_packages_icon` | icon | `󰏔` | Package icon |
+| `@powerkit_plugin_packages_icon` | icon | `` | Package icon |
 | `@powerkit_plugin_packages_warning_threshold` | number | `10` | Warning threshold for update count |
 | `@powerkit_plugin_packages_critical_threshold` | number | `50` | Critical threshold for update count |
 | `@powerkit_plugin_packages_cache_ttl` | number | `3600` | Cache duration in seconds (1 hour) |
@@ -69,7 +77,7 @@ set -g @powerkit_plugin_packages_cache_ttl "3600"
 
 | Level | Condition |
 |-------|-----------|
-| `ok` | Updates < warning threshold |
+| `info` | Updates < warning threshold |
 | `warning` | Updates >= warning threshold and < critical threshold |
 | `error` | Updates >= critical threshold |
 
@@ -124,9 +132,11 @@ The plugin automatically detects and uses the appropriate package manager:
 
 | Package Manager | Platform | Command Used |
 |----------------|----------|--------------|
-| Homebrew | macOS | `brew outdated --quiet` |
+| Homebrew | macOS | `brew outdated [options]` |
+| yay | Arch (AUR) | `yay -Qu` |
+| DNF | Fedora/RHEL 8+ | `dnf check-update -q` |
 | APT | Debian/Ubuntu | `apt list --upgradable` |
-| YUM/DNF | RHEL/Fedora/CentOS | `yum list updates` |
+| YUM | RHEL/CentOS 7 | `yum check-update -q` |
 | Pacman | Arch/Manjaro | `pacman -Qu` |
 
 ## Display Format

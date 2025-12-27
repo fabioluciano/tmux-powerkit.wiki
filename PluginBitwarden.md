@@ -110,7 +110,7 @@ set -g @powerkit_plugin_bitwarden_popup_unlock_height "30%"
 
 | Level | Condition |
 |-------|-----------|
-| `ok` | Vault is unlocked |
+| `good` | Vault is unlocked |
 | `warning` | Vault is locked |
 | `error` | Not logged in (unauthenticated) |
 

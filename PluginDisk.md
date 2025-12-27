@@ -45,12 +45,9 @@ set -g @powerkit_plugin_disk_separator " | "
 # Show mount point label
 set -g @powerkit_plugin_disk_show_label "true"
 
-# Thresholds
+# Thresholds (higher = worse)
 set -g @powerkit_plugin_disk_warning_threshold "70"
 set -g @powerkit_plugin_disk_critical_threshold "90"
-
-# Threshold mode: normal (higher=worse), inverted, or none
-set -g @powerkit_plugin_disk_threshold_mode "normal"
 
 # Icons
 set -g @powerkit_plugin_disk_icon ""
@@ -72,7 +69,6 @@ set -g @powerkit_plugin_disk_cache_ttl "120"
 | `@powerkit_plugin_disk_icon` | icon | `` | Default disk icon |
 | `@powerkit_plugin_disk_icon_warning` | icon | `` | Icon when warning (empty = use default) |
 | `@powerkit_plugin_disk_icon_critical` | icon | `` | Icon when critical (empty = use default) |
-| `@powerkit_plugin_disk_threshold_mode` | string | `normal` | Threshold mode: `none`, `normal`, `inverted` |
 | `@powerkit_plugin_disk_warning_threshold` | number | `70` | Warning threshold percentage |
 | `@powerkit_plugin_disk_critical_threshold` | number | `90` | Critical threshold percentage |
 | `@powerkit_plugin_disk_cache_ttl` | number | `120` | Cache duration in seconds (2 minutes) |

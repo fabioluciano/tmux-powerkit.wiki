@@ -15,6 +15,7 @@ PowerKit transforms your tmux status bar into an informative dashboard with real
 
 ### Architecture
 - [Architecture Overview](Architecture) - How PowerKit works internally
+- [Caching System](Caching) - Multi-layer cache for performance
 
 ### Contracts
 - [Plugin Contract](ContractPlugin) - How plugins provide data and semantics
@@ -32,13 +33,17 @@ PowerKit transforms your tmux status bar into an informative dashboard with real
 ### Reference
 - [Available Themes](Themes) - All 13 themes with 27 variants
 - [Global Helpers](Helpers) - System-wide helpers
+- [macOS Native Binaries](MacOSBinaries) - Native binaries for efficient metrics
+
+### Help
+- [Troubleshooting](Troubleshooting) - Common issues and solutions
 
 ### Plugins (42 available)
 
 | Category | Plugins |
 |----------|---------|
 | System | [battery](PluginBattery), [cpu](PluginCpu), [memory](PluginMemory), [disk](PluginDisk), [loadavg](PluginLoadavg), [uptime](PluginUptime), [temperature](PluginTemperature), [fan](PluginFan), [gpu](PluginGpu), [iops](PluginIops), [hostname](PluginHostname) |
-| Network | [network](PluginNetwork), [wifi](PluginWifi), [vpn](PluginVpn), [ping](PluginPing), [external_ip](PluginExternalip), [ssh](PluginSsh), [weather](PluginWeather) |
+| Network | [netspeed](PluginNetspeed), [wifi](PluginWifi), [vpn](PluginVpn), [ping](PluginPing), [external_ip](PluginExternalip), [ssh](PluginSsh), [weather](PluginWeather) |
 | Media | [volume](PluginVolume), [brightness](PluginBrightness), [nowplaying](PluginNowplaying), [audiodevices](PluginAudiodevices), [camera](PluginCamera), [microphone](PluginMicrophone), [bluetooth](PluginBluetooth) |
 | Development | [git](PluginGit), [github](PluginGithub), [gitlab](PluginGitlab), [bitbucket](PluginBitbucket), [jira](PluginJira), [kubernetes](PluginKubernetes), [terraform](PluginTerraform), [cloud](PluginCloud), [cloudstatus](PluginCloudstatus), [packages](PluginPackages) |
 | Productivity | [datetime](PluginDatetime), [timezones](PluginTimezones), [pomodoro](PluginPomodoro), [bitwarden](PluginBitwarden), [smartkey](PluginSmartkey) |

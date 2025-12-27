@@ -103,6 +103,7 @@ plugin_get_state() {
     fi
 }
 
+# Health values: ok, good, info, warning, error
 plugin_get_health() {
     local value warn crit
     value=$(plugin_data_get "value")
@@ -116,6 +117,27 @@ plugin_get_health() {
     else
         printf 'ok'
     fi
+}
+```
+
+### Using the Threshold Helper
+
+For standard threshold-based health, use the helper function:
+
+```bash
+plugin_get_health() {
+    local value=$(plugin_data_get "value")
+    local warn=$(get_option "warning_threshold")
+    local crit=$(get_option "critical_threshold")
+
+    # Returns: ok, warning, or error based on thresholds
+    evaluate_threshold_health "$value" "$warn" "$crit"
+}
+
+# For inverted thresholds (lower is worse, like battery)
+plugin_get_health() {
+    local value=$(plugin_data_get "value")
+    evaluate_threshold_health "$value" "30" "15" 1  # invert=1
 }
 ```
 

@@ -53,7 +53,8 @@ set -g @powerkit_plugin_bitbucket_icon_issue ""
 set -g @powerkit_plugin_bitbucket_icon_pr ""
 
 # Thresholds
-set -g @powerkit_plugin_bitbucket_warning_threshold "10"
+set -g @powerkit_plugin_bitbucket_warning_threshold_issues "10"
+set -g @powerkit_plugin_bitbucket_warning_threshold_prs "5"
 
 # Cache duration (5 minutes)
 set -g @powerkit_plugin_bitbucket_cache_ttl "300"
@@ -88,7 +89,8 @@ set -g @powerkit_plugin_bitbucket_token "your-personal-access-token"
 | `@powerkit_plugin_bitbucket_icon` | icon | `` | Plugin icon |
 | `@powerkit_plugin_bitbucket_icon_issue` | icon | `` | Issues icon |
 | `@powerkit_plugin_bitbucket_icon_pr` | icon | `` | PR icon |
-| `@powerkit_plugin_bitbucket_warning_threshold` | number | `10` | Warning when total exceeds threshold |
+| `@powerkit_plugin_bitbucket_warning_threshold_issues` | number | `10` | Warning when issues exceed threshold |
+| `@powerkit_plugin_bitbucket_warning_threshold_prs` | number | `5` | Warning when PRs exceed threshold |
 | `@powerkit_plugin_bitbucket_cache_ttl` | number | `300` | Cache duration in seconds |
 | `@powerkit_plugin_bitbucket_show_only_on_threshold` | bool | `false` | Only show when threshold exceeded |
 

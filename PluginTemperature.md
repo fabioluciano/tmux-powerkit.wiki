@@ -20,6 +20,54 @@ Display CPU/system temperature with multi-source support and threshold-based war
 | Content Type | dynamic |
 | Presence | conditional (hidden when sensor unavailable) |
 
+## macOS Native Binary
+
+This plugin uses a native macOS binary for efficient temperature reading via SMC (System Management Controller).
+
+| Property | Value |
+|----------|-------|
+| **Binary** | `bin/macos/powerkit-temperature` |
+| **Source** | `bin/macos/powerkit-temperature.m` |
+| **Frameworks** | Foundation, IOKit |
+
+### Compilation
+
+```bash
+cd bin/macos && make powerkit-temperature
+```
+
+### Fallback
+
+If the binary is not available, the plugin falls back to `osx-cpu-temp` or `smctemp`.
+
+### Binary Features
+
+The native binary provides:
+- Direct SMC sensor reading (no shell overhead)
+- Support for both Intel and Apple Silicon Macs
+- List all available temperature sensors (`-l`)
+- Query specific SMC key (`-s KEY`)
+- Query all sensors (`-a`)
+
+### macOS Temperature Sources
+
+With the native binary, you can specify SMC keys directly:
+
+| Source | Description | Common Keys |
+|--------|-------------|-------------|
+| `auto` | Highest CPU temperature | Auto-detected |
+| `cpu-cluster` or `cpu` | CPU cluster temp | `Tp0f` (M-series), `TC0P` (Intel) |
+| `gpu` | GPU temperature | `Tg0j` (M-series), `TG0D` (Intel) |
+| `soc` | SoC temperature (Apple Silicon) | `Ts0S` |
+| `battery` | Battery temperature | `TB0T` |
+| `wifi` | WiFi module | `TW0P` |
+| `Tp0f`, `TC0P`, etc. | Specific SMC key | Direct key access |
+
+List available sensors:
+```bash
+./bin/macos/powerkit-temperature -l
+```
+
 ## Installation
 
 ### macOS
@@ -74,8 +122,7 @@ set -g @powerkit_plugin_temperature_icon ""
 set -g @powerkit_plugin_temperature_icon_warning ""
 set -g @powerkit_plugin_temperature_icon_hot "󱃂"
 
-# Thresholds (in Celsius)
-set -g @powerkit_plugin_temperature_threshold_mode "normal"
+# Thresholds (in Celsius, higher = worse)
 set -g @powerkit_plugin_temperature_warning_threshold "70"
 set -g @powerkit_plugin_temperature_critical_threshold "85"
 
@@ -94,7 +141,6 @@ set -g @powerkit_plugin_temperature_cache_ttl "5"
 | `@powerkit_plugin_temperature_icon` | icon | `` | Default temperature icon |
 | `@powerkit_plugin_temperature_icon_warning` | icon | `` | Warning temperature icon (optional) |
 | `@powerkit_plugin_temperature_icon_hot` | icon | `󱃂` | Critical temperature icon |
-| `@powerkit_plugin_temperature_threshold_mode` | string | `normal` | Threshold mode: `none` or `normal` |
 | `@powerkit_plugin_temperature_warning_threshold` | number | `70` | Warning threshold in °C |
 | `@powerkit_plugin_temperature_critical_threshold` | number | `85` | Critical threshold in °C |
 | `@powerkit_plugin_temperature_cache_ttl` | number | `5` | Cache duration in seconds |
@@ -174,13 +220,6 @@ set -g @powerkit_plugin_temperature_hide_below_threshold "60"
 set -g @powerkit_plugins "temperature"
 set -g @powerkit_plugin_temperature_warning_threshold "60"
 set -g @powerkit_plugin_temperature_critical_threshold "75"
-```
-
-### Disable Threshold Colors
-
-```bash
-set -g @powerkit_plugins "temperature"
-set -g @powerkit_plugin_temperature_threshold_mode "none"
 ```
 
 ### Specific Temperature Source

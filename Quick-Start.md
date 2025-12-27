@@ -11,7 +11,7 @@ Add to your `~/.tmux.conf`:
 set -g @plugin 'fabioluciano/tmux-powerkit'
 
 # Enable desired plugins (comma-separated)
-set -g @powerkit_plugins "battery,cpu,memory,datetime"
+set -g @powerkit_plugins "datetime,battery,cpu,memory,hostname,git"
 
 # Choose a theme
 set -g @powerkit_theme "tokyo-night"
@@ -31,7 +31,7 @@ set -g @powerkit_plugins "battery,cpu,memory,disk,loadavg,uptime,temperature"
 
 ### Network Information
 ```bash
-set -g @powerkit_plugins "network,wifi,vpn,ping,external_ip"
+set -g @powerkit_plugins "netspeed,wifi,vpn,ping,external_ip"
 ```
 
 ### Development Tools

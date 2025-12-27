@@ -18,7 +18,7 @@ Separate data collection from visual presentation, enabling:
 Plugins MUST:
 - Collect data using `plugin_data_set()`
 - Report state: `inactive|active|degraded|failed`
-- Report health: `ok|info|warning|error`
+- Report health: `ok|good|info|warning|error`
 - Return plain text in `plugin_render()`
 - Return appropriate icon in `plugin_get_icon()`
 
@@ -36,7 +36,7 @@ Plugins MUST NOT:
 | `plugin_get_content_type()` | `static\|dynamic` | Content update frequency |
 | `plugin_get_presence()` | `always\|conditional` | When plugin is visible |
 | `plugin_get_state()` | `inactive\|active\|degraded\|failed` | Plugin operational state |
-| `plugin_get_health()` | `ok\|info\|warning\|error` | Data health level |
+| `plugin_get_health()` | `ok\|good\|info\|warning\|error` | Data health level |
 | `plugin_render()` | string | Plain text content (NO formatting) |
 | `plugin_get_icon()` | string | Icon character |
 
@@ -63,12 +63,13 @@ Plugins MUST NOT:
 
 ### Health
 
-| Value | Description |
-|-------|-------------|
-| `ok` | Normal, healthy state |
-| `info` | Informational, attention-worthy |
-| `warning` | Approaching threshold, needs attention |
-| `error` | Critical, threshold exceeded |
+| Value | Description | Example |
+|-------|-------------|---------|
+| `ok` | Normal, healthy state | CPU idle, memory normal |
+| `good` | Better than ok, positive state | Authenticated, connected, synced |
+| `info` | Informational, attention-worthy | Charging, VPN active |
+| `warning` | Approaching threshold, needs attention | Battery low, high CPU |
+| `error` | Critical, threshold exceeded | Battery critical, auth failed |
 
 ### Content Type
 
@@ -83,6 +84,63 @@ Plugins MUST NOT:
 |-------|-------------|
 | `always` | Always visible in status bar |
 | `conditional` | Hidden when inactive |
+
+## Helper Functions
+
+The plugin contract provides helper functions for common patterns:
+
+### Dependency Checking
+
+```bash
+# Required dependency (fails if missing)
+require_cmd "curl" || return 1
+
+# Optional dependency (logs warning, doesn't fail)
+require_cmd "jq" 1
+
+# At least one of these
+require_any_cmd "nvidia-smi" "rocm-smi" || return 1
+
+# Check multiple at once
+check_dependencies "curl" "jq" || return 1
+```
+
+### Threshold Health Evaluation
+
+```bash
+# Evaluate health based on value and thresholds
+# Usage: evaluate_threshold_health value warn_threshold crit_threshold [invert]
+plugin_get_health() {
+    local value=$(plugin_data_get "value")
+    local warn=$(get_option "warning_threshold")
+    local crit=$(get_option "critical_threshold")
+    evaluate_threshold_health "$value" "$warn" "$crit"
+}
+
+# For inverted thresholds (like battery - lower is worse)
+plugin_get_health() {
+    local value=$(plugin_data_get "value")
+    evaluate_threshold_health "$value" "30" "15" 1  # invert=1
+}
+```
+
+### Platform-Specific Execution
+
+```bash
+# Execute platform-specific command
+run_for_platform "macos_cmd" "linux_cmd"
+
+# Get platform-specific value
+value=$(get_platform_value "en0" "eth0")
+```
+
+### Data Validation
+
+```bash
+# Check valid state/health values
+is_valid_state "active"   # returns 0 (true)
+is_valid_health "warning" # returns 0 (true)
+```
 
 ## Example Implementation
 

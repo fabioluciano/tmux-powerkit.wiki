@@ -107,7 +107,7 @@ set -g @powerkit_plugin_bluetooth_cache_ttl "5"
 
 | Level | Condition |
 |-------|-----------|
-| `ok` | Devices connected with good battery |
+| `good` | Devices connected with good battery |
 | `info` | Bluetooth on but no devices connected |
 | `warning` | Connected device has low battery (< threshold) |
 

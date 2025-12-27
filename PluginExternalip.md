@@ -112,7 +112,7 @@ The plugin uses ipify.org by default. If you need a different provider, you woul
 
 ## Related Plugins
 
-- [PluginNetwork](PluginNetwork) - Network upload/download speed
+- [PluginNetspeed](PluginNetspeed) - Network upload/download speed
 - [PluginWifi](PluginWifi) - WiFi connection info
 - [PluginVpn](PluginVpn) - VPN connection status
 - [PluginPing](PluginPing) - Network latency

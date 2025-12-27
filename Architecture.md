@@ -40,7 +40,7 @@ Orchestration and infrastructure:
 Data collection and semantics:
 - Collect data via `plugin_data_set()`
 - Report state: `inactive|active|degraded|failed`
-- Report health: `ok|info|warning|error`
+- Report health: `ok|good|info|warning|error`
 - Return plain text in `plugin_render()`
 - **Never** decide colors or formatting
 
@@ -110,13 +110,18 @@ segment_builder.sh:
 
 ## Caching Strategy
 
-- **Plugin data**: Cached per TTL (default 60s)
-- **Theme colors**: Cached per theme/variant for 24h
-- **Per-cycle cache**: In-memory for single render cycle
-- **Location**: `~/.cache/tmux-powerkit/`
+PowerKit uses a multi-layer caching system:
+
+- **Per-cycle memory cache**: In-memory for single render cycle (fastest)
+- **Plugin render cache**: Per-plugin TTL, typically 5-60 seconds
+- **Operation cache**: Plugin-specific for expensive operations (e.g., 1 hour for `packages`)
+- **Theme cache**: 24 hours for computed theme colors
+
+See [Caching System](Caching) for detailed documentation.
 
 ## Related
 
 - [Plugin Contract](ContractPlugin) - Plugin interface
 - [Theme Contract](ContractTheme) - Theme interface
 - [Developing Plugins](DevelopingPlugins) - Create plugins
+- [Caching System](Caching) - Cache architecture and optimization

@@ -35,12 +35,9 @@ set -g @powerkit_plugins "memory"
 # Display format: percent or usage
 set -g @powerkit_plugin_memory_format "percent"
 
-# Thresholds
+# Thresholds (higher = worse)
 set -g @powerkit_plugin_memory_warning_threshold "80"
 set -g @powerkit_plugin_memory_critical_threshold "90"
-
-# Threshold mode: normal (higher=worse), inverted, or none
-set -g @powerkit_plugin_memory_threshold_mode "normal"
 
 # Icons
 set -g @powerkit_plugin_memory_icon ""
@@ -59,7 +56,6 @@ set -g @powerkit_plugin_memory_cache_ttl "5"
 | `@powerkit_plugin_memory_icon` | icon | `` | Default memory icon |
 | `@powerkit_plugin_memory_icon_warning` | icon | `` | Icon when warning (empty = use default) |
 | `@powerkit_plugin_memory_icon_critical` | icon | `` | Icon when critical (empty = use default) |
-| `@powerkit_plugin_memory_threshold_mode` | string | `normal` | Threshold mode: `none`, `normal`, `inverted` |
 | `@powerkit_plugin_memory_warning_threshold` | number | `80` | Warning threshold percentage |
 | `@powerkit_plugin_memory_critical_threshold` | number | `90` | Critical threshold percentage |
 | `@powerkit_plugin_memory_cache_ttl` | number | `5` | Cache duration in seconds |
