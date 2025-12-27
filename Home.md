@@ -12,7 +12,7 @@ PowerKit transforms your tmux status bar into an informative dashboard with real
 - [Installation](Installation) - Setup guide for TPM and manual installation
 - [Quick Start](Quick-Start) - Get up and running in minutes
 - [Configuration](Configuration) - All configuration options
-- [Options Reference](../assets/powerkit-options.conf) - Complete tmux.conf template
+- [Options Reference](https://raw.githubusercontent.com/fabioluciano/tmux-powerkit/main/assets/powerkit-options.conf) - Complete tmux.conf template
 
 ### Architecture
 - [Architecture Overview](Architecture) - How PowerKit works internally
