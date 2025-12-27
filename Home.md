@@ -1,4 +1,4 @@
-# PowerKit v2
+# PowerKit
 
 Welcome to the PowerKit documentation. PowerKit is a comprehensive tmux status bar framework that provides 42 plugins, 13 themes, and a contract-based architecture for extensibility.
 
@@ -48,10 +48,6 @@ PowerKit transforms your tmux status bar into an informative dashboard with real
 | Development | [git](PluginGit), [github](PluginGithub), [gitlab](PluginGitlab), [bitbucket](PluginBitbucket), [jira](PluginJira), [kubernetes](PluginKubernetes), [terraform](PluginTerraform), [cloud](PluginCloud), [cloudstatus](PluginCloudstatus), [packages](PluginPackages) |
 | Productivity | [datetime](PluginDatetime), [timezones](PluginTimezones), [pomodoro](PluginPomodoro), [bitwarden](PluginBitwarden), [smartkey](PluginSmartkey) |
 | Financial | [crypto](PluginCrypto), [stocks](PluginStocks) |
-
-## Version
-
-PowerKit v2 - Contract-based plugin architecture with strict separation of concerns.
 
 ## Support
 
