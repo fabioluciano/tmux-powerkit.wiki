@@ -1,14 +1,15 @@
 # Plugin: gpu
 
-Display GPU usage, memory, and temperature with NVIDIA and macOS support.
+Display GPU usage, memory, temperature, and frequency with multi-vendor support (NVIDIA, AMD, Intel, macOS).
 
 ## Screenshot
 
 ```
-󰢮 45% | 409M                     # Usage and memory
+󰢮 45% | 409M                     # Usage and memory (NVIDIA/AMD)
 󰢮  45% |  2.1G | 󰔏 72°C          # All metrics with icons
 󰢮 78%                            # Warning - yellow
 󰢮 95%                            # Critical - red
+󰢮  60% | 󱓟 1150/1900MHz          # Intel GPU (usage + frequency)
 ```
 
 ## Requirements
@@ -16,9 +17,37 @@ Display GPU usage, memory, and temperature with NVIDIA and macOS support.
 | Property | Value |
 |----------|-------|
 | **Platform** | macOS, Linux |
-| **Dependencies** | `powerkit-gpu` binary (macOS), `nvidia-smi` (Linux NVIDIA) |
+| **Dependencies** | See Platform Support table below |
 | **Content Type** | dynamic |
 | **Presence** | conditional |
+
+## Platform Support
+
+| Platform | Backend | Metrics Available | Notes |
+|----------|---------|-------------------|-------|
+| Linux + NVIDIA | `nvidia-smi` | usage, memory, temp | Full support |
+| Linux + AMD | sysfs (`gpu_busy_percent`) | usage, memory, temp | Full support via amdgpu driver |
+| Linux + Intel | sysfs (i915/xe driver) | usage, freq | Frequency-based usage proxy |
+| macOS | `powerkit-gpu` binary | usage, memory, temp | Apple Silicon and Intel Macs |
+
+### Intel GPU Notes
+
+Intel GPUs use shared system memory, so **memory metrics are not available**. The plugin provides:
+
+- **Usage**: Calculated as `(current_frequency / max_frequency) * 100` - a proxy for GPU activity
+- **Frequency**: Shows current and maximum frequency in MHz
+
+Intel GPU metrics are read from:
+- `/sys/class/drm/card{0,1}/gt/gt0/rps_cur_freq_mhz` - Current frequency
+- `/sys/class/drm/card{0,1}/gt/gt0/rps_max_freq_mhz` - Maximum frequency
+
+### AMD GPU Notes
+
+AMD GPUs are detected via the amdgpu sysfs interface:
+- `/sys/class/drm/card{0,1}/device/gpu_busy_percent` - GPU utilization
+- `/sys/class/drm/card{0,1}/device/hwmon/hwmon*/temp1_input` - Temperature
+- `/sys/class/drm/card{0,1}/device/mem_info_vram_used` - VRAM used
+- `/sys/class/drm/card{0,1}/device/mem_info_vram_total` - VRAM total
 
 ## macOS Native Binary
 
@@ -50,6 +79,14 @@ sudo apt install nvidia-driver-XXX  # Ubuntu/Debian
 sudo dnf install akmod-nvidia       # Fedora
 ```
 
+### Linux with AMD GPU
+
+AMD GPU support works out of the box with the amdgpu kernel driver (included in modern kernels).
+
+### Linux with Intel GPU
+
+Intel GPU support works out of the box with the i915 or xe kernel driver (included in modern kernels).
+
 ### macOS
 
 The plugin uses the bundled `powerkit-gpu` native binary. No additional installation required if pre-compiled.
@@ -65,19 +102,20 @@ set -g @powerkit_plugins "gpu"
 ```bash
 set -g @powerkit_plugins "gpu"
 
-# Metrics to display: usage, memory, temp, all, or comma-separated
-set -g @powerkit_plugin_gpu_metric "usage,memory"
+# Metrics to display: usage, memory, temp, freq, all, or comma-separated
+set -g @powerkit_plugin_gpu_metric "usage"
 set -g @powerkit_plugin_gpu_separator " | "
 set -g @powerkit_plugin_gpu_show_metric_icons "true"
 
-# Memory format: memory_use, memory_usage, memory_percentage
-set -g @powerkit_plugin_gpu_memory_format "memory_use"
+# Memory format: memory_use, memory_usage, memory_percentage (NVIDIA/AMD only)
+set -g @powerkit_plugin_gpu_memory_format "memory_usage"
 
 # Icons
 set -g @powerkit_plugin_gpu_icon "󰢮"
 set -g @powerkit_plugin_gpu_icon_usage ""
 set -g @powerkit_plugin_gpu_icon_memory ""
 set -g @powerkit_plugin_gpu_icon_temp "󰔏"
+set -g @powerkit_plugin_gpu_icon_freq "󱓟"
 
 # Thresholds - Usage (%)
 set -g @powerkit_plugin_gpu_usage_warning_threshold "70"
@@ -99,14 +137,15 @@ set -g @powerkit_plugin_gpu_cache_ttl "3"
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `@powerkit_plugin_gpu_metric` | string | `usage,memory` | Metrics: `usage`, `memory`, `temp`, `all`, or comma-separated |
+| `@powerkit_plugin_gpu_metric` | string | `usage` | Metrics: `usage`, `memory`, `temp`, `freq`, `all`, or comma-separated |
 | `@powerkit_plugin_gpu_separator` | string | ` \| ` | Separator between metrics |
 | `@powerkit_plugin_gpu_show_metric_icons` | bool | `true` | Show icons next to each metric |
-| `@powerkit_plugin_gpu_memory_format` | string | `memory_use` | Memory format: `memory_use`, `memory_usage`, `memory_percentage` |
+| `@powerkit_plugin_gpu_memory_format` | string | `memory_usage` | Memory format: `memory_use`, `memory_usage`, `memory_percentage` |
 | `@powerkit_plugin_gpu_icon` | icon | `󰢮` | Main plugin icon |
 | `@powerkit_plugin_gpu_icon_usage` | icon | `` | Usage metric icon |
 | `@powerkit_plugin_gpu_icon_memory` | icon | `` | Memory metric icon |
 | `@powerkit_plugin_gpu_icon_temp` | icon | `󰔏` | Temperature metric icon |
+| `@powerkit_plugin_gpu_icon_freq` | icon | `󱓟` | Frequency metric icon |
 | `@powerkit_plugin_gpu_usage_warning_threshold` | number | `70` | Usage warning threshold (%) |
 | `@powerkit_plugin_gpu_usage_critical_threshold` | number | `90` | Usage critical threshold (%) |
 | `@powerkit_plugin_gpu_memory_warning_threshold` | number | `70` | Memory warning threshold (%) |
@@ -118,27 +157,34 @@ set -g @powerkit_plugin_gpu_cache_ttl "3"
 
 ## Metric Options
 
-| Value | Description | Example |
-|-------|-------------|---------|
-| `usage` | GPU utilization percentage | `45%` |
-| `memory` | GPU memory (format configurable) | `409M` or `409M / 4.1G` |
-| `temp` | GPU temperature | `72°C` |
-| `all` | All three metrics | Shorthand for `usage,memory,temp` |
+| Value | Description | Example | Availability |
+|-------|-------------|---------|--------------|
+| `usage` | GPU utilization percentage | `45%` | All GPUs |
+| `memory` | GPU memory (format configurable) | `409M` or `409M/4.1G` | NVIDIA, AMD, macOS |
+| `temp` | GPU temperature | `72°C` | NVIDIA, AMD, macOS |
+| `freq` | Current/max frequency | `1150/1900MHz` | Intel (others on request) |
+| `all` | All available metrics | Varies by GPU type | All GPUs |
+
+> **Note**: When `metric="all"` is used:
+> - **NVIDIA/AMD/macOS**: Expands to `usage,memory,temp`
+> - **Intel**: Expands to `usage,freq` (memory and temp not available)
 
 ## Memory Format Options
 
 | Format | Description | Example |
 |--------|-------------|---------|
-| `memory_use` | Used memory only (default) | `409M` |
-| `memory_usage` | Used / Total | `409M / 4.1G` |
+| `memory_use` | Used memory only | `409M` |
+| `memory_usage` | Used / Total | `409M/4.1G` |
 | `memory_percentage` | Percentage of allocation | `10%` |
+
+> **Note**: Memory metrics are only available for NVIDIA, AMD, and macOS GPUs. Intel GPUs use shared system memory.
 
 ## States
 
 | State | Condition | Visibility |
 |-------|-----------|------------|
 | `active` | GPU detected and readable | Visible |
-| `inactive` | No discrete GPU found | Hidden |
+| `inactive` | No supported GPU found | Hidden |
 
 ## Health Levels
 
@@ -167,6 +213,13 @@ Health is determined by the worst status across all displayed metrics.
 set -g @powerkit_plugins "gpu"
 ```
 
+### Intel GPU - Show Usage and Frequency
+
+```bash
+set -g @powerkit_plugins "gpu"
+set -g @powerkit_plugin_gpu_metric "usage,freq"
+```
+
 ### Show All Metrics
 
 ```bash
@@ -181,7 +234,7 @@ set -g @powerkit_plugins "gpu"
 set -g @powerkit_plugin_gpu_metric "usage"
 ```
 
-### Memory with Percentage
+### Memory with Percentage (NVIDIA/AMD)
 
 ```bash
 set -g @powerkit_plugins "gpu"
@@ -189,7 +242,7 @@ set -g @powerkit_plugin_gpu_metric "memory"
 set -g @powerkit_plugin_gpu_memory_format "memory_percentage"
 ```
 
-### Detailed Memory Display
+### Detailed Memory Display (NVIDIA/AMD)
 
 ```bash
 set -g @powerkit_plugins "gpu"
@@ -231,17 +284,9 @@ set -g @powerkit_plugin_gpu_show_only_on_threshold "true"
 set -g @powerkit_plugin_gpu_usage_warning_threshold "10"
 ```
 
-## Platform Support
+## GPU Detection Commands
 
-| Platform | Method | Metrics | Notes |
-|----------|--------|---------|-------|
-| Linux + NVIDIA | `nvidia-smi` | Usage, Memory, Temp | Full support |
-| Linux + AMD | Not supported | - | Future enhancement |
-| macOS | `powerkit-gpu` | Usage, Memory, Temp | Apple Silicon and Intel |
-
-## NVIDIA GPU Commands
-
-The plugin uses these nvidia-smi queries:
+### NVIDIA GPU
 
 ```bash
 # GPU utilization
@@ -255,40 +300,104 @@ nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits
 nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits
 ```
 
+### AMD GPU
+
+```bash
+# GPU utilization
+cat /sys/class/drm/card0/device/gpu_busy_percent
+
+# Temperature (millidegrees)
+cat /sys/class/drm/card0/device/hwmon/hwmon*/temp1_input
+
+# VRAM
+cat /sys/class/drm/card0/device/mem_info_vram_used
+cat /sys/class/drm/card0/device/mem_info_vram_total
+```
+
+### Intel GPU
+
+```bash
+# Current frequency (MHz)
+cat /sys/class/drm/card1/gt/gt0/rps_cur_freq_mhz
+
+# Maximum frequency (MHz)
+cat /sys/class/drm/card1/gt/gt0/rps_max_freq_mhz
+```
+
 ## Troubleshooting
 
 ### GPU Not Detected
 
-1. Check if nvidia-smi works (Linux):
+1. Check which GPU you have:
+   ```bash
+   lspci | grep -i vga
+   ```
+
+2. For NVIDIA - check if nvidia-smi works:
    ```bash
    nvidia-smi
    ```
 
-2. Check if powerkit-gpu binary exists (macOS):
+3. For AMD - check if sysfs files exist:
+   ```bash
+   ls /sys/class/drm/card*/device/gpu_busy_percent
+   ```
+
+4. For Intel - check if frequency files exist:
+   ```bash
+   ls /sys/class/drm/card*/gt/gt0/rps_cur_freq_mhz
+   ```
+
+5. For macOS - check if powerkit-gpu binary exists:
    ```bash
    ls -la ~/.tmux/plugins/tmux-powerkit/bin/macos/powerkit-gpu
    ```
 
-3. Compile the binary if missing (macOS):
+6. Compile the binary if missing (macOS):
    ```bash
    cd ~/.tmux/plugins/tmux-powerkit/bin/macos && make powerkit-gpu
    ```
 
 ### Plugin Shows "Inactive"
 
-- Normal on laptops without discrete GPU
-- Normal on systems with integrated graphics only
-- Verify GPU detection commands work
+- Normal on systems without a supported GPU
+- For integrated Intel graphics, ensure the i915 or xe driver is loaded
+- Verify GPU detection commands work (see above)
+
+### Intel GPU Shows High Usage When Idle
+
+The frequency-based usage calculation may show non-zero values even when idle because:
+- The GPU maintains a minimum frequency
+- Power management may boost frequency briefly
+
+This is normal behavior and reflects the GPU's frequency state, not actual computational workload.
 
 ### Multi-GPU Systems
 
-Currently shows data for the first GPU only. Multi-GPU selection is a future enhancement.
+Currently shows data for the first detected GPU only. Multi-GPU selection is a future enhancement.
 
 ## Performance Notes
 
 - nvidia-smi is relatively fast (~10-50ms)
+- AMD sysfs reads are very fast (~1ms)
+- Intel sysfs reads are very fast (~1ms)
 - Default cache TTL is 3 seconds
 - Higher cache_ttl recommended for battery-powered devices
+
+## Data Stored
+
+The plugin stores the following data via `plugin_data_set`:
+
+| Key | Description | Availability |
+|-----|-------------|--------------|
+| `gpu_type` | `nvidia`, `amd`, `intel`, or `macos` | All |
+| `available` | `1` if GPU detected, `0` otherwise | All |
+| `usage` | GPU utilization percentage | All |
+| `mem_used_mb` | Memory used in MB | NVIDIA, AMD, macOS |
+| `mem_total_mb` | Total memory in MB | NVIDIA, AMD, macOS |
+| `temp` | Temperature in °C | NVIDIA, AMD, macOS |
+| `freq_cur` | Current frequency in MHz | Intel |
+| `freq_max` | Maximum frequency in MHz | Intel |
 
 ## Related Plugins
 
