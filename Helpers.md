@@ -126,6 +126,7 @@ These helpers are documented in their respective plugin pages:
 | `bitwarden_password_selector` | [bitwarden](PluginBitwarden) | Copy password from vault |
 | `bitwarden_totp_selector` | [bitwarden](PluginBitwarden) | Copy TOTP code |
 | `jira_issue_selector` | [jira](PluginJira) | Browse and open Jira issues |
+| `kubernetes_selector` | [kubernetes](PluginKubernetes) | Switch context/namespace |
 | `pomodoro_timer` | [pomodoro](PluginPomodoro) | Control pomodoro timer |
 | `terraform_workspace_selector` | [terraform](PluginTerraform) | Switch Terraform workspace |
 

@@ -17,6 +17,7 @@ Provide consistent interactive experiences:
 ## Responsibilities
 
 Helpers MUST:
+- Source `helper_contract.sh` and call `helper_init`
 - Implement `helper_main()` as entry point
 - Use provided UI functions for display
 - Handle dispatch via `helper_dispatch()`
@@ -26,6 +27,7 @@ Helpers MUST NOT:
 - Implement UI rendering directly
 - Modify plugin data
 - Access internal plugin state
+- Source `ui_backend.sh` directly (loaded by contract)
 
 ## Helper Types
 
@@ -41,6 +43,41 @@ Helpers MUST NOT:
 | Function | Description |
 |----------|-------------|
 | `helper_main()` | Entry point, receives action as argument |
+
+## Optional Functions
+
+| Function | Description |
+|----------|-------------|
+| `helper_get_metadata()` | Set helper id, name, description, type |
+| `helper_get_actions()` | List available actions with descriptions |
+
+## Bootstrap Options
+
+### `helper_init` (Recommended)
+
+```bash
+. "$(dirname "${BASH_SOURCE[0]}")/../contract/helper_contract.sh"
+helper_init
+```
+
+- **Fast**: ~18ms startup time
+- Loads: core modules, utils, theme (cached), ui_backend
+- Use for: Most helpers (selectors, viewers, toasts with colors)
+
+### `helper_init --full`
+
+```bash
+. "$(dirname "${BASH_SOURCE[0]}")/../contract/helper_contract.sh"
+helper_init --full
+```
+
+- **Slow**: ~440ms startup time
+- Loads: Everything including contracts, renderer, plugins, keybindings
+- Use for: Helpers that need plugin registry or keybinding registration
+
+> **Note**: Theme colors are available in both modes. The theme is loaded from cache (~18ms) in minimal bootstrap.
+
+> **Note**: The helper contract automatically handles `set -e` compatibility during bootstrap. You can safely use `set -e` in your helpers.
 
 ## UI Functions
 
@@ -63,8 +100,8 @@ helper_confirm "Are you sure?" && do_action
 # Show popup
 helper_popup "title" "content"
 
-# Show toast notification (styles: simple, warning, error, success)
-toast "Message to display" "simple"
+# Show toast notification (styles: info, warning, error, success)
+toast "Message to display" "info"
 
 # Show in pager
 helper_pager "title" "long content..."
@@ -87,22 +124,53 @@ helper_main() {
     local action="${1:-default}"
 
     case "$action" in
-        select) _do_select ;;
-        view) _do_view ;;
-        *) _do_default ;;
+        select|"") _do_select ;;
+        view)      _do_view ;;
+        *)
+            echo "Unknown action: $action" >&2
+            return 1
+            ;;
     esac
 }
 
-helper_dispatch "helper_name" "$@"
+# Dispatch to handler (no helper name argument needed)
+helper_dispatch "$@"
 ```
 
 ## Example Implementation
 
 ```bash
 #!/usr/bin/env bash
+# =============================================================================
 # Helper: example_selector
+# Description: Example selector helper
+# Type: popup
+# =============================================================================
 
-. "${POWERKIT_ROOT}/src/contract/helper_contract.sh"
+# Source helper contract (handles all initialization)
+. "$(dirname "${BASH_SOURCE[0]}")/../contract/helper_contract.sh"
+helper_init
+# Note: ui_backend.sh is loaded by helper_contract.sh
+
+# =============================================================================
+# Metadata
+# =============================================================================
+
+helper_get_metadata() {
+    helper_metadata_set "id" "example_selector"
+    helper_metadata_set "name" "Example Selector"
+    helper_metadata_set "description" "Example selector helper"
+    helper_metadata_set "type" "popup"
+}
+
+helper_get_actions() {
+    echo "select - Select an item (default)"
+    echo "view - View all items"
+}
+
+# =============================================================================
+# Internal Functions
+# =============================================================================
 
 _get_items() {
     echo "item1"
@@ -117,7 +185,7 @@ _do_select() {
     selected=$(helper_filter "Select item:" "$items")
     [[ -z "$selected" ]] && return 1
 
-    toast "Selected: $selected" "success"
+    toast "Selected: $selected" "info"
     echo "$selected"
 }
 
@@ -127,17 +195,25 @@ _do_view() {
     helper_pager "Available Items" "$items"
 }
 
+# =============================================================================
+# Main Entry Point
+# =============================================================================
+
 helper_main() {
     local action="${1:-select}"
 
     case "$action" in
-        select) _do_select ;;
-        view) _do_view ;;
-        *) _do_select ;;
+        select|"") _do_select ;;
+        view)      _do_view ;;
+        *)
+            echo "Unknown action: $action" >&2
+            return 1
+            ;;
     esac
 }
 
-helper_dispatch "example_selector" "$@"
+# Dispatch to handler
+helper_dispatch "$@"
 ```
 
 ## Plugin-Associated Helpers
@@ -150,6 +226,7 @@ Some helpers are associated with specific plugins and documented in their plugin
 | `bitwarden_password_selector` | [bitwarden](PluginBitwarden) |
 | `bitwarden_totp_selector` | [bitwarden](PluginBitwarden) |
 | `jira_issue_selector` | [jira](PluginJira) |
+| `kubernetes_selector` | [kubernetes](PluginKubernetes) |
 | `pomodoro_timer` | [pomodoro](PluginPomodoro) |
 | `terraform_workspace_selector` | [terraform](PluginTerraform) |
 

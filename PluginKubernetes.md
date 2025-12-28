@@ -218,7 +218,28 @@ Example matches:
 
 ## Interactive Selectors
 
-Keybindings require `fzf` and `kubectl`:
+Keybindings require `fzf` or `gum` and `kubectl`.
+
+### Helper: kubernetes_selector
+
+Interactive context and namespace selector.
+
+#### Actions
+
+| Action | Description |
+|--------|-------------|
+| `context` | Select Kubernetes context (default) |
+| `namespace` | Select namespace in current context |
+
+#### Direct Execution
+
+```bash
+# Switch context
+./src/helpers/kubernetes_selector.sh context
+
+# Switch namespace
+./src/helpers/kubernetes_selector.sh namespace
+```
 
 ### Context Selector
 

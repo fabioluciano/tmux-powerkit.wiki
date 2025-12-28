@@ -5,9 +5,9 @@ Display fan speed (RPM) for system cooling fans.
 ## Screenshot
 
 ```
-󰈐 2500                         # Normal fan speed
-󰈑 4500                         # Fast fan speed (warning)
-󰈐 2.5k | 3.0k                  # Multiple fans (krpm format)
+󰈐 2.5k RPM                     # Single fan (icon_k format, default)
+󰈐 2.5k | 󰈐 3.0k RPM           # Multiple fans (icon_k format)
+󰈑 4.5k RPM                     # Fast fan speed (warning threshold)
 ```
 
 ## Requirements
@@ -49,8 +49,7 @@ set -g @powerkit_plugins "fan"
 
 # Display options
 set -g @powerkit_plugin_fan_source "auto"
-set -g @powerkit_plugin_fan_format "rpm"
-set -g @powerkit_plugin_fan_hide_when_idle "false"
+set -g @powerkit_plugin_fan_format "icon_k"
 set -g @powerkit_plugin_fan_selection "active"
 set -g @powerkit_plugin_fan_separator " | "
 
@@ -71,9 +70,8 @@ set -g @powerkit_plugin_fan_cache_ttl "5"
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `@powerkit_plugin_fan_source` | string | `auto` | Fan source: `auto`, `dell`, `thinkpad`, `hwmon` |
-| `@powerkit_plugin_fan_format` | string | `rpm` | Display format: `rpm`, `krpm`, `full` |
-| `@powerkit_plugin_fan_hide_when_idle` | bool | `false` | Hide when fan is idle (0 RPM) |
-| `@powerkit_plugin_fan_selection` | string | `active` | Fan selection: `active` or `all` |
+| `@powerkit_plugin_fan_format` | string | `icon_k` | Display format: `rpm`, `krpm`, `number`, `icon`, `icon_k` |
+| `@powerkit_plugin_fan_selection` | string | `active` | Fan selection: `active` (RPM > 0) or `all` (include idle) |
 | `@powerkit_plugin_fan_separator` | string | ` \| ` | Separator between multiple fans |
 | `@powerkit_plugin_fan_icon` | icon | `󰈐` | Normal fan icon |
 | `@powerkit_plugin_fan_icon_fast` | icon | `󰈑` | Fast fan icon (above warning) |
@@ -81,6 +79,13 @@ set -g @powerkit_plugin_fan_cache_ttl "5"
 | `@powerkit_plugin_fan_critical_threshold` | number | `6000` | Critical threshold in RPM |
 | `@powerkit_plugin_fan_cache_ttl` | number | `5` | Cache duration in seconds |
 | `@powerkit_plugin_fan_show_only_on_threshold` | bool | `false` | Only show when threshold exceeded |
+
+## Selection Modes
+
+| Value | Description |
+|-------|-------------|
+| `active` | Show all fans with RPM > 0 (default) |
+| `all` | Show all fans including idle (RPM = 0) |
 
 ## Source Options
 
@@ -93,11 +98,15 @@ set -g @powerkit_plugin_fan_cache_ttl "5"
 
 ## Format Options
 
-| Value | Example Output |
-|-------|----------------|
-| `rpm` | `2500` |
-| `krpm` | `2.5k` |
-| `full` | `2500 RPM` |
+| Value | Example Output (single fan) | Example Output (multiple fans) |
+|-------|-----------------------------|---------------------------------|
+| `icon_k` | `󰈐 2.5k RPM` (default) | `󰈐 2.5k \| 󰈐 3.0k RPM` |
+| `icon` | `󰈐 2500 RPM` | `󰈐 2500 \| 󰈐 3000 RPM` |
+| `rpm` | `2500 RPM` | `2500 \| 3000 RPM` |
+| `krpm` | `2.5k RPM` | `2.5k \| 3.0k RPM` |
+| `number` | `2500 RPM` | `2500 \| 3000 RPM` |
+
+**Note:** The "RPM" suffix appears only once at the end of the output.
 
 ## States
 
@@ -126,29 +135,39 @@ set -g @powerkit_plugin_fan_cache_ttl "5"
 
 ## Display Examples
 
-**Single fan (rpm format):**
+**Single fan (icon_k format - default):**
 ```
-󰈐 2500
-```
-
-**Single fan (krpm format):**
-```
-󰈐 2.5k
+󰈐 2.5k RPM
 ```
 
-**Single fan (full format):**
+**Single fan (icon format):**
 ```
 󰈐 2500 RPM
 ```
 
-**Fast fan (above warning):**
+**Single fan (rpm format):**
 ```
-󰈑 4500
+2500 RPM
 ```
 
-**Multiple fans:**
+**Fast fan (above warning threshold):**
 ```
-󰈐 2.5k | 3.0k
+󰈑 4.5k RPM
+```
+
+**Multiple fans (icon_k format):**
+```
+󰈐 1.2k | 󰈐 1.9k | 󰈐 4.0k RPM
+```
+
+**Multiple fans (icon format):**
+```
+󰈐 1187 | 󰈐 1885 | 󰈐 4005 RPM
+```
+
+**Multiple fans (rpm format):**
+```
+1187 | 1885 | 4005 RPM
 ```
 
 ## Linux Fan Sources
@@ -184,8 +203,8 @@ Checks tools in order:
 | Issue | Solution |
 |-------|----------|
 | No fan speed shown | Install `osx-cpu-temp` on macOS or check hwmon on Linux |
-| Fan shows 0 RPM | Fan may be idle; disable `hide_when_idle` to see |
-| Wrong fan selected | Use `selection=all` to see all fans |
+| Only one fan shown | Default `selection=active` shows all active fans; use `selection=all` to include idle |
+| Fan shows 0 RPM | Fan may be idle; use `selection=all` to see idle fans |
 | Dell fan not detected | Ensure `dell-smm-hwmon` kernel module is loaded |
 | ThinkPad fan not detected | Enable `thinkpad_acpi` with `fan_control=1` |
 

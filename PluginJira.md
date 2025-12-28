@@ -92,7 +92,8 @@ set -g @powerkit_plugin_jira_cache_ttl "300"
 | `@powerkit_plugin_jira_keybinding_issues` | string | `` | Keybinding for issue selector |
 | `@powerkit_plugin_jira_popup_width` | string | `80%` | Popup width |
 | `@powerkit_plugin_jira_popup_height` | string | `80%` | Popup height |
-| `@powerkit_plugin_jira_cache_ttl` | number | `300` | Cache duration (5 minutes) |
+| `@powerkit_plugin_jira_cache_ttl` | number | `300` | Cache duration for plugin (5 minutes) |
+| `@powerkit_plugin_jira_selector_cache_ttl` | number | `7200` | Cache duration for issue selector (2 hours) |
 | `@powerkit_plugin_jira_show_only_on_threshold` | bool | `false` | Only show when has issues |
 
 ## States
@@ -155,7 +156,7 @@ set -g @powerkit_plugin_jira_jql "assignee=currentuser() AND due <= endOfWeek() 
 
 ## Helper: jira_issue_selector
 
-Interactive issue browser with fzf.
+Interactive issue browser with fzf/gum.
 
 ### Trigger
 
@@ -167,8 +168,28 @@ Interactive issue browser with fzf.
 
 - Browse assigned issues with fuzzy search
 - See issue key, summary, status, and priority
+- **Automatic flagged issue detection**
+- Issues grouped by section (Flagged, In Progress, Backlog)
 - Press Enter to open issue in browser
 - Press Escape to cancel
+
+### Issue Sections
+
+Issues are automatically grouped into sections:
+
+| Section | Condition | Color |
+|---------|-----------|-------|
+| **FLAGGED** | Jira flagged field is set, or status contains blocked/impediment/waiting/on hold/paused | Red |
+| **IN PROGRESS** | Status category is "In Progress" | Blue |
+| **BACKLOG** | All other issues (To Do, etc.) | Yellow |
+
+### Flagged Issue Detection
+
+The selector detects flagged issues through multiple methods:
+
+1. **Jira flagged field**: Standard `flagged` field set to true or "Impediment"
+2. **Custom fields**: Fields with names containing "flagged" or "impediment"
+3. **Status keywords**: Status name contains: `blocked`, `impediment`, `waiting`, `on hold`, `paused`
 
 ### Actions
 

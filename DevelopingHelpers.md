@@ -8,19 +8,82 @@ Create a file in `src/helpers/<name>.sh`:
 
 ```bash
 #!/usr/bin/env bash
+# =============================================================================
 # Helper: <name>
 # Description: <brief description>
+# Type: popup
+# =============================================================================
 
-POWERKIT_ROOT="${POWERKIT_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
-. "${POWERKIT_ROOT}/src/contract/helper_contract.sh"
+# Source helper base (handles all initialization)
+# Using minimal bootstrap for faster startup
+. "$(dirname "${BASH_SOURCE[0]}")/../contract/helper_contract.sh"
+helper_init
+# Note: ui_backend.sh is loaded by helper_contract.sh
 
-helper_main() {
-    local action="${1:-default}"
-    # Implementation
+# =============================================================================
+# Metadata
+# =============================================================================
+
+helper_get_metadata() {
+    helper_metadata_set "id" "<name>"
+    helper_metadata_set "name" "Display Name"
+    helper_metadata_set "description" "Brief description"
+    helper_metadata_set "type" "popup"
 }
 
-helper_dispatch "<name>" "$@"
+helper_get_actions() {
+    echo "select - Default action"
+    echo "list - List items"
+}
+
+# =============================================================================
+# Main Entry Point
+# =============================================================================
+
+helper_main() {
+    local action="${1:-select}"
+
+    case "$action" in
+        select|"") _do_select ;;
+        list)      _do_list ;;
+        *)
+            echo "Unknown action: $action" >&2
+            return 1
+            ;;
+    esac
+}
+
+# Dispatch to handler
+helper_dispatch "$@"
 ```
+
+## Bootstrap Options
+
+### `helper_init` (Recommended)
+
+```bash
+. "$(dirname "${BASH_SOURCE[0]}")/../contract/helper_contract.sh"
+helper_init
+```
+
+- **Fast**: ~18ms startup time
+- Loads: core modules, utils, theme (cached), ui_backend
+- Use for: Most helpers (selectors, viewers, toasts with colors)
+
+### `helper_init --full`
+
+```bash
+. "$(dirname "${BASH_SOURCE[0]}")/../contract/helper_contract.sh"
+helper_init --full
+```
+
+- **Slow**: ~440ms startup time
+- Loads: Everything including contracts, renderer, plugins, keybindings
+- Use for: Helpers that need plugin registry or keybinding registration
+
+> **Note**: Theme colors are available in both modes. The theme is loaded from cache (~18ms) in minimal bootstrap.
+
+> **Note**: The helper contract automatically handles `set -e` compatibility during bootstrap. You can safely use `set -e` in your helpers.
 
 ## UI Functions
 
@@ -58,8 +121,8 @@ pass=$(helper_password "Enter password:")
 ### Display
 
 ```bash
-# Toast notification (styles: simple, warning, error, success)
-toast "Operation complete!" "success"
+# Toast notification (styles: info, warning, error, success)
+toast "Operation complete!" "info"
 
 # Popup window
 helper_popup "Title" "Content to display"
@@ -82,11 +145,26 @@ helper_copy_notify "$value" "Copied!"
 
 ```bash
 #!/usr/bin/env bash
+# =============================================================================
 # Helper: theme_selector
 # Description: Interactive theme selection
+# Type: popup
+# =============================================================================
 
-POWERKIT_ROOT="${POWERKIT_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
-. "${POWERKIT_ROOT}/src/contract/helper_contract.sh"
+. "$(dirname "${BASH_SOURCE[0]}")/../contract/helper_contract.sh"
+helper_init
+
+helper_get_metadata() {
+    helper_metadata_set "id" "theme_selector"
+    helper_metadata_set "name" "Theme Selector"
+    helper_metadata_set "description" "Select and apply themes"
+    helper_metadata_set "type" "popup"
+}
+
+helper_get_actions() {
+    echo "select - Browse and apply themes (default)"
+    echo "preview - List available themes"
+}
 
 _get_themes() {
     local theme_dir="$POWERKIT_ROOT/src/themes"
@@ -115,7 +193,7 @@ _apply_theme() {
     # Trigger reload
     tmux refresh-client -S
 
-    toast "Theme: $theme/$variant" "success"
+    toast "Theme: $theme/$variant" "info"
 }
 
 _do_select() {
@@ -144,13 +222,16 @@ helper_main() {
     local action="${1:-select}"
 
     case "$action" in
-        select) _do_select ;;
-        preview) _do_preview ;;
-        *) _do_select ;;
+        select|"") _do_select ;;
+        preview)   _do_preview ;;
+        *)
+            echo "Unknown action: $action" >&2
+            return 1
+            ;;
     esac
 }
 
-helper_dispatch "theme_selector" "$@"
+helper_dispatch "$@"
 ```
 
 ## Triggering Helpers
@@ -199,7 +280,7 @@ _do_action() {
         return 1
     }
 
-    toast "Success!" "success"
+    toast "Success!" "info"
 }
 ```
 
@@ -218,11 +299,13 @@ POWERKIT_DEBUG=true ./src/helpers/my_helper.sh
 
 ## Best Practices
 
-1. **Default action**: Always handle missing action
-2. **Error feedback**: Use `toast` with "error" style for errors
-3. **Cancellation**: Handle empty selection gracefully
-4. **Clipboard**: Offer copy option when appropriate
-5. **Documentation**: Document available actions
+1. **Use `helper_init`**: Prefer minimal bootstrap for faster startup
+2. **Default action**: Always handle missing action
+3. **Error feedback**: Use `toast` with "error" style for errors
+4. **Cancellation**: Handle empty selection gracefully
+5. **Clipboard**: Offer copy option when appropriate
+6. **Documentation**: Document available actions in `helper_get_actions()`
+7. **Avoid `[[ ]] &&` with `set -e`**: Use `if/then` instead for compatibility
 
 ## Related
 

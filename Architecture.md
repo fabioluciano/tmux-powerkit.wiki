@@ -17,6 +17,12 @@ src/
 ├── core/           # Core framework
 ├── contract/       # Contract definitions
 ├── renderer/       # Visual rendering
+│   ├── entities/   # Entity renderers (session, windows, plugins)
+│   ├── compositor.sh     # Layout composition
+│   ├── styles.sh         # Pane/message styles
+│   ├── separator.sh      # Powerline separators
+│   ├── segment_builder.sh # Plugin segments
+│   └── color_resolver.sh  # Color resolution
 ├── plugins/        # Status bar plugins
 ├── helpers/        # Interactive UI helpers
 ├── themes/         # Color definitions
@@ -51,6 +57,40 @@ Visual presentation:
 - Build segments with separators
 - Apply tmux formatting codes
 - **Never** collect data or run commands
+
+#### Entity-Based Architecture
+
+The renderer uses an entity-based architecture where each status bar component is an independent entity:
+
+| Entity | Location | Responsibility |
+|--------|----------|----------------|
+| **session** | `entities/session.sh` | Session indicator (icon + name) |
+| **windows** | `entities/windows.sh` | Window list formatting |
+| **plugins** | `entities/plugins.sh` | Plugin segments (delegates to segment_builder) |
+
+Each entity implements:
+- `{entity}_render(side)` - Returns formatted content
+- `{entity}_get_bg()` - Returns background color for separator transitions
+
+#### Compositor
+
+The compositor (`compositor.sh`) orchestrates entity placement:
+- Reads `@powerkit_bar_layout` (single/double)
+- Reads `@powerkit_status_order` (session,plugins or plugins,session)
+- Calls each entity's render function
+- Inserts separators between entities
+- Applies final layout to tmux
+
+#### Key Modules
+
+| Module | Purpose |
+|--------|---------|
+| `renderer.sh` | High-level orchestration |
+| `compositor.sh` | Layout composition |
+| `styles.sh` | Pane borders, messages, clock |
+| `segment_builder.sh` | Plugin segment building |
+| `separator.sh` | Powerline separator glyphs |
+| `color_resolver.sh` | State/health to color mapping |
 
 ### Themes (`src/themes/`)
 
