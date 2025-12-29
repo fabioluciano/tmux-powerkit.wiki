@@ -142,7 +142,23 @@ plugin_collect() {
 }
 ```
 
-### Layer 4: Theme Color Cache
+### Layer 4: Rendered Output Cache
+
+**Purpose**: Cache the final rendered status bar output for instant display.
+
+**TTL**: Matches `status-interval` (default: 5 seconds).
+
+**Cache Key**: `rendered_<side>` (e.g., `rendered_right`)
+
+**How it works**:
+1. When tmux calls `#(powerkit-render)`, check if rendered output is cached
+2. If cached and fresh → return immediately (prevents "not ready" message)
+3. If stale or missing → show loading placeholder, render in background
+4. Background render updates cache for next cycle
+
+This prevents the tmux "not ready" message that appears when `#()` commands take too long to execute.
+
+### Layer 5: Theme Color Cache
 
 **Purpose**: Cache computed theme colors with variants.
 
@@ -170,6 +186,79 @@ load_theme() {
     cache_set "$cache_key" "$(serialize_theme_colors)"
 }
 ```
+
+## Lazy Loading (Stale-While-Revalidate)
+
+PowerKit implements a **Stale-While-Revalidate** strategy for plugin data collection. This ensures the status bar never blocks waiting for slow operations like API calls or external commands.
+
+### How It Works
+
+```
+                    Cache Age
+    ├────────────────┼────────────────┼────────────────┤
+    0               TTL            TTL×3            ∞
+    │                │                │                │
+    │   FRESH        │    STALE       │   VERY OLD     │
+    │   (return)     │ (return+bg)    │   (block)      │
+    │                │                │                │
+```
+
+| State | Condition | Behavior |
+|-------|-----------|----------|
+| **FRESH** | age ≤ TTL | Return cached data immediately |
+| **STALE** | TTL < age ≤ TTL×3 | Return stale data + spawn background refresh |
+| **VERY OLD** | age > TTL×3 | Synchronous (blocking) refresh |
+| **MISSING** | No cache | Synchronous (blocking) refresh |
+
+### Why TTL×3?
+
+- **TTL** = ideal refresh interval (e.g., 300s for weather)
+- **TTL×3** = maximum acceptable staleness (e.g., 900s)
+- Ensures data eventually refreshes even if background tasks fail
+
+### Configuration
+
+```bash
+# Enable/disable lazy loading (default: true)
+set -g @powerkit_lazy_loading "true"
+
+# Stale multiplier (default: 3)
+set -g @powerkit_stale_multiplier "3"
+```
+
+### Performance Impact
+
+| Scenario | Time | Behavior |
+|----------|------|----------|
+| FRESH cache | ~20ms | Instant return |
+| STALE cache | ~40ms | Return stale + background refresh |
+| MISSING/VERY OLD | 5-30s | Blocks (only on first load or very old data) |
+
+### Loading Placeholder
+
+When no cached data is available (first startup or after cache clear), PowerKit shows an animated loading placeholder:
+
+```
+ Loading...
+```
+
+The loading placeholder:
+- Uses theme colors (respects your selected theme)
+- Displays animated spinner
+- Uses configured edge separator style
+
+### Background Refresh
+
+Background refresh uses lock files to prevent concurrent refreshes:
+
+```bash
+# Lock files are stored alongside cache
+~/.cache/tmux-powerkit/data/.lock_plugin_<name>
+
+# Lock timeout: 60 seconds (stale locks are automatically cleaned)
+```
+
+---
 
 ## Cache Location
 

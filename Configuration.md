@@ -80,8 +80,6 @@ See [Themes](Themes) for detailed theme documentation.
 set -g @powerkit_status_interval "5"
 set -g @powerkit_status_position "top"
 set -g @powerkit_status_justify "left"
-set -g @powerkit_status_left_length "100"
-set -g @powerkit_status_right_length "500"
 set -g @powerkit_bar_layout "single"
 set -g @powerkit_status_order "session,plugins"
 ```
@@ -91,8 +89,6 @@ set -g @powerkit_status_order "session,plugins"
 | `@powerkit_status_interval` | number | `"5"` | Status bar refresh interval (seconds) |
 | `@powerkit_status_position` | enum | `"top"` | Status bar position: `top`, `bottom` |
 | `@powerkit_status_justify` | enum | `"left"` | Window list alignment: `left`, `centre`, `right` |
-| `@powerkit_status_left_length` | number | `"100"` | Maximum length of status-left |
-| `@powerkit_status_right_length` | number | `"500"` | Maximum length of status-right |
 | `@powerkit_bar_layout` | enum | `"single"` | Status bar layout: `single`, `double` |
 | `@powerkit_status_order` | string | `"session,plugins"` | Element order in status bar |
 
@@ -337,6 +333,29 @@ See [Keybindings](Keybindings) for complete keybinding reference.
 
 PowerKit caches plugin data to improve performance.
 
+### Lazy Loading (Stale-While-Revalidate)
+
+PowerKit uses a Stale-While-Revalidate strategy to ensure the status bar never blocks on slow operations.
+
+```bash
+# Enable/disable lazy loading (default: true)
+set -g @powerkit_lazy_loading "true"
+
+# Stale multiplier - how long stale data can be shown (default: 3)
+# With TTL=300s and multiplier=3, data up to 900s old can be returned
+set -g @powerkit_stale_multiplier "3"
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `@powerkit_lazy_loading` | bool | `"true"` | Enable stale-while-revalidate for plugin data |
+| `@powerkit_stale_multiplier` | number | `"3"` | Maximum staleness as multiple of TTL |
+
+**How it works:**
+- **FRESH** (age ≤ TTL): Return cached data immediately
+- **STALE** (TTL < age ≤ TTL×3): Return stale data + refresh in background
+- **VERY OLD** (age > TTL×3): Synchronous refresh (blocking)
+
 ### Clear Cache
 
 ```bash
@@ -360,6 +379,8 @@ Common TTL values:
 - Medium: `300` (5 minutes) - moderate updates
 - Long: `3600` (1 hour) - slow-changing data
 - Day: `86400` (24 hours) - rarely changing data
+
+See [Caching](Caching) for detailed caching documentation.
 
 ---
 
