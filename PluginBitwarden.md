@@ -17,7 +17,7 @@ Display Bitwarden vault status with interactive password and TOTP selectors for 
 | Platform | macOS, Linux |
 | Dependencies | `bw` (Bitwarden CLI) or `rbw` (unofficial Rust client) |
 | Content Type | dynamic |
-| Presence | conditional (hidden when unauthenticated) |
+| Presence | conditional (hidden when unauthenticated, or when locked if `show_only_when_unlocked` is enabled) |
 
 ## Installation
 
@@ -85,6 +85,7 @@ set -g @powerkit_plugin_bitwarden_popup_unlock_height "30%"
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
+| `@powerkit_plugin_bitwarden_show_only_when_unlocked` | bool | `false` | Only show plugin when vault is unlocked |
 | `@powerkit_plugin_bitwarden_cache_ttl` | number | `60` | Cache duration (bw status is slow) |
 | `@powerkit_plugin_bitwarden_icon` | icon | `󰌋` | Default icon |
 | `@powerkit_plugin_bitwarden_icon_locked` | icon | `󰌾` | Locked vault icon |
@@ -104,7 +105,9 @@ set -g @powerkit_plugin_bitwarden_popup_unlock_height "30%"
 | State | Condition |
 |-------|-----------|
 | `active` | Vault is locked or unlocked (logged in) |
-| `inactive` | Not logged in (unauthenticated) |
+| `inactive` | Not logged in (unauthenticated), or locked when `show_only_when_unlocked` is enabled |
+
+> **Note:** With `show_only_when_unlocked` enabled, the plugin is only visible when the vault is unlocked. This is useful for a cleaner status bar when you don't need to see the "Locked" status.
 
 ## Health Levels
 
@@ -154,6 +157,15 @@ set -g @powerkit_plugin_bitwarden_popup_height "90%"
 ```bash
 set -g @powerkit_plugins "bitwarden"
 set -g @powerkit_plugin_bitwarden_cache_ttl "30"
+```
+
+### Show Only When Unlocked
+
+Hide the plugin when the vault is locked (only show when unlocked):
+
+```bash
+set -g @powerkit_plugins "bitwarden"
+set -g @powerkit_plugin_bitwarden_show_only_when_unlocked "true"
 ```
 
 ## Keybindings

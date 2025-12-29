@@ -101,12 +101,24 @@ set -g @powerkit_status_order "session,plugins"
 
 ### Status Order
 
-Controls the order of elements in the status bar:
+Controls the order and layout of elements in the status bar.
+
+**2-element orders** (auto-expanded with windows):
 
 | Value | Description |
 |-------|-------------|
-| `session,plugins` | Session/windows on left, plugins on right (default) |
-| `plugins,session` | Plugins on left, session/windows on right |
+| `session,plugins` | Session+windows on left, plugins on right (default) |
+| `plugins,session` | Plugins on left, windows+session on right |
+
+**3-element orders** enable **CENTERED layout**:
+
+| Value | Description |
+|-------|-------------|
+| `session,windows,plugins` | Session LEFT, windows CENTER, plugins RIGHT |
+| `plugins,windows,session` | Plugins LEFT, windows CENTER, session RIGHT |
+| `session,plugins,windows` | Session LEFT, plugins CENTER, windows RIGHT |
+
+Any element in the middle position will be automatically centered in the status bar
 
 ---
 
@@ -132,6 +144,9 @@ set -g @powerkit_elements_spacing "false"
 |-------|-------------|------------|-------------|
 | `normal` | `` | `` | Solid powerline arrows |
 | `rounded` | `` | `` | Rounded powerline |
+| `slant` | `` | `` | Slanted diagonal |
+| `slantup` | `` | `` | Upward slant |
+| `trapezoid` | `` | `` | Trapezoid shape |
 | `flame` | `` | `` | Flame/fire style |
 | `pixel` | `` | `` | Pixelated blocks |
 | `honeycomb` | `` | `` | Hexagonal pattern |
@@ -285,6 +300,8 @@ set -g @powerkit_cache_clear_key "M-x"
 set -g @powerkit_log_viewer_key "M-l"
 set -g @powerkit_log_viewer_width "90%"
 set -g @powerkit_log_viewer_height "80%"
+
+set -g @powerkit_reload_config_key "r"
 ```
 
 | Option | Type | Default | Description |
@@ -300,6 +317,7 @@ set -g @powerkit_log_viewer_height "80%"
 | `@powerkit_log_viewer_key` | key | `"M-l"` | Log viewer (prefix + key) |
 | `@powerkit_log_viewer_width` | string | `"90%"` | Log viewer popup width |
 | `@powerkit_log_viewer_height` | string | `"80%"` | Log viewer popup height |
+| `@powerkit_reload_config_key` | key | `"r"` | Reload tmux config (prefix + key) |
 
 ### Key Notation
 
