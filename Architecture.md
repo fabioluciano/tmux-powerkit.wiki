@@ -40,6 +40,7 @@ Orchestration and infrastructure:
 - **cache.sh**: TTL-based caching
 - **options.sh**: Option management
 - **logger.sh**: Logging system
+- **binary_manager.sh**: macOS native binary download manager
 
 ### Plugins (`src/plugins/`)
 
@@ -140,10 +141,50 @@ When `stale=1`, the renderer applies `@powerkit_stale_color_variant` (default: `
 2. **DISCOVER**: Parse `@powerkit_plugins`
 3. **VALIDATE**: Check contract compliance
 4. **INITIALIZE**: Call `declare_options`, `setup_keybindings`
-5. **COLLECT**: Cache check → `plugin_collect()` → store data
+5. **COLLECT**: Cache check → `plugin_check_dependencies()` → `plugin_collect()` → store data
 6. **RESOLVE**: Get state/health/context
 7. **RENDER**: Build segments with colors/icons
 8. **OUTPUT**: Apply to tmux status bar
+
+## macOS Binary System
+
+Some plugins require native macOS binaries for hardware access. These binaries are **not in the repository** - they are downloaded on-demand from GitHub releases.
+
+### Flow
+
+```
+Plugin startup:
+  plugin_check_dependencies()
+       ↓
+  require_macos_binary("powerkit-gpu", "gpu")
+       ↓
+  Binary exists? → Yes → Continue
+       ↓ No
+  Track in _MISSING_BINARIES_FILE
+       ↓
+After all plugins collected:
+  binary_prompt_missing()
+       ↓
+  Show single popup with all missing binaries
+       ↓
+  User chooses: Yes/Select/No
+       ↓
+  Download from GitHub releases
+       ↓
+  Store decision in cache (24h TTL)
+```
+
+### Affected Plugins
+
+| Plugin | Binary | Purpose |
+|--------|--------|---------|
+| gpu | `powerkit-gpu` | GPU utilization via IOKit |
+| temperature | `powerkit-temperature` | CPU temp via SMC |
+| microphone | `powerkit-microphone` | Mic mute via CoreAudio |
+| nowplaying | `powerkit-nowplaying` | Media info via ScriptingBridge |
+| brightness | `powerkit-brightness` | Brightness via DisplayServices |
+
+See [macOS Binaries](MacOSBinaries) for detailed documentation.
 
 ## Color Resolution
 
@@ -180,3 +221,4 @@ See [Caching System](Caching) for detailed documentation.
 - [Theme Contract](ContractTheme) - Theme interface
 - [Developing Plugins](DevelopingPlugins) - Create plugins
 - [Caching System](Caching) - Cache architecture and optimization
+- [macOS Binaries](MacOSBinaries) - Native binary download system

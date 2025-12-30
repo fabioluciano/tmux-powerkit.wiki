@@ -36,6 +36,27 @@ plugin_check_dependencies() {
 }
 ```
 
+### macOS Native Binaries
+
+For plugins requiring native macOS binaries (hardware access, system APIs):
+
+```bash
+plugin_check_dependencies() {
+    # Require native binary (downloaded on-demand from GitHub releases)
+    require_macos_binary "powerkit-gpu" "gpu" || return 1
+
+    return 0
+}
+```
+
+When the binary is missing:
+1. It's tracked for batch prompting
+2. A popup shows all missing binaries after plugin initialization
+3. User decides whether to download
+4. Decision is cached for 24h
+
+See [macOS Binaries](MacOSBinaries) for details on creating native binaries.
+
 ## Step 2: Options
 
 Declare configurable options:
@@ -313,3 +334,4 @@ POWERKIT_ROOT="$(pwd)" ./bin/powerkit-plugin example
 - [Plugin Contract](ContractPlugin) - Contract specification
 - [Architecture](Architecture) - System overview
 - [Configuration](Configuration) - Option types
+- [macOS Binaries](MacOSBinaries) - Native binary system
