@@ -55,10 +55,6 @@ declare -gA THEME_COLORS=(
     # Messages
     [message-bg]="#1a1b26"        # Message background
     [message-fg]="#c0caf5"        # Message text
-
-    # Additional
-    [accent]="#bb9af7"            # Accent color
-    [border]="#3b4261"            # Border color
 )
 ```
 

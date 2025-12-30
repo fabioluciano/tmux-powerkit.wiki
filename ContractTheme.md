@@ -59,10 +59,6 @@ declare -gA THEME_COLORS=(
     # Messages
     [message-bg]="#..."          # Message background
     [message-fg]="#..."          # Message foreground
-
-    # Additional
-    [accent]="#..."              # Accent color
-    [border]="#..."              # Default border color
 )
 ```
 
@@ -83,7 +79,6 @@ The color generator creates 6 variants for each base color:
 
 - `window-active-base`, `window-inactive-base`
 - `ok-base`, `good-base`, `info-base`, `warning-base`, `error-base`, `disabled-base`
-- `accent`, `border`
 
 ### Usage in Renderer
 
@@ -136,10 +131,6 @@ declare -gA THEME_COLORS=(
     # Messages
     [message-bg]="#1a1b26"
     [message-fg]="#c0caf5"
-
-    # Additional
-    [accent]="#bb9af7"
-    [border]="#3b4261"
 )
 ```
 

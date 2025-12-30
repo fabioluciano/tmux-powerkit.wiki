@@ -71,6 +71,31 @@ plugin_collect() {
 }
 ```
 
+### Handling API Failures (Stale-While-Revalidate)
+
+For plugins that depend on external APIs or commands that may fail, **return `1` from `plugin_collect()`** to trigger the stale-while-revalidate behavior:
+
+```bash
+plugin_collect() {
+    local result
+    result=$(safe_curl "$api_url" 5) || return 1  # Return 1 on failure
+
+    # If we get here, API call succeeded
+    plugin_data_set "value" "$result"
+}
+```
+
+When `plugin_collect()` returns `1`:
+1. The lifecycle preserves the previous cached data
+2. The output is marked as `stale=1`
+3. The renderer applies darker colors as visual feedback
+4. Users see slightly dimmed plugin indicating cached data is displayed
+
+This is ideal for:
+- Weather APIs (may timeout or rate-limit)
+- GitHub/GitLab APIs (may be unreachable)
+- Any external service that might fail intermittently
+
 ## Step 4: Content Type and Presence
 
 ```bash

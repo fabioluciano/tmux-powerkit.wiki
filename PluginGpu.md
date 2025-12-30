@@ -55,19 +55,24 @@ This plugin uses a native macOS binary for efficient GPU metric collection on Ap
 
 | Property | Value |
 |----------|-------|
-| **Binary** | `bin/macos/powerkit-gpu` |
-| **Source** | `bin/macos/powerkit-gpu.m` |
+| **Binary** | `bin/powerkit-gpu` |
+| **Source** | `src/native/macos/powerkit-gpu.m` |
 | **Frameworks** | IOKit, Foundation |
 
-### Compilation
+### Automatic Download
+
+The binary is **downloaded automatically** from GitHub Releases when you first enable this plugin on macOS. A confirmation dialog will ask if you want to download it.
+
+### Manual Compilation
 
 ```bash
-cd bin/macos && make powerkit-gpu
+cd src/native/macos && make powerkit-gpu
+cp powerkit-gpu ../../bin/
 ```
 
 ### Fallback
 
-If the binary is not available, the plugin returns `inactive` state on macOS.
+If the binary is not available and you decline the download, the plugin returns `inactive` state on macOS (no fallback method available).
 
 ## Installation
 
@@ -350,12 +355,13 @@ cat /sys/class/drm/card1/gt/gt0/rps_max_freq_mhz
 
 5. For macOS - check if powerkit-gpu binary exists:
    ```bash
-   ls -la ~/.tmux/plugins/tmux-powerkit/bin/macos/powerkit-gpu
+   ls -la ~/.tmux/plugins/tmux-powerkit/bin/powerkit-gpu
    ```
 
 6. Compile the binary if missing (macOS):
    ```bash
-   cd ~/.tmux/plugins/tmux-powerkit/bin/macos && make powerkit-gpu
+   cd ~/.tmux/plugins/tmux-powerkit/src/native/macos && make powerkit-gpu
+   cp powerkit-gpu ../../bin/
    ```
 
 ### Plugin Shows "Inactive"

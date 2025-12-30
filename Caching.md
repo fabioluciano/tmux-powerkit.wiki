@@ -203,12 +203,15 @@ PowerKit implements a **Stale-While-Revalidate** strategy for plugin data collec
     │                │                │                │
 ```
 
-| State | Condition | Behavior |
-|-------|-----------|----------|
-| **FRESH** | age ≤ TTL | Return cached data immediately |
-| **STALE** | TTL < age ≤ TTL×3 | Return stale data + spawn background refresh |
-| **VERY OLD** | age > TTL×3 | Synchronous (blocking) refresh |
-| **MISSING** | No cache | Synchronous (blocking) refresh |
+| State | Condition | Behavior | Visual |
+|-------|-----------|----------|--------|
+| **FRESH** | age ≤ TTL | Return cached data immediately | Normal colors |
+| **STALE WINDOW** | TTL < age ≤ TTL×3 | Return cache + spawn background refresh | Normal colors |
+| **VERY OLD** | age > TTL×3 | Synchronous (blocking) refresh | Normal colors |
+| **MISSING** | No cache | Synchronous (blocking) refresh | Loading placeholder |
+| **COLLECTION FAILED** | API/command failed | Return previous cache | `-darker` colors |
+
+**Note:** The visual stale indicator (`-darker` colors) is **only** shown when collection actually fails, not during normal cache aging. This prevents plugins from constantly appearing "stale" when their TTL is close to the tmux `status-interval`.
 
 ### Why TTL×3?
 
@@ -224,7 +227,62 @@ set -g @powerkit_lazy_loading "true"
 
 # Stale multiplier (default: 3)
 set -g @powerkit_stale_multiplier "3"
+
+# Visual stale indicator color variant (default: -darker)
+# Applied to background colors when displaying stale data
+# Options: -darker, -darkest, -lighter, -lightest
+set -g @powerkit_stale_color_variant "-darkest"
 ```
+
+### Visual Stale Indication
+
+PowerKit provides visual feedback (darker colors) **only when data collection actually fails**, not during normal cache aging. This is an important architectural distinction:
+
+- **Normal aging**: Cache is older than TTL but background refresh is working → Normal colors
+- **Collection failure**: API timeout, command error, network issue → Darker colors
+
+**When stale indicator appears:**
+
+1. `plugin_collect()` returns non-zero (failure)
+2. Lifecycle preserves previous cache but marks output with `stale=1`
+3. Renderer applies `@powerkit_stale_color_variant` (default: `-darker`) to backgrounds
+4. User sees slightly dimmer colors, indicating a problem occurred
+
+**Lifecycle Output Format:**
+
+```
+icon<US>content<US>state<US>health<US>stale
+```
+
+Where:
+- `<US>` = Unit Separator (ASCII 31, `\x1f`)
+- `stale` = `0` (fresh) or `1` (stale/cached)
+
+**When stale=1 is set:**
+
+- `plugin_collect()` returned non-zero (failure)
+- Previous valid cache exists and is within stale window (TTL×3)
+- Examples: API timeout, command error, network unreachable
+
+**When stale=1 is NOT set:**
+
+- Normal cache aging (TTL < age ≤ TTL×3) with successful background refresh
+- Fresh data (age ≤ TTL)
+- Synchronous collection (very old or missing cache)
+
+**Color transformation:**
+
+```
+Normal (stale=0):
+  content_bg: ok-base (#9ece6a)
+  icon_bg: ok-base-lighter (#b0e08a)
+
+Stale (stale=1):
+  content_bg: ok-base-darker (#7ca555)
+  icon_bg: ok-base-darker (#7ca555)
+```
+
+This provides subtle visual feedback without disrupting the status bar appearance.
 
 ### Performance Impact
 

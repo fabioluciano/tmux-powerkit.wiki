@@ -110,7 +110,11 @@ plugin_collect() → plugin_data_set()
      ↓
 plugin_get_state() + plugin_get_health()
      ↓
-Renderer: resolve_plugin_colors(state, health)
+Lifecycle: Output format (5 fields)
+  icon<US>content<US>state<US>health<US>stale
+     ↓
+Renderer: resolve_plugin_colors_full(state, health, context, stale)
+  - If stale=1: Apply -darker variant to backgrounds
      ↓
 plugin_render() → text only
      ↓
@@ -118,6 +122,17 @@ Renderer: build_segment(text, colors, icon)
      ↓
 Output: #[fg=...,bg=...]text
 ```
+
+### Stale Data Indication
+
+The lifecycle tracks data freshness and marks output with a `stale` flag (5th field):
+
+| Field | Value | Meaning |
+|-------|-------|---------|
+| `stale` | `0` | Fresh data (normal colors) |
+| `stale` | `1` | Cached/stale data (darker colors) |
+
+When `stale=1`, the renderer applies `@powerkit_stale_color_variant` (default: `-darker`) to background colors, providing visual feedback that cached data is displayed.
 
 ## Plugin Lifecycle
 

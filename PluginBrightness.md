@@ -24,18 +24,25 @@ Display screen brightness level with multi-monitor support and context-aware ico
 
 ### macOS (Recommended)
 
-The plugin includes a native helper that uses the DisplayServices API for reliable brightness reading on Apple Silicon. To compile:
+The binary is **downloaded automatically** from GitHub Releases when you first enable this plugin on macOS. A confirmation dialog will ask if you want to download it.
+
+**No manual installation required!**
+
+### macOS (Manual Compilation)
+
+If you prefer to compile manually:
 
 ```bash
-cd ~/.tmux/plugins/tmux-powerkit/bin/macos
-make
+cd ~/.tmux/plugins/tmux-powerkit/src/native/macos
+make powerkit-brightness
+cp powerkit-brightness ../../bin/
 ```
 
 **Requirements:** Xcode Command Line Tools (`xcode-select --install`)
 
 ### macOS (Fallback)
 
-If the native helper is not compiled, the plugin falls back to `ioreg` (may have stale values on Apple Silicon).
+If the native helper is not available, the plugin falls back to `ioreg` (may have stale values on Apple Silicon).
 
 ### Linux
 
@@ -120,7 +127,7 @@ set -g @powerkit_plugin_brightness_show_only_on_threshold "false"
 
 ### macOS (Native Helper - Recommended)
 
-The plugin includes a native Objective-C helper (`bin/macos/powerkit-brightness`) that uses the DisplayServices private framework for reliable brightness reading.
+The plugin includes a native Objective-C helper (`bin/powerkit-brightness`) that uses the DisplayServices private framework for reliable brightness reading. The binary is downloaded automatically from GitHub Releases on first use.
 
 **Features:**
 - Accurate real-time values on Apple Silicon
@@ -163,9 +170,11 @@ Multiple detection methods (in order of preference):
 
 The `powerkit-brightness` is a native macOS utility written in Objective-C that provides reliable brightness reading using the DisplayServices private framework. This is the recommended method for Apple Silicon Macs where `ioreg` may return stale/cached values.
 
+The binary is **downloaded automatically** from GitHub Releases when you first enable this plugin on macOS. A confirmation dialog will ask if you want to download it.
+
 ### Source Code
 
-The source code is located at `bin/macos/powerkit-brightness.m`:
+The source code is located at `src/native/macos/powerkit-brightness.m`:
 
 ```objc
 #import <Foundation/Foundation.h>
@@ -218,24 +227,26 @@ int main(int argc, const char * argv[]) {
 **Using Makefile (recommended):**
 
 ```bash
-cd ~/.tmux/plugins/tmux-powerkit/bin/macos
-make
+cd ~/.tmux/plugins/tmux-powerkit/src/native/macos
+make powerkit-brightness
+cp powerkit-brightness ../../bin/
 ```
 
 **Manual compilation:**
 
 ```bash
-cd ~/.tmux/plugins/tmux-powerkit/bin/macos
+cd ~/.tmux/plugins/tmux-powerkit/src/native/macos
 clang -framework Foundation -framework IOKit -framework ApplicationServices \
       -F /System/Library/PrivateFrameworks -framework DisplayServices \
       powerkit-brightness.m -o powerkit-brightness
+cp powerkit-brightness ../../bin/
 ```
 
 ### Testing
 
 ```bash
 # Run the helper directly
-~/.tmux/plugins/tmux-powerkit/bin/macos/powerkit-brightness
+~/.tmux/plugins/tmux-powerkit/bin/powerkit-brightness
 
 # Expected output (example):
 # 1:builtin:69
@@ -310,18 +321,24 @@ set -g @powerkit_plugin_brightness_show_percentage "false"
 
 ### Brightness Not Detected (macOS)
 
-1. Compile the native helper:
+1. Check if the binary exists:
    ```bash
-   cd ~/.tmux/plugins/tmux-powerkit/bin/macos
-   make
+   ls -la ~/.tmux/plugins/tmux-powerkit/bin/powerkit-brightness
    ```
 
-2. Test the helper directly:
+2. Compile the native helper if missing:
    ```bash
-   ~/.tmux/plugins/tmux-powerkit/bin/macos/powerkit-brightness
+   cd ~/.tmux/plugins/tmux-powerkit/src/native/macos
+   make powerkit-brightness
+   cp powerkit-brightness ../../bin/
    ```
 
-3. If compilation fails, ensure Xcode Command Line Tools are installed:
+3. Test the helper directly:
+   ```bash
+   ~/.tmux/plugins/tmux-powerkit/bin/powerkit-brightness
+   ```
+
+4. If compilation fails, ensure Xcode Command Line Tools are installed:
    ```bash
    xcode-select --install
    ```
@@ -352,9 +369,10 @@ set -g @powerkit_plugin_brightness_show_percentage "false"
 ### Stale Values (macOS Apple Silicon)
 
 - The `ioreg` fallback may cache values on Apple Silicon
-- Compile and use the native helper for real-time accurate readings:
+- Use the native helper for real-time accurate readings (downloaded automatically or compile manually):
   ```bash
-  cd ~/.tmux/plugins/tmux-powerkit/bin/macos && make
+  cd ~/.tmux/plugins/tmux-powerkit/src/native/macos && make powerkit-brightness
+  cp powerkit-brightness ../../bin/
   ```
 
 ### External Monitor Not Showing Brightness

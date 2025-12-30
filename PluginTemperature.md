@@ -26,19 +26,24 @@ This plugin uses a native macOS binary for efficient temperature reading via SMC
 
 | Property | Value |
 |----------|-------|
-| **Binary** | `bin/macos/powerkit-temperature` |
-| **Source** | `bin/macos/powerkit-temperature.m` |
+| **Binary** | `bin/powerkit-temperature` |
+| **Source** | `src/native/macos/powerkit-temperature.m` |
 | **Frameworks** | Foundation, IOKit |
 
-### Compilation
+### Automatic Download
+
+The binary is **downloaded automatically** from GitHub Releases when you first enable this plugin on macOS. A confirmation dialog will ask if you want to download it.
+
+### Manual Compilation
 
 ```bash
-cd bin/macos && make powerkit-temperature
+cd src/native/macos && make powerkit-temperature
+cp powerkit-temperature ../../bin/
 ```
 
 ### Fallback
 
-If the binary is not available, the plugin falls back to `osx-cpu-temp` or `smctemp`.
+If the binary is not available and you decline the download, the plugin falls back to `osx-cpu-temp` or `smctemp`.
 
 ### Binary Features
 
@@ -65,7 +70,7 @@ With the native binary, you can specify SMC keys directly:
 
 List available sensors:
 ```bash
-./bin/macos/powerkit-temperature -l
+./bin/powerkit-temperature -l
 ```
 
 ## Installation

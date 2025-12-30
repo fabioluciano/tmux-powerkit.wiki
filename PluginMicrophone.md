@@ -25,19 +25,24 @@ This plugin uses a native macOS binary for efficient microphone status detection
 
 | Property | Value |
 |----------|-------|
-| **Binary** | `bin/macos/powerkit-microphone` |
-| **Source** | `bin/macos/powerkit-microphone.m` |
+| **Binary** | `bin/powerkit-microphone` |
+| **Source** | `src/native/macos/powerkit-microphone.m` |
 | **Frameworks** | Foundation, CoreAudio, AudioToolbox |
 
-### Compilation
+### Automatic Download
+
+The binary is **downloaded automatically** from GitHub Releases when you first enable this plugin on macOS. A confirmation dialog will ask if you want to download it.
+
+### Manual Compilation
 
 ```bash
-cd bin/macos && make powerkit-microphone
+cd src/native/macos && make powerkit-microphone
+cp powerkit-microphone ../../bin/
 ```
 
 ### Fallback
 
-If the binary is not available, the plugin returns `inactive` state on macOS.
+If the binary is not available and you decline the download, the plugin returns `inactive` state on macOS (no fallback method available).
 
 ### Binary Features
 

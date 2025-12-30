@@ -25,14 +25,19 @@ This plugin uses a native macOS binary for efficient now playing detection using
 
 | Property | Value |
 |----------|-------|
-| **Binary** | `bin/macos/powerkit-nowplaying` |
-| **Source** | `bin/macos/powerkit-nowplaying.m` |
+| **Binary** | `bin/powerkit-nowplaying` |
+| **Source** | `src/native/macos/powerkit-nowplaying.m` |
 | **Frameworks** | Foundation, ScriptingBridge |
 
-### Compilation
+### Automatic Download
+
+The binary is **downloaded automatically** from GitHub Releases when you first enable this plugin on macOS. A confirmation dialog will ask if you want to download it.
+
+### Manual Compilation
 
 ```bash
-cd bin/macos && make powerkit-nowplaying
+cd src/native/macos && make powerkit-nowplaying
+cp powerkit-nowplaying ../../bin/
 ```
 
 ### Binary Features
@@ -45,13 +50,15 @@ The native binary provides:
 
 ### Fallback
 
-If the binary is not available, the plugin returns `inactive` state on macOS.
+If the binary is not available and you decline the download, the plugin returns `inactive` state on macOS (no fallback method available).
 
 ## Installation
 
 ```bash
-# macOS - compile the binary
-cd bin/macos && make powerkit-nowplaying
+# macOS - binary is downloaded automatically on first use
+# Or compile manually:
+cd src/native/macos && make powerkit-nowplaying
+cp powerkit-nowplaying ../../bin/
 
 # Linux (Debian/Ubuntu)
 sudo apt install playerctl
@@ -261,17 +268,18 @@ Example with `max_length="20"` and `format="%artist% - %title%"`:
 
 1. Check if binary exists:
    ```bash
-   ls -la ~/.tmux/plugins/tmux-powerkit/bin/macos/powerkit-nowplaying
+   ls -la ~/.tmux/plugins/tmux-powerkit/bin/powerkit-nowplaying
    ```
 
 2. Compile if missing:
    ```bash
-   cd ~/.tmux/plugins/tmux-powerkit/bin/macos && make powerkit-nowplaying
+   cd ~/.tmux/plugins/tmux-powerkit/src/native/macos && make powerkit-nowplaying
+   cp powerkit-nowplaying ../../bin/
    ```
 
 3. Test the binary:
    ```bash
-   ~/.tmux/plugins/tmux-powerkit/bin/macos/powerkit-nowplaying
+   ~/.tmux/plugins/tmux-powerkit/bin/powerkit-nowplaying
    ```
 
 ### Plugin Not Showing (Linux)

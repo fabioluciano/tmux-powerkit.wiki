@@ -370,9 +370,18 @@ set -g @powerkit_stale_multiplier "3"
 | `@powerkit_stale_multiplier` | number | `"3"` | Maximum staleness as multiple of TTL |
 
 **How it works:**
-- **FRESH** (age ≤ TTL): Return cached data immediately
-- **STALE** (TTL < age ≤ TTL×3): Return stale data + refresh in background
+- **FRESH** (age ≤ TTL): Return cached data immediately (normal colors)
+- **STALE** (TTL < age ≤ TTL×3): Return stale data + refresh in background (darker colors)
 - **VERY OLD** (age > TTL×3): Synchronous refresh (blocking)
+
+**Visual Stale Indication:**
+
+When displaying stale data, plugins show slightly darker background colors to provide visual feedback. The color variant is configurable:
+
+```bash
+# In your tmux.conf
+set -g @powerkit_stale_color_variant "-darkest"  # Options: -darker, -darkest, -lighter, -lightest
+```
 
 ### Clear Cache
 

@@ -10,6 +10,7 @@ PowerKit includes native macOS binaries for efficient metric collection. These b
 | `powerkit-gpu` | [gpu](PluginGpu) | IOKit | GPU utilization metrics |
 | `powerkit-microphone` | [microphone](PluginMicrophone) | CoreAudio | Microphone mute status |
 | `powerkit-nowplaying` | [nowplaying](PluginNowplaying) | ScriptingBridge | Now playing media info |
+| `powerkit-brightness` | [brightness](PluginBrightness) | DisplayServices | Screen brightness level |
 
 ## Why Native Binaries?
 
@@ -21,21 +22,45 @@ Shell-based approaches for these metrics have significant limitations on macOS:
 | GPU | `ioreg` parsing | Complex, unreliable for M-series | Direct IOKit queries |
 | Microphone | `osascript` | Slow AppleScript execution | CoreAudio API |
 | Now Playing | `osascript` | Slow, requires app-specific scripts | ScriptingBridge |
+| Brightness | `ioreg` | Stale values on Apple Silicon | DisplayServices API |
 
 ## Installation
 
-### Pre-built Binaries
+### Automatic Download (Recommended)
 
-Pre-built binaries are included in the `bin/macos/` directory. They should work on:
-- macOS 10.15 (Catalina) and later
-- Both Intel (x86_64) and Apple Silicon (arm64)
+Binaries are **downloaded automatically** from GitHub Releases when you enable a plugin that requires them. When you first use a plugin like `temperature` or `gpu` on macOS:
+
+1. PowerKit detects the binary is missing
+2. A confirmation dialog asks if you want to download it
+3. If confirmed, the binary is downloaded to `bin/` directory
+4. The binary is cached - no re-download needed until you clear cache
+
+**No manual installation required!**
+
+### Manual Download
+
+If automatic download fails, you can manually download binaries from:
+
+```
+https://github.com/fabioluciano/tmux-powerkit/releases/latest
+```
+
+Download the appropriate binary for your architecture:
+- `powerkit-*-darwin-arm64` for Apple Silicon (M1/M2/M3)
+- `powerkit-*-darwin-amd64` for Intel Macs
+
+Place in `~/.tmux/plugins/tmux-powerkit/bin/` and make executable:
+
+```bash
+chmod +x ~/.tmux/plugins/tmux-powerkit/bin/powerkit-*
+```
 
 ### Building from Source
 
-If you need to rebuild the binaries:
+Source code is available in `src/native/macos/`:
 
 ```bash
-cd ~/.tmux/plugins/tmux-powerkit/bin/macos
+cd ~/.tmux/plugins/tmux-powerkit/src/native/macos
 
 # Build all binaries
 make all
@@ -45,9 +70,13 @@ make powerkit-temperature
 make powerkit-gpu
 make powerkit-microphone
 make powerkit-nowplaying
+make powerkit-brightness
 
 # Clean build artifacts
 make clean
+
+# Copy to bin directory
+cp powerkit-* ../../bin/
 ```
 
 ### Build Requirements
@@ -68,7 +97,7 @@ xcode-select --install
 
 Reads CPU and GPU temperatures from the System Management Controller (SMC).
 
-**Source:** `bin/macos/powerkit-temperature.m`
+**Source:** `src/native/macos/powerkit-temperature.m`
 
 **Frameworks:**
 - Foundation
@@ -120,7 +149,7 @@ Reads CPU and GPU temperatures from the System Management Controller (SMC).
 
 Reads GPU utilization metrics using IOKit.
 
-**Source:** `bin/macos/powerkit-gpu.m`
+**Source:** `src/native/macos/powerkit-gpu.m`
 
 **Frameworks:**
 - Foundation
@@ -153,7 +182,7 @@ Device Utilization %:42
 
 Detects microphone mute status using CoreAudio.
 
-**Source:** `bin/macos/powerkit-microphone.m`
+**Source:** `src/native/macos/powerkit-microphone.m`
 
 **Frameworks:**
 - Foundation
@@ -191,7 +220,7 @@ unmuted
 
 Gets currently playing media information using ScriptingBridge.
 
-**Source:** `bin/macos/powerkit-nowplaying.m`
+**Source:** `src/native/macos/powerkit-nowplaying.m`
 
 **Frameworks:**
 - Foundation
@@ -236,12 +265,13 @@ Each plugin has fallback behavior when native binaries are unavailable:
 
 | Plugin | Fallback Method |
 |--------|-----------------|
-| temperature | `osx-cpu-temp`, `iStats` |
-| gpu | `ioreg` parsing |
-| microphone | `osascript` AppleScript |
-| nowplaying | `osascript` AppleScript |
+| temperature | `osx-cpu-temp`, `smctemp`, `iStats` |
+| gpu | Returns `inactive` state (no fallback) |
+| microphone | Returns `inactive` state (no fallback) |
+| nowplaying | Returns `inactive` state (no fallback) |
+| brightness | `ioreg` (may have stale values on Apple Silicon) |
 
-The plugins automatically detect and use the best available method.
+Plugins without fallbacks will prompt you to download the binary when first used.
 
 ---
 
@@ -250,7 +280,7 @@ The plugins automatically detect and use the best available method.
 ### Binary Not Executable
 
 ```bash
-chmod +x ~/.tmux/plugins/tmux-powerkit/bin/macos/powerkit-*
+chmod +x ~/.tmux/plugins/tmux-powerkit/bin/powerkit-*
 ```
 
 ### Binary Crashes
@@ -258,8 +288,9 @@ chmod +x ~/.tmux/plugins/tmux-powerkit/bin/macos/powerkit-*
 1. Check macOS version compatibility
 2. Rebuild from source:
    ```bash
-   cd ~/.tmux/plugins/tmux-powerkit/bin/macos
+   cd ~/.tmux/plugins/tmux-powerkit/src/native/macos
    make clean && make all
+   cp powerkit-* ../../bin/
    ```
 
 ### Permission Denied
@@ -275,12 +306,25 @@ If you see "bad CPU type" errors:
 
 ```bash
 # Check binary architecture
-file ~/.tmux/plugins/tmux-powerkit/bin/macos/powerkit-temperature
+file ~/.tmux/plugins/tmux-powerkit/bin/powerkit-temperature
 
 # Rebuild for your architecture
-cd ~/.tmux/plugins/tmux-powerkit/bin/macos
+cd ~/.tmux/plugins/tmux-powerkit/src/native/macos
 make clean && make all
+cp powerkit-* ../../bin/
 ```
+
+### Download Failed
+
+If automatic download fails:
+
+1. Check your internet connection
+2. Verify GitHub releases are accessible:
+   ```bash
+   curl -I https://github.com/fabioluciano/tmux-powerkit/releases/latest
+   ```
+3. Try manual download from releases page
+4. Or build from source (see above)
 
 ### SMC Access Issues (Temperature)
 
@@ -306,19 +350,21 @@ The pre-built binaries are unsigned. macOS Gatekeeper may block them on first ru
 
 ### Source Code Review
 
-All source code is available in `bin/macos/` for review:
+All source code is available in `src/native/macos/` for review:
 - `powerkit-temperature.m`
 - `powerkit-gpu.m`
 - `powerkit-microphone.m`
 - `powerkit-nowplaying.m`
+- `powerkit-brightness.m`
 
 ### Building Your Own
 
 For maximum security, build the binaries yourself:
 
 ```bash
-cd ~/.tmux/plugins/tmux-powerkit/bin/macos
+cd ~/.tmux/plugins/tmux-powerkit/src/native/macos
 make clean && make all
+cp powerkit-* ../../bin/
 ```
 
 ---
@@ -327,7 +373,7 @@ make clean && make all
 
 ### Adding New Binaries
 
-1. Create source file in `bin/macos/`:
+1. Create source file in `src/native/macos/`:
    ```objective-c
    // powerkit-example.m
    #import <Foundation/Foundation.h>
@@ -341,7 +387,7 @@ make clean && make all
    }
    ```
 
-2. Add to Makefile:
+2. Add to `src/native/macos/Makefile`:
    ```makefile
    powerkit-example: powerkit-example.m
    	$(CC) $(CFLAGS) -framework Foundation -o $@ $<
@@ -349,17 +395,24 @@ make clean && make all
 
 3. Build:
    ```bash
+   cd src/native/macos
    make powerkit-example
+   cp powerkit-example ../../bin/
    ```
+
+4. Update `.releaserc` to include in GitHub releases
 
 ### Testing
 
 ```bash
+cd bin
+
 # Test each binary
 ./powerkit-temperature
 ./powerkit-gpu
 ./powerkit-microphone
 ./powerkit-nowplaying
+./powerkit-brightness
 ```
 
 ---

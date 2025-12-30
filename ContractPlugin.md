@@ -142,6 +142,48 @@ is_valid_state "active"   # returns 0 (true)
 is_valid_health "warning" # returns 0 (true)
 ```
 
+## Stale-While-Revalidate Support
+
+The lifecycle automatically handles data freshness. When `plugin_collect()` fails, the lifecycle preserves previous cache and marks the output as "stale", triggering visual indication (darker colors).
+
+### How It Works
+
+1. `plugin_collect()` returns `1` on failure (e.g., API timeout)
+2. Lifecycle preserves existing cached data
+3. Output is marked with `stale=1` (5th field in lifecycle output)
+4. Renderer applies `-darker` color variant for visual feedback
+
+### Plugin Implementation
+
+```bash
+plugin_collect() {
+    local result
+    result=$(fetch_api_data) || return 1  # Return 1 on failure
+    plugin_data_set "value" "$result"
+}
+```
+
+### Lifecycle Output Format
+
+```
+icon<US>content<US>state<US>health<US>stale
+```
+
+Where:
+- `<US>` = Unit Separator (ASCII 31, `\x1f`)
+- `stale` = `0` (fresh data) or `1` (cached/stale data)
+
+### Visual Indication
+
+When `stale=1`, the renderer applies `@powerkit_stale_color_variant` (default: `-darker`) to background colors:
+
+| Data State | Background Colors |
+|------------|-------------------|
+| Fresh (stale=0) | Normal theme colors |
+| Stale (stale=1) | `-darkest` variant applied |
+
+This provides visual feedback that cached data is being displayed while fresh data is being fetched in the background.
+
 ## Example Implementation
 
 ```bash
