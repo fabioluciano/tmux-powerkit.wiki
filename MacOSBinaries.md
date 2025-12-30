@@ -28,14 +28,42 @@ Shell-based approaches for these metrics have significant limitations on macOS:
 
 ### Automatic Download (Recommended)
 
-Binaries are **downloaded automatically** from GitHub Releases when you enable a plugin that requires them. When you first use a plugin like `temperature` or `gpu` on macOS:
+Binaries are **not included in the repository** - they are downloaded on-demand from GitHub Releases when you enable a plugin that requires them.
 
-1. PowerKit detects the binary is missing
-2. A confirmation dialog asks if you want to download it
-3. If confirmed, the binary is downloaded to `bin/` directory
-4. The binary is cached - no re-download needed until you clear cache
+**How it works:**
+
+1. PowerKit detects which binaries are missing during startup
+2. A **single popup** appears listing **all** missing binaries
+3. You can choose to:
+   - **[Y]es**: Download all binaries
+   - **[S]elect**: Choose which binaries to download individually
+   - **[N]o**: Skip (won't prompt again for 24h)
+4. Downloaded binaries are stored in `bin/` directory
+5. Your decision is cached for 24 hours
 
 **No manual installation required!**
+
+### Clearing Download Decisions
+
+If you declined to download binaries and want to be prompted again:
+
+```bash
+# Clear all binary decisions
+rm -f ~/.cache/tmux-powerkit/data/binary_decision_*
+
+# Clear tracking files
+rm -f /tmp/powerkit_missing_binaries /tmp/powerkit_binary_pending_all
+
+# Reload tmux to trigger prompt
+tmux source ~/.tmux.conf
+```
+
+Or run the prompt manually:
+
+```bash
+~/.tmux/plugins/tmux-powerkit/bin/powerkit-binary-prompt \
+    "powerkit-gpu:gpu powerkit-temperature:temperature"
+```
 
 ### Manual Download
 
@@ -325,6 +353,28 @@ If automatic download fails:
    ```
 3. Try manual download from releases page
 4. Or build from source (see above)
+
+### Popup Not Appearing
+
+If the download popup doesn't appear:
+
+```bash
+# Clear any stale state
+rm -f /tmp/powerkit_missing_binaries /tmp/powerkit_binary_pending_all
+rm -f ~/.cache/tmux-powerkit/data/binary_decision_*
+
+# Ensure binaries are missing
+rm -f ~/.tmux/plugins/tmux-powerkit/bin/powerkit-{gpu,temperature,microphone,nowplaying,brightness}
+
+# Reload tmux
+tmux source ~/.tmux.conf
+```
+
+### Closed Popup by Accident
+
+If you closed the popup with Ctrl+C before making a choice:
+- The popup should appear again on next tmux refresh (no decision was saved)
+- If it doesn't, clear the tracking files as shown above
 
 ### SMC Access Issues (Temperature)
 
