@@ -4,6 +4,8 @@ System-wide helpers not associated with specific plugins.
 
 ## theme_selector
 
+![](assets/images/tmux-powerkit-theme-selection.png)
+
 Interactive theme selection.
 
 **Keybinding**: `prefix + C-r` (configurable via `@powerkit_theme_selector_key`)
@@ -29,6 +31,8 @@ prefix + C-r
 
 ## keybindings_viewer
 
+![](assets/images/tmux-powerkit-keybinding-viewer.png)
+
 View all PowerKit keybindings.
 
 **Keybinding**: `prefix + C-y` (configurable via `@powerkit_keybindings_key`)
@@ -53,6 +57,8 @@ prefix + C-y
 ---
 
 ## options_viewer
+
+![](assets/images/tmux-powerkit-options-viewer.png)
 
 View all PowerKit options and their values.
 
