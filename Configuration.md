@@ -1,23 +1,29 @@
 # Configuration
 
-Complete reference for all PowerKit global configuration options.
+Complete reference for all PowerKit configuration options.
 
-> **📋 Quick Reference:** A complete configuration file with all options is available at [`powerkit-options.conf`](assets/powerkit-options.conf). Copy the options you need to your `~/.tmux.conf`.
+> **Quick Reference:** A complete configuration file with all options is available at [`powerkit-options.conf`](assets/powerkit-options.conf). Copy the options you need to your `~/.tmux.conf`.
 
 ## Table of Contents
 
-- [Plugin Selection](#plugin-selection)
-- [Theme Configuration](#theme-configuration)
-- [Status Bar](#status-bar)
-- [Separators](#separators)
-- [Session](#session)
-- [Window](#window)
-- [Pane](#pane)
-- [Clock](#clock)
-- [Keybindings](#keybindings)
-- [Cache Management](#cache-management)
-- [Advanced Options](#advanced-options)
+- [Global Options](#global-options)
+  - [Plugin Selection](#plugin-selection)
+  - [Theme Configuration](#theme-configuration)
+  - [Status Bar](#status-bar)
+  - [Separators](#separators)
+  - [Keybindings](#keybindings)
+  - [Cache Management](#cache-management)
+  - [Advanced Options](#advanced-options)
+- [Session Options](#session-options)
+- [Window Options](#window-options)
+- [Pane Options](#pane-options)
 - [Environment Variables](#environment-variables)
+
+---
+
+# Global Options
+
+These options affect the overall PowerKit behavior and appearance.
 
 ---
 
@@ -33,6 +39,55 @@ set -g @powerkit_plugins "datetime,battery,cpu,memory,hostname,git"
 | `@powerkit_plugins` | string | `"datetime,battery,cpu,memory,hostname,git"` | Comma-separated list of plugins to display |
 
 See [available plugins](Home#available-plugins) for the complete list.
+
+## External Plugins
+
+You can add custom content to the status bar using external plugins. External plugins allow you to display output from shell commands with custom icons and colors.
+
+```bash
+# Format: external("icon"|"content"|"accent"|"accent_icon"|"ttl")
+set -g @powerkit_plugins "cpu,memory,external(\"󰊠\"|\"$(uptime -p)\"|\"info-base\"|\"info-base-lighter\"|\"60\")"
+```
+
+### Parameters
+
+| Parameter | Description | Example |
+|-----------|-------------|---------|
+| `icon` | Icon to display | `"󰊠"`, `""` |
+| `content` | Text or command | `"Static text"`, `"$(hostname)"`, `"#(date +%H:%M)"` |
+| `accent` | Content background color | `"info-base"`, `"accent"`, `"#7aa2f7"` |
+| `accent_icon` | Icon background color | `"info-base-lighter"`, `"accent-lighter"` |
+| `ttl` | Cache duration in seconds | `"60"`, `"300"` |
+
+### Content Types
+
+- **Static text**: `"Hello World"` - displays as-is
+- **Command substitution**: `"$(command)"` - executed and cached
+- **tmux format**: `"#(command)"` - executed by tmux (converted internally)
+
+### Examples
+
+```bash
+# Show current user
+external(""|"$(whoami)"|"ok-base"|"ok-base-lighter"|"3600")
+
+# Show uptime
+external("󰔟"|"$(uptime -p | sed 's/up //')"|"info-base"|"info-base-lighter"|"60")
+
+# Show custom message
+external("󰍡"|"Custom Status"|"accent"|"accent-lighter"|"0")
+
+# Show git branch (if not using git plugin)
+external(""|"$(git branch --show-current 2>/dev/null || echo 'N/A')"|"warning-base"|"warning-base-lighter"|"30")
+```
+
+### Color Options
+
+You can use any theme color or hex value:
+
+- Theme colors: `ok-base`, `info-base`, `warning-base`, `error-base`, `accent`
+- Color variants: `ok-base-lighter`, `info-base-darker`, etc.
+- Hex colors: `"#7aa2f7"`, `"#bb9af7"`
 
 ---
 
@@ -52,23 +107,42 @@ set -g @powerkit_custom_theme_path ""
 | `@powerkit_transparent` | bool | `"false"` | Use transparent backgrounds |
 | `@powerkit_custom_theme_path` | path | `""` | Path to custom theme file |
 
-### Available Themes
+### Available Themes (32 themes, 56 variants)
 
 | Theme | Variants |
 |-------|----------|
-| `tokyo-night` | `night`, `storm`, `day` |
+| `atom` | `dark` |
+| `ayu` | `dark`, `mirage`, `light` |
 | `catppuccin` | `mocha`, `macchiato`, `frappe`, `latte` |
-| `rose-pine` | `main`, `moon`, `dawn` |
+| `cobalt2` | `default` |
+| `darcula` | `default` |
 | `dracula` | `dark` |
-| `nord` | `dark` |
-| `gruvbox` | `dark`, `light` |
-| `solarized` | `dark`, `light` |
-| `onedark` | `dark` |
 | `everforest` | `dark`, `light` |
-| `kanagawa` | `dragon`, `lotus` |
+| `flexoki` | `dark`, `light` |
 | `github` | `dark`, `light` |
-| `pastel` | `dark`, `light` |
+| `gruvbox` | `dark`, `light` |
+| `horizon` | `default` |
+| `iceberg` | `dark`, `light` |
+| `kanagawa` | `dragon`, `lotus` |
 | `kiribyte` | `dark`, `light` |
+| `material` | `default`, `ocean`, `palenight`, `lighter` |
+| `molokai` | `dark` |
+| `monokai` | `dark`, `light` |
+| `moonlight` | `default` |
+| `night-owl` | `default`, `light` |
+| `nord` | `dark` |
+| `oceanic-next` | `default`, `darker` |
+| `onedark` | `dark` |
+| `pastel` | `dark`, `light` |
+| `poimandres` | `default` |
+| `rose-pine` | `main`, `moon`, `dawn` |
+| `slack` | `dark` |
+| `snazzy` | `default` |
+| `solarized` | `dark`, `light` |
+| `spacegray` | `dark` |
+| `synthwave` | `84` |
+| `tokyo-night` | `night`, `storm`, `day` |
+| `vesper` | `default` |
 
 See [Themes](Themes) for detailed theme documentation.
 
@@ -164,122 +238,6 @@ set -g @powerkit_elements_spacing "false"
 
 ---
 
-## Session
-
-```bash
-set -g @powerkit_session_icon "auto"
-set -g @powerkit_session_prefix_icon ""
-set -g @powerkit_session_copy_icon ""
-set -g @powerkit_session_command_icon ""
-set -g @powerkit_session_search_icon ""
-set -g @powerkit_session_normal_color "session-bg"
-set -g @powerkit_session_prefix_color "session-prefix-bg"
-set -g @powerkit_session_copy_mode_color "session-copy-bg"
-```
-
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `@powerkit_session_icon` | string | `"auto"` | Session icon (`auto` = OS icon) |
-| `@powerkit_session_prefix_icon` | icon | `` | Icon when prefix is pressed |
-| `@powerkit_session_copy_icon` | icon | `` | Icon in copy mode |
-| `@powerkit_session_command_icon` | icon | `` | Icon in command prompt mode |
-| `@powerkit_session_search_icon` | icon | `` | Icon in search mode |
-| `@powerkit_session_normal_color` | color | `"session-bg"` | Normal state background |
-| `@powerkit_session_prefix_color` | color | `"session-prefix-bg"` | Prefix mode background |
-| `@powerkit_session_copy_mode_color` | color | `"session-copy-bg"` | Copy mode background |
-
-See [Session Contract](ContractSession) for more details.
-
----
-
-## Window
-
-### Window Icons
-
-```bash
-set -g @powerkit_active_window_icon ""
-set -g @powerkit_inactive_window_icon ""
-set -g @powerkit_zoomed_window_icon "󰊓"
-set -g @powerkit_pane_synchronized_icon "✵"
-set -g @powerkit_window_default_icon ""
-```
-
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `@powerkit_active_window_icon` | icon | `` | Active window icon |
-| `@powerkit_inactive_window_icon` | icon | `` | Inactive window icon |
-| `@powerkit_zoomed_window_icon` | icon | `󰊓` | Zoomed pane indicator |
-| `@powerkit_pane_synchronized_icon` | icon | `✵` | Synchronized panes indicator |
-| `@powerkit_window_default_icon` | icon | `` | Default icon when no command match |
-
-### Window Title
-
-```bash
-set -g @powerkit_active_window_title "#W"
-set -g @powerkit_inactive_window_title "#W"
-```
-
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `@powerkit_active_window_title` | string | `"#W"` | Active window title format |
-| `@powerkit_inactive_window_title` | string | `"#W"` | Inactive window title format |
-
-Title format supports tmux variables like `#W` (window name), `#I` (index), `#F` (flags).
-
-### Window Index Icons
-
-```bash
-set -g @powerkit_window_index_icons "false"
-```
-
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `@powerkit_window_index_icons` | bool | `"false"` | Use numeric icons instead of numbers |
-
-When enabled, window indices 1-10 display as icons:
-
-| Index | Icon | Index | Icon |
-|-------|------|-------|------|
-| 1 | 󰎤 | 6 | 󰎳 |
-| 2 | 󰎧 | 7 | 󰎶 |
-| 3 | 󰎪 | 8 | 󰎹 |
-| 4 | 󰎭 | 9 | 󰎼 |
-| 5 | 󰎱 | 10 | 󰽽 |
-
-For indices > 10, the numeric value is displayed.
-
-See [Window Contract](ContractWindow) for more details.
-
----
-
-## Pane
-
-```bash
-set -g @powerkit_pane_border_lines "single"
-set -g @powerkit_active_pane_border_color "pane-border-active"
-set -g @powerkit_inactive_pane_border_color "pane-border-inactive"
-```
-
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `@powerkit_pane_border_lines` | enum | `"single"` | Border style: `single`, `double`, `heavy`, `simple`, `number` |
-| `@powerkit_active_pane_border_color` | color | `"pane-border-active"` | Active pane border color |
-| `@powerkit_inactive_pane_border_color` | color | `"pane-border-inactive"` | Inactive pane border color |
-
----
-
-## Clock
-
-```bash
-set -g @powerkit_clock_style "24"
-```
-
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `@powerkit_clock_style` | enum | `"24"` | Clock format: `12` or `24` |
-
----
-
 ## Keybindings
 
 ### Helper Keybindings
@@ -370,9 +328,9 @@ set -g @powerkit_stale_multiplier "3"
 | `@powerkit_stale_multiplier` | number | `"3"` | Maximum staleness as multiple of TTL |
 
 **How it works:**
-- **FRESH** (age ≤ TTL): Return cached data immediately (normal colors)
-- **STALE** (TTL < age ≤ TTL×3): Return stale data + refresh in background (darker colors)
-- **VERY OLD** (age > TTL×3): Synchronous refresh (blocking)
+- **FRESH** (age <= TTL): Return cached data immediately (normal colors)
+- **STALE** (TTL < age <= TTL x 3): Return stale data + refresh in background (darker colors)
+- **VERY OLD** (age > TTL x 3): Synchronous refresh (blocking)
 
 **Visual Stale Indication:**
 
@@ -419,6 +377,7 @@ These options are for advanced users and debugging.
 set -g @powerkit_debug "false"
 set -g @powerkit_ui_backend "auto"
 set -g @powerkit_segment_template ""
+set -g @powerkit_clock_style "24"
 ```
 
 | Option | Type | Default | Description |
@@ -426,6 +385,7 @@ set -g @powerkit_segment_template ""
 | `@powerkit_debug` | bool | `"false"` | Enable debug logging to `~/.cache/tmux-powerkit/powerkit.log` |
 | `@powerkit_ui_backend` | enum | `"auto"` | Force UI backend: `auto`, `gum`, `fzf`, `basic` |
 | `@powerkit_segment_template` | string | `""` | Override global segment template |
+| `@powerkit_clock_style` | enum | `"24"` | Clock format: `12` or `24` |
 
 ### UI Backend
 
@@ -433,7 +393,7 @@ PowerKit auto-detects available UI tools for interactive helpers:
 
 | Value | Description |
 |-------|-------------|
-| `auto` | Auto-detect: gum → fzf → basic (default) |
+| `auto` | Auto-detect: gum -> fzf -> basic (default) |
 | `gum` | Force [gum](https://github.com/charmbracelet/gum) |
 | `fzf` | Force [fzf](https://github.com/junegunn/fzf) |
 | `basic` | Use basic shell prompts (no dependencies) |
@@ -453,7 +413,212 @@ Per-plugin templates: `@powerkit_plugin_<name>_template`
 
 ---
 
-## Environment Variables
+# Session Options
+
+Options for the session segment (left side of status bar).
+
+```bash
+set -g @powerkit_session_icon "auto"
+set -g @powerkit_session_prefix_icon ""
+set -g @powerkit_session_copy_icon ""
+set -g @powerkit_session_command_icon ""
+set -g @powerkit_session_search_icon ""
+set -g @powerkit_session_normal_color "session-bg"
+set -g @powerkit_session_prefix_color "session-prefix-bg"
+set -g @powerkit_session_copy_mode_color "session-copy-bg"
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `@powerkit_session_icon` | string | `"auto"` | Session icon (`auto` = OS icon) |
+| `@powerkit_session_prefix_icon` | icon | `` | Icon when prefix is pressed |
+| `@powerkit_session_copy_icon` | icon | `` | Icon in copy mode |
+| `@powerkit_session_command_icon` | icon | `` | Icon in command prompt mode |
+| `@powerkit_session_search_icon` | icon | `` | Icon in search mode |
+| `@powerkit_session_normal_color` | color | `"session-bg"` | Normal state background |
+| `@powerkit_session_prefix_color` | color | `"session-prefix-bg"` | Prefix mode background |
+| `@powerkit_session_copy_mode_color` | color | `"session-copy-bg"` | Copy mode background |
+
+See [Session Contract](ContractSession) for more details.
+
+---
+
+# Window Options
+
+Options for window segments in the status bar.
+
+## Window Icons
+
+```bash
+set -g @powerkit_active_window_icon ""
+set -g @powerkit_inactive_window_icon ""
+set -g @powerkit_zoomed_window_icon ""
+set -g @powerkit_pane_synchronized_icon ""
+set -g @powerkit_window_default_icon ""
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `@powerkit_active_window_icon` | icon | `` | Active window icon |
+| `@powerkit_inactive_window_icon` | icon | `` | Inactive window icon |
+| `@powerkit_zoomed_window_icon` | icon | `` | Zoomed pane indicator |
+| `@powerkit_pane_synchronized_icon` | icon | `` | Synchronized panes indicator |
+| `@powerkit_window_default_icon` | icon | `` | Default icon when no command match |
+
+## Window Title
+
+```bash
+set -g @powerkit_active_window_title "#W"
+set -g @powerkit_inactive_window_title "#W"
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `@powerkit_active_window_title` | string | `"#W"` | Active window title format |
+| `@powerkit_inactive_window_title` | string | `"#W"` | Inactive window title format |
+
+Title format supports tmux variables like `#W` (window name), `#I` (index), `#F` (flags).
+
+## Window Index Style
+
+```bash
+set -g @powerkit_window_index_style "text"
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `@powerkit_window_index_style` | enum | `"text"` | Window index display style |
+
+### Available Styles
+
+| Style | Description | Example (0-3) |
+|-------|-------------|---------------|
+| `text` | Plain numbers | 0, 1, 2, 3 |
+| `numeric` | Nerd Font numeric icons | 󰬹, 󰬺, 󰬻, 󰬼 |
+| `box` | Numbers in filled boxes | 󰎡, 󰎤, 󰎧, 󰎪 |
+| `box_outline` | Numbers in outlined boxes | 󰎣, 󰎦, 󰎩, 󰎬 |
+| `box_multiple` | Multiple filled boxes | 󰼎, 󰼏, 󰼐, 󰼑 |
+| `box_multiple_outline` | Multiple outlined boxes | 󰎢, 󰎥, 󰎨, 󰎫 |
+| `circle` | Numbers in filled circles | 󰲞, 󰲠, 󰲢, 󰲤 |
+| `circle_outline` | Numbers in outlined circles | 󰲟, 󰲡, 󰲣, 󰲥 |
+
+> **Note:** Multi-digit indices (10+) are built by combining single digit icons.
+
+See [Window Contract](ContractWindow) for more details.
+
+---
+
+# Pane Options
+
+Options for pane borders and pane-related display.
+
+## Pane Border Style
+
+```bash
+set -g @powerkit_pane_border_lines "single"
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `@powerkit_pane_border_lines` | enum | `"single"` | Border style: `single`, `double`, `heavy`, `simple`, `number` |
+
+## Pane Border Colors
+
+```bash
+# Separate colors for active/inactive panes (default)
+set -g @powerkit_active_pane_border_color "pane-border-active"
+set -g @powerkit_inactive_pane_border_color "pane-border-inactive"
+
+# OR use unified color for all panes
+set -g @powerkit_pane_border_unified "true"
+set -g @powerkit_pane_border_color "pane-border-active"
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `@powerkit_pane_border_unified` | bool | `"false"` | Use single color for all pane borders |
+| `@powerkit_pane_border_color` | color | `"pane-border-active"` | Unified pane border color (when unified=true) |
+| `@powerkit_active_pane_border_color` | color | `"pane-border-active"` | Active pane border color |
+| `@powerkit_inactive_pane_border_color` | color | `"pane-border-inactive"` | Inactive pane border color |
+
+### Unified Pane Border
+
+To use a single color for all pane borders (removing the two-color effect when panes meet):
+
+```bash
+set -g @powerkit_pane_border_unified "true"
+set -g @powerkit_pane_border_color "pane-border-active"
+```
+
+Available theme colors for pane borders:
+- `pane-border-active` - Theme's active pane color
+- `pane-border-inactive` - Theme's inactive pane color
+- `background` - Terminal background (nearly invisible)
+- `statusbar-bg` - Status bar background
+- `ok-base`, `info-base`, etc. - Health state colors
+- Any hex color like `"#3b4261"`
+
+## Pane Border Status
+
+```bash
+set -g @powerkit_pane_border_status "off"
+set -g @powerkit_pane_border_status_bg "none"
+set -g @powerkit_pane_border_format "{index}: {title}"
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `@powerkit_pane_border_status` | enum | `"off"` | Show pane status: `off`, `top`, `bottom` |
+| `@powerkit_pane_border_status_bg` | color | `"none"` | Background color for the status line |
+| `@powerkit_pane_border_format` | string | `"{index}: {title}"` | Pane status format |
+
+### Pane Status Background Color
+
+The `@powerkit_pane_border_status_bg` option allows you to set a distinct background color for the pane status line (the top or bottom bar), while keeping the border lines themselves with the default transparent background.
+
+**Values:**
+- `"none"` - Transparent background (default)
+- Theme color name: `"accent"`, `"statusbar-bg"`, `"info-base"`, etc.
+- Hex color: `"#3b4261"`, `"#7aa2f7"`, etc.
+
+**Example:**
+
+```bash
+# Highlight the status line with accent color
+set -g @powerkit_pane_border_status "top"
+set -g @powerkit_pane_border_status_bg "accent"
+set -g @powerkit_pane_border_format "{active} {command}"
+```
+
+### Pane Border Format Placeholders
+
+| Placeholder | Description |
+|-------------|-------------|
+| `{index}` | Pane index number |
+| `{title}` | Pane title |
+| `{command}` | Current command |
+| `{path}` | Full current path |
+| `{basename}` | Basename of current path |
+| `{active}` | Shows `▶` only on active pane (useful with unified border) |
+
+> **Note:** Active pane text is displayed in **bold**, inactive panes use normal weight.
+
+**Examples:**
+
+```bash
+# Default format
+set -g @powerkit_pane_border_format "{index}: {title}"
+
+# Show basename with active indicator
+set -g @powerkit_pane_border_format "{active} {basename}"
+
+# Show current command
+set -g @powerkit_pane_border_format "{active} {command}"
+```
+
+---
+
+# Environment Variables
 
 ```bash
 export POWERKIT_DEBUG=true              # Enable debug logging
@@ -475,7 +640,7 @@ export POWERKIT_ROOT=/path/to/powerkit  # Override installation path
 | `number` | Numeric value | `"30"` |
 | `bool` | Boolean | `"true"` or `"false"` |
 | `color` | Color name or hex | `"primary"` or `"#ff0000"` |
-| `icon` | Nerd Font icon | `""` |
+| `icon` | Nerd Font icon | `` |
 | `key` | Keybinding | `"C-e"` |
 | `path` | File system path | `"/path/to/file"` |
 | `enum` | Predefined values | `"warn"` |
@@ -486,6 +651,10 @@ export POWERKIT_ROOT=/path/to/powerkit  # Override installation path
 
 ```bash
 # ~/.tmux.conf
+
+# ============================================================================
+# GLOBAL OPTIONS
+# ============================================================================
 
 # Theme
 set -g @powerkit_theme "catppuccin"
@@ -505,16 +674,35 @@ set -g @powerkit_status_interval "5"
 set -g @powerkit_status_position "top"
 set -g @powerkit_bar_layout "single"
 
-# Window index icons
-set -g @powerkit_window_index_icons "true"
-
-# Session icons
-set -g @powerkit_session_icon "auto"
-
 # Keybindings
 set -g @powerkit_show_options_key "C-e"
 set -g @powerkit_theme_selector_key "C-r"
 set -g @powerkit_keybinding_conflict_action "warn"
+
+# ============================================================================
+# SESSION OPTIONS
+# ============================================================================
+
+set -g @powerkit_session_icon "auto"
+
+# ============================================================================
+# WINDOW OPTIONS
+# ============================================================================
+
+set -g @powerkit_window_index_style "box"
+
+# ============================================================================
+# PANE OPTIONS
+# ============================================================================
+
+# Use unified pane border color
+set -g @powerkit_pane_border_unified "true"
+set -g @powerkit_pane_border_color "pane-border-active"
+
+# Show pane status (top border) with accent background
+set -g @powerkit_pane_border_status "top"
+set -g @powerkit_pane_border_status_bg "accent"
+set -g @powerkit_pane_border_format "{active} {basename}"
 
 # Initialize PowerKit (keep this at the end)
 run-shell ~/.tmux/plugins/tmux-powerkit/tmux-powerkit.tmux

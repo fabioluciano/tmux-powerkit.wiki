@@ -1,12 +1,48 @@
 # Available Themes
 
-PowerKit includes 13 themes with 27 variants.
+PowerKit includes **32 themes** with **56 variants**.
 
 ## Theme Configuration
 
 ```bash
 set -g @powerkit_theme "tokyo-night"
 set -g @powerkit_theme_variant "night"
+```
+
+---
+
+## Atom
+
+Inspired by Atom's One Dark theme.
+
+**Source**: [atom.io](https://atom.io/themes/one-dark-syntax)
+
+| Variant | Background | Accent |
+|---------|------------|--------|
+| dark | `#1d1f21` | `#61afef` |
+
+```bash
+set -g @powerkit_theme "atom"
+set -g @powerkit_theme_variant "dark"
+```
+
+---
+
+## Ayu
+
+Modern and elegant theme with three distinct variants.
+
+**Source**: [dempfi/ayu](https://github.com/dempfi/ayu)
+
+| Variant | Background | Accent | Style |
+|---------|------------|--------|-------|
+| dark | `#0a0e14` | `#ffb454` | Dark |
+| mirage | `#1f2430` | `#ffcc66` | Medium |
+| light | `#fafafa` | `#ff9940` | Light |
+
+```bash
+set -g @powerkit_theme "ayu"
+set -g @powerkit_theme_variant "dark"
 ```
 
 ---
@@ -27,6 +63,40 @@ Soothing pastel theme for the high-spirited.
 ```bash
 set -g @powerkit_theme "catppuccin"
 set -g @powerkit_theme_variant "mocha"
+```
+
+---
+
+## Cobalt2
+
+Classic blue theme by Wes Bos.
+
+**Source**: [wesbos/cobalt2](https://github.com/wesbos/cobalt2-vscode)
+
+| Variant | Background | Accent |
+|---------|------------|--------|
+| default | `#193549` | `#ffc600` |
+
+```bash
+set -g @powerkit_theme "cobalt2"
+set -g @powerkit_theme_variant "default"
+```
+
+---
+
+## Darcula
+
+Classic JetBrains IDE dark theme.
+
+**Source**: [JetBrains](https://www.jetbrains.com/)
+
+| Variant | Background | Accent |
+|---------|------------|--------|
+| default | `#2b2b2b` | `#6897bb` |
+
+```bash
+set -g @powerkit_theme "darcula"
+set -g @powerkit_theme_variant "default"
 ```
 
 ---
@@ -61,6 +131,24 @@ Comfortable green-based theme.
 
 ```bash
 set -g @powerkit_theme "everforest"
+set -g @powerkit_theme_variant "dark"
+```
+
+---
+
+## Flexoki
+
+An inky color scheme for prose and code.
+
+**Source**: [stephango.com/flexoki](https://stephango.com/flexoki)
+
+| Variant | Background | Accent | Style |
+|---------|------------|--------|-------|
+| dark | `#100f0f` | `#da702c` | Dark |
+| light | `#fffcf0` | `#bc5215` | Light |
+
+```bash
+set -g @powerkit_theme "flexoki"
 set -g @powerkit_theme_variant "dark"
 ```
 
@@ -102,6 +190,41 @@ set -g @powerkit_theme_variant "dark"
 
 ---
 
+## Horizon
+
+Warm dark theme with vibrant colors.
+
+**Source**: [horizontheme.netlify.app](https://horizontheme.netlify.app/)
+
+| Variant | Background | Accent |
+|---------|------------|--------|
+| default | `#1c1e26` | `#e95678` |
+
+```bash
+set -g @powerkit_theme "horizon"
+set -g @powerkit_theme_variant "default"
+```
+
+---
+
+## Iceberg
+
+Cool blue-gray theme with balanced contrast.
+
+**Source**: [cocopon.github.io/iceberg.vim](https://cocopon.github.io/iceberg.vim/)
+
+| Variant | Background | Accent | Style |
+|---------|------------|--------|-------|
+| dark | `#161821` | `#84a0c6` | Dark |
+| light | `#e8e9ec` | `#2d539e` | Light |
+
+```bash
+set -g @powerkit_theme "iceberg"
+set -g @powerkit_theme_variant "dark"
+```
+
+---
+
 ## Kanagawa
 
 Inspired by Katsushika Hokusai's paintings.
@@ -136,6 +259,96 @@ set -g @powerkit_theme_variant "dark"
 
 ---
 
+## Material
+
+Material Design inspired theme with multiple variants.
+
+**Source**: [material-theme.site](https://material-theme.site/)
+
+| Variant | Background | Accent | Style |
+|---------|------------|--------|-------|
+| default | `#263238` | `#80cbc4` | Default |
+| ocean | `#0f111a` | `#84ffff` | Ocean |
+| palenight | `#292d3e` | `#c792ea` | Palenight |
+| lighter | `#fafafa` | `#39adb5` | Light |
+
+```bash
+set -g @powerkit_theme "material"
+set -g @powerkit_theme_variant "default"
+```
+
+---
+
+## Molokai
+
+Port of the monokai theme for TextMate.
+
+**Source**: [tomasr/molokai](https://github.com/tomasr/molokai)
+
+| Variant | Background | Accent |
+|---------|------------|--------|
+| dark | `#1b1d1e` | `#a6e22e` |
+
+```bash
+set -g @powerkit_theme "molokai"
+set -g @powerkit_theme_variant "dark"
+```
+
+---
+
+## Monokai
+
+Classic Monokai Pro colorscheme with vibrant syntax colors.
+
+**Source**: [monokai.pro](https://monokai.pro/)
+
+| Variant | Background | Accent | Style |
+|---------|------------|--------|-------|
+| dark | `#2d2a2e` | `#ff6188` | Dark |
+| light | `#fdfff5` | `#f9267a` | Light |
+
+```bash
+set -g @powerkit_theme "monokai"
+set -g @powerkit_theme_variant "dark"
+```
+
+---
+
+## Moonlight
+
+Dark theme with neon colors.
+
+**Source**: [atomiks/moonlight-vscode-theme](https://github.com/atomiks/moonlight-vscode-theme)
+
+| Variant | Background | Accent |
+|---------|------------|--------|
+| default | `#212337` | `#82aaff` |
+
+```bash
+set -g @powerkit_theme "moonlight"
+set -g @powerkit_theme_variant "default"
+```
+
+---
+
+## Night Owl
+
+Dark theme for night owls by Sarah Drasner.
+
+**Source**: [sdras/night-owl-vscode-theme](https://github.com/sdras/night-owl-vscode-theme)
+
+| Variant | Background | Accent | Style |
+|---------|------------|--------|-------|
+| default | `#011627` | `#82aaff` | Dark |
+| light | `#fbfbfb` | `#4876d6` | Light |
+
+```bash
+set -g @powerkit_theme "night-owl"
+set -g @powerkit_theme_variant "default"
+```
+
+---
+
 ## Nord
 
 Arctic, north-bluish color palette.
@@ -149,6 +362,24 @@ Arctic, north-bluish color palette.
 ```bash
 set -g @powerkit_theme "nord"
 set -g @powerkit_theme_variant "dark"
+```
+
+---
+
+## Oceanic Next
+
+Dark theme with oceanic blue palette.
+
+**Source**: [voronianski/oceanic-next-color-scheme](https://github.com/voronianski/oceanic-next-color-scheme)
+
+| Variant | Background | Accent | Style |
+|---------|------------|--------|-------|
+| default | `#1b2b34` | `#6699cc` | Default |
+| darker | `#16242c` | `#6699cc` | Darker |
+
+```bash
+set -g @powerkit_theme "oceanic-next"
+set -g @powerkit_theme_variant "default"
 ```
 
 ---
@@ -186,6 +417,23 @@ set -g @powerkit_theme_variant "dark"
 
 ---
 
+## Poimandres
+
+A minimal, dark theme for comfortable coding.
+
+**Source**: [drcmda/poimandres-theme](https://github.com/drcmda/poimandres-theme)
+
+| Variant | Background | Accent |
+|---------|------------|--------|
+| default | `#1b1e28` | `#5de4c7` |
+
+```bash
+set -g @powerkit_theme "poimandres"
+set -g @powerkit_theme_variant "default"
+```
+
+---
+
 ## Rosé Pine
 
 All natural pine, faux fur and a bit of soho vibes.
@@ -201,6 +449,40 @@ All natural pine, faux fur and a bit of soho vibes.
 ```bash
 set -g @powerkit_theme "rose-pine"
 set -g @powerkit_theme_variant "main"
+```
+
+---
+
+## Slack
+
+Slack's dark theme color palette.
+
+**Source**: [slack.com](https://slack.com)
+
+| Variant | Background | Accent |
+|---------|------------|--------|
+| dark | `#1a1d21` | `#36c5f0` |
+
+```bash
+set -g @powerkit_theme "slack"
+set -g @powerkit_theme_variant "dark"
+```
+
+---
+
+## Snazzy
+
+Elegant dark theme with vibrant colors.
+
+**Source**: [sindresorhus/hyper-snazzy](https://github.com/sindresorhus/hyper-snazzy)
+
+| Variant | Background | Accent |
+|---------|------------|--------|
+| default | `#282a36` | `#57c7ff` |
+
+```bash
+set -g @powerkit_theme "snazzy"
+set -g @powerkit_theme_variant "default"
 ```
 
 ---
@@ -223,6 +505,40 @@ set -g @powerkit_theme_variant "dark"
 
 ---
 
+## Spacegray
+
+A hyperminimal UI theme with flat design.
+
+**Source**: [kkga/spacegray](https://github.com/kkga/spacegray)
+
+| Variant | Background | Accent |
+|---------|------------|--------|
+| dark | `#2b303b` | `#96b5b4` |
+
+```bash
+set -g @powerkit_theme "spacegray"
+set -g @powerkit_theme_variant "dark"
+```
+
+---
+
+## SynthWave
+
+Retro synthwave aesthetic with neon colors.
+
+**Source**: [robb0wen/synthwave-vscode](https://github.com/robb0wen/synthwave-vscode)
+
+| Variant | Background | Accent |
+|---------|------------|--------|
+| 84 | `#262335` | `#ff7edb` |
+
+```bash
+set -g @powerkit_theme "synthwave"
+set -g @powerkit_theme_variant "84"
+```
+
+---
+
 ## Tokyo Night
 
 A clean, dark theme with subtle colors.
@@ -238,6 +554,23 @@ A clean, dark theme with subtle colors.
 ```bash
 set -g @powerkit_theme "tokyo-night"
 set -g @powerkit_theme_variant "night"
+```
+
+---
+
+## Vesper
+
+Dark theme with warm orange accents.
+
+**Source**: [raunofreiberg/vesper](https://github.com/raunofreiberg/vesper)
+
+| Variant | Background | Accent |
+|---------|------------|--------|
+| default | `#101010` | `#ffc799` |
+
+```bash
+set -g @powerkit_theme "vesper"
+set -g @powerkit_theme_variant "default"
 ```
 
 ---

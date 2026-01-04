@@ -72,13 +72,26 @@ set -g @powerkit_window_show_flags "true"
 # Icon for current directory
 set -g @powerkit_window_directory_icon ""
 
-# Use numeric icons instead of numbers for window index (1-10)
-set -g @powerkit_window_index_icons "true"
+# Window index display style
+set -g @powerkit_window_index_style "numeric"
 ```
 
-## Window Index Icons
+## Window Index Styles
 
-When `@powerkit_window_index_icons` is enabled, window indices are displayed as icons instead of numbers:
+The `@powerkit_window_index_style` option controls how window indices are displayed:
+
+| Style | Description | Example (0-3) |
+|-------|-------------|---------------|
+| `text` | Plain numbers | 0, 1, 2, 3 |
+| `numeric` | Nerd Font numeric icons | 󰬹, 󰬺, 󰬻, 󰬼 |
+| `box` | Numbers in filled boxes | 󰎡, 󰎤, 󰎧, 󰎪 |
+| `box_outline` | Numbers in outlined boxes | 󰎣, 󰎦, 󰎩, 󰎬 |
+| `box_multiple` | Multiple filled boxes | 󰼎, 󰼏, 󰼐, 󰼑 |
+| `box_multiple_outline` | Multiple outlined boxes | 󰎢, 󰎥, 󰎨, 󰎫 |
+| `circle` | Numbers in filled circles | 󰲞, 󰲠, 󰲢, 󰲤 |
+| `circle_outline` | Numbers in outlined circles | 󰲟, 󰲡, 󰲣, 󰲥 |
+
+### Numeric Style Icons (0-9)
 
 | Index | Icon | Unicode | Nerd Font |
 |-------|------|---------|-----------|
@@ -93,9 +106,9 @@ When `@powerkit_window_index_icons` is enabled, window indices are displayed as 
 | 8 | 󰭁 | U+F0B41 | nf-md-numeric_8 |
 | 9 | 󰭂 | U+F0B42 | nf-md-numeric_9 |
 
-For indices 10-99, composite icons are generated dynamically (e.g., 10 = 󰬺󰬹, 11 = 󰬺󰬺).
+For indices 10+, composite icons are generated dynamically (e.g., 10 = 󰬺󰬹, 11 = 󰬺󰬺).
 
-For indices >= 100, the numeric value is displayed.
+For text style with indices >= 100, the numeric value is displayed as-is.
 
 ## State Indicators
 

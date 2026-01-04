@@ -18,9 +18,33 @@ Install with `prefix + I` (capital i).
 
 ## Manual Installation
 
+### Shallow Clone (Recommended)
+
+For faster download (~1.5 MB instead of ~20 MB):
+
+```bash
+git clone --depth 1 https://github.com/fabioluciano/tmux-powerkit.git ~/.tmux/plugins/tmux-powerkit
+```
+
+### Full Clone
+
+If you need the full git history:
+
 ```bash
 git clone https://github.com/fabioluciano/tmux-powerkit.git ~/.tmux/plugins/tmux-powerkit
 ```
+
+### Tarball Download (No Git Required)
+
+Download without git (smallest size):
+
+```bash
+mkdir -p ~/.tmux/plugins
+curl -L https://github.com/fabioluciano/tmux-powerkit/archive/refs/heads/main.tar.gz | tar xz -C ~/.tmux/plugins
+mv ~/.tmux/plugins/tmux-powerkit-main ~/.tmux/plugins/tmux-powerkit
+```
+
+### Configuration
 
 Add to your `~/.tmux.conf`:
 
