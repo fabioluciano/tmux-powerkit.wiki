@@ -56,6 +56,7 @@ These functions have default implementations. Override only if needed:
 |----------|---------|-------------|
 | `plugin_declare_options()` | void | Declare configurable options |
 | `plugin_setup_keybindings()` | void | Register keybindings |
+| `plugin_should_be_active()` | exit code | Quick context check for conditional plugins |
 
 ## Valid Values
 
@@ -190,6 +191,47 @@ When `stale=1`, the renderer applies `@powerkit_stale_color_variant` (default: `
 | Stale (stale=1) | `-darkest` variant applied |
 
 This provides visual feedback that cached data is being displayed while fresh data is being fetched in the background.
+
+## Context-Dependent Plugins
+
+Some conditional plugins depend on **external context** (like the current directory) rather than just cached data. For these plugins, cached data may be valid but the plugin should be hidden because the context has changed.
+
+### The Problem
+
+When switching between panes with different contexts (e.g., from a git repository to a non-git directory), the plugin's cached data is still valid, but the plugin should disappear. Without special handling, the plugin would show stale data from the previous context.
+
+### The Solution: `plugin_should_be_active()`
+
+Implement this optional function to perform a **quick context check** before cached data is returned:
+
+```bash
+# Quick context check - called BEFORE returning cached data
+plugin_should_be_active() {
+    local path
+    path=$(tmux display-message -p '#{pane_current_path}' 2>/dev/null)
+    [[ -n "$path" ]] && git -C "$path" rev-parse --is-inside-work-tree &>/dev/null
+}
+```
+
+### When to Implement
+
+| Implement | Don't Implement |
+|-----------|-----------------|
+| Plugin visibility depends on PWD | Plugin state depends on system-wide data |
+| Plugin should disappear on context switch | Plugin is `always` presence |
+| Examples: git, terraform | Examples: cpu, memory, battery |
+
+### Requirements
+
+- **MUST be fast** - This runs on every render when cache is valid
+- **MUST NOT call `plugin_data_set()`** - Read-only context check
+- **SHOULD check only minimal context** - Keep it lightweight
+- **Returns 0** if plugin should be active, **1** if inactive
+
+### Plugins Using This Pattern
+
+- **git** - Checks if current directory is a git repository
+- **terraform** - Checks if current directory has `.tf` files
 
 ## Example Implementation
 

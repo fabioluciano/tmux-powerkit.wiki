@@ -84,6 +84,10 @@ set -g @powerkit_plugin_terraform_cache_ttl "5"
 | `degraded` | In Terraform directory with pending changes |
 | `inactive` | Not in Terraform directory |
 
+### Context-Aware Visibility
+
+This plugin uses `plugin_should_be_active()` to check if the current pane is in a Terraform directory **before** returning cached data. This ensures the plugin disappears immediately when switching to a non-Terraform directory, rather than showing stale data from the previous context.
+
 ## Health Levels
 
 | Level | Condition |

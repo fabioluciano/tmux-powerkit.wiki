@@ -256,6 +256,35 @@ plugin_setup_keybindings() {
 }
 ```
 
+## Step 10: Context Check (Optional)
+
+For **conditional plugins that depend on external context** (like the current directory), implement `plugin_should_be_active()` to ensure the plugin disappears immediately when switching contexts:
+
+```bash
+# Quick context check - called BEFORE returning cached data
+plugin_should_be_active() {
+    local path
+    path=$(tmux display-message -p '#{pane_current_path}' 2>/dev/null)
+    [[ -n "$path" ]] && git -C "$path" rev-parse --is-inside-work-tree &>/dev/null
+}
+```
+
+### When to Implement
+
+| Implement | Don't Implement |
+|-----------|-----------------|
+| Plugin depends on current directory | Plugin uses system-wide data |
+| Plugin should disappear on pane switch | Plugin uses `always` presence |
+| Examples: git, terraform | Examples: cpu, memory, battery |
+
+### Requirements
+
+- **MUST be fast** - Runs on every render when cache is valid
+- **MUST NOT modify state** - Read-only context check
+- **Returns 0** if should be active, **1** if should be inactive
+
+Without this function, conditional plugins may show stale data when switching between panes with different contexts (e.g., showing git info when in a non-git directory).
+
 ## Complete Example
 
 ### Minimal Plugin (using defaults)

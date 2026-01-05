@@ -82,6 +82,10 @@ set -g @powerkit_plugin_git_show_only_on_threshold "false"
 | `active` | Inside git repository | Visible |
 | `inactive` | Not in git repository or git not found | Hidden |
 
+### Context-Aware Visibility
+
+This plugin uses `plugin_should_be_active()` to check if the current pane is in a git repository **before** returning cached data. This ensures the plugin disappears immediately when switching to a non-git directory, rather than showing stale data from the previous context.
+
 ## Health Levels
 
 | Level | Condition | Color |
