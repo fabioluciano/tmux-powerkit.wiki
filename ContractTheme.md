@@ -62,6 +62,33 @@ declare -gA THEME_COLORS=(
 )
 ```
 
+## Optional Colors (8)
+
+These colors are optional but recommended for consistent popup/menu styling:
+
+```bash
+    # Popup & Menu (optional - defaults to message colors if not set)
+    [popup-bg]="#..."            # Popup background
+    [popup-fg]="#..."            # Popup foreground
+    [popup-border]="#..."        # Popup border color
+    [menu-bg]="#..."             # Menu background
+    [menu-fg]="#..."             # Menu foreground
+    [menu-selected-bg]="#..."    # Selected item background
+    [menu-selected-fg]="#..."    # Selected item foreground
+    [menu-border]="#..."         # Menu border color
+```
+
+| Color | Suggested Default | Description |
+|-------|-------------------|-------------|
+| `popup-bg` | Same as `message-bg` | Popup window background |
+| `popup-fg` | Same as `message-fg` | Popup text color |
+| `popup-border` | Same as `pane-border-active` | Popup border color |
+| `menu-bg` | Same as `message-bg` | Menu background |
+| `menu-fg` | Same as `message-fg` | Menu text color |
+| `menu-selected-bg` | Same as `session-bg` | Selected item background (highlight) |
+| `menu-selected-fg` | Same as `session-fg` | Selected item text color |
+| `menu-border` | Same as `pane-border-active` | Menu border color |
+
 ## Auto-Generated Variants
 
 The color generator creates 6 variants for each base color:
@@ -131,6 +158,16 @@ declare -gA THEME_COLORS=(
     # Messages
     [message-bg]="#1a1b26"
     [message-fg]="#c0caf5"
+
+    # Popup & Menu (optional)
+    [popup-bg]="#1a1b26"
+    [popup-fg]="#c0caf5"
+    [popup-border]="#7aa2f7"
+    [menu-bg]="#1a1b26"
+    [menu-fg]="#c0caf5"
+    [menu-selected-bg]="#9ece6a"
+    [menu-selected-fg]="#1a1b26"
+    [menu-border]="#7aa2f7"
 )
 ```
 
@@ -138,8 +175,9 @@ declare -gA THEME_COLORS=(
 
 Themes are validated at load time:
 - All 22 required colors must be present
-- Colors must be valid hex format
-- Missing colors cause theme load failure
+- Colors must be valid hex format (#RRGGBB)
+- Missing required colors cause theme load failure
+- Optional colors (popup/menu) fallback to defaults if not defined
 
 ## Related
 

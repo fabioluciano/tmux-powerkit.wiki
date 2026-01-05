@@ -19,6 +19,7 @@ Complete reference for all PowerKit configuration options.
 - [Session Options](#session-options)
 - [Window Options](#window-options)
 - [Pane Options](#pane-options)
+- [Popup & Menu Options](#popup--menu-options)
 - [Environment Variables](#environment-variables)
 
 ---
@@ -691,6 +692,53 @@ set -g @powerkit_pane_border_format "{active} {basename}"
 # Show current command
 set -g @powerkit_pane_border_format "{active} {command}"
 ```
+
+---
+
+# Popup & Menu Options
+
+Popup and menu styles are automatically derived from the active theme's colors. These options allow customization of the border line style.
+
+## Configuration
+
+```bash
+set -g @powerkit_popup_border_lines "rounded"
+set -g @powerkit_menu_border_lines "rounded"
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `@powerkit_popup_border_lines` | enum | `"rounded"` | Popup border line style |
+| `@powerkit_menu_border_lines` | enum | `"rounded"` | Menu border line style |
+
+## Border Line Styles
+
+| Value | Description |
+|-------|-------------|
+| `single` | Single line border |
+| `rounded` | Rounded corners (default) |
+| `heavy` | Heavy/thick lines |
+| `double` | Double line border |
+| `simple` | Simple ASCII border |
+| `padded` | Padded border |
+| `none` | No border |
+
+## Theme Colors
+
+Popup and menu colors are automatically set from the theme. Each theme defines:
+
+| Color | Usage |
+|-------|-------|
+| `popup-bg` | Popup background |
+| `popup-fg` | Popup text color |
+| `popup-border` | Popup border color |
+| `menu-bg` | Menu background |
+| `menu-fg` | Menu text color |
+| `menu-selected-bg` | Selected item background |
+| `menu-selected-fg` | Selected item text color |
+| `menu-border` | Menu border color |
+
+These colors are applied automatically when the theme is loaded, ensuring consistent styling across all popups and menus (theme selector, keybindings viewer, options viewer, plugin popups, etc.).
 
 ---
 
