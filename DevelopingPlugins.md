@@ -17,9 +17,9 @@ POWERKIT_ROOT="${POWERKIT_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && p
 # Contract implementation here...
 ```
 
-## Step 1: Dependencies
+## Step 1: Dependencies (Optional)
 
-Check required commands:
+By default, plugins have no dependency requirements. Only implement `plugin_check_dependencies()` if your plugin requires specific commands:
 
 ```bash
 plugin_check_dependencies() {
@@ -117,21 +117,23 @@ This is ideal for:
 - GitHub/GitLab APIs (may be unreachable)
 - Any external service that might fail intermittently
 
-## Step 4: Content Type and Presence
+## Step 4: Content Type and Presence (Optional)
+
+These functions have defaults. Override only if your plugin differs from the default behavior:
 
 ```bash
-# Static: rarely changes (hostname)
-# Dynamic: frequently changes (cpu)
+# Default: 'dynamic' - Override for plugins with static data (hostname)
 plugin_get_content_type() {
-    printf 'dynamic'
+    printf 'static'  # Only implement if NOT dynamic
 }
 
-# Always: always visible
-# Conditional: hidden when inactive
+# Default: 'conditional' - Override for plugins that should always show
 plugin_get_presence() {
-    printf 'conditional'
+    printf 'always'  # Only implement if NOT conditional
 }
 ```
+
+**Note:** Most plugins use the defaults (`dynamic` + `conditional`), so you can skip implementing these functions entirely.
 
 ## Step 5: State and Health
 
@@ -256,10 +258,49 @@ plugin_setup_keybindings() {
 
 ## Complete Example
 
+### Minimal Plugin (using defaults)
+
+```bash
+#!/usr/bin/env bash
+# Plugin: minimal
+# Description: Minimal plugin using contract defaults
+
+POWERKIT_ROOT="${POWERKIT_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+. "${POWERKIT_ROOT}/src/contract/plugin_contract.sh"
+
+# No plugin_check_dependencies() needed - default returns 0
+# No plugin_get_content_type() needed - default is 'dynamic'
+# No plugin_get_presence() needed - default is 'conditional'
+
+plugin_declare_options() {
+    declare_option "icon" "icon" $'\uf0e7' "Plugin icon"
+}
+
+plugin_collect() {
+    plugin_data_set "value" "$(some_cmd 2>/dev/null)"
+}
+
+plugin_get_state() {
+    [[ -n "$(plugin_data_get 'value')" ]] && printf 'active' || printf 'inactive'
+}
+
+plugin_get_health() { printf 'ok'; }
+
+plugin_render() {
+    printf '%s' "$(plugin_data_get 'value')"
+}
+
+plugin_get_icon() {
+    printf '%s' "$(get_option 'icon')"
+}
+```
+
+### Full Plugin (with all features)
+
 ```bash
 #!/usr/bin/env bash
 # Plugin: example
-# Description: Example plugin demonstrating all contracts
+# Description: Plugin demonstrating all contract features
 
 POWERKIT_ROOT="${POWERKIT_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
 . "${POWERKIT_ROOT}/src/contract/plugin_contract.sh"
@@ -282,8 +323,9 @@ plugin_collect() {
     plugin_data_set "value" "${value:-0}"
 }
 
-plugin_get_content_type() { printf 'dynamic'; }
-plugin_get_presence() { printf 'conditional'; }
+# Override defaults only if needed:
+# plugin_get_content_type() { printf 'static'; }  # for static data
+# plugin_get_presence() { printf 'always'; }      # to always show
 
 plugin_get_state() {
     local value=$(plugin_data_get "value")

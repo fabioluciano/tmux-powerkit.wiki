@@ -461,16 +461,6 @@ POWERKIT_ROOT="$HOME/.tmux/plugins/tmux-powerkit" \
   ~/.tmux/plugins/tmux-powerkit/bin/powerkit-render
 ```
 
-### Check Plugin Compliance
-
-```bash
-# Source validator
-. ~/.tmux/plugins/tmux-powerkit/src/contract/plugin_validator.sh
-
-# Validate plugin
-validate_plugin ~/.tmux/plugins/tmux-powerkit/src/plugins/battery.sh
-```
-
 ### View Current Options
 
 - Press `prefix + C-e` (default keybinding)

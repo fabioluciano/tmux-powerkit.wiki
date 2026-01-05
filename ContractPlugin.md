@@ -33,21 +33,28 @@ Plugins MUST NOT:
 | Function | Returns | Description |
 |----------|---------|-------------|
 | `plugin_collect()` | void | Collect data, store via `plugin_data_set()` |
-| `plugin_get_content_type()` | `static\|dynamic` | Content update frequency |
-| `plugin_get_presence()` | `always\|conditional` | When plugin is visible |
 | `plugin_get_state()` | `inactive\|active\|degraded\|failed` | Plugin operational state |
 | `plugin_get_health()` | `ok\|good\|info\|warning\|error` | Data health level |
 | `plugin_render()` | string | Plain text content (NO formatting) |
 | `plugin_get_icon()` | string | Icon character |
 
+## Functions with Defaults
+
+These functions have default implementations. Override only if needed:
+
+| Function | Default | Override When |
+|----------|---------|---------------|
+| `plugin_get_content_type()` | `"dynamic"` | Plugin data is static (hostname, uptime) |
+| `plugin_get_presence()` | `"conditional"` | Plugin should always be visible |
+| `plugin_get_context()` | (empty) | Plugin has contextual states |
+| `plugin_check_dependencies()` | `return 0` | Plugin requires commands/binaries |
+| `plugin_get_metadata()` | (no-op) | Plugin needs custom metadata |
+
 ## Optional Functions
 
 | Function | Returns | Description |
 |----------|---------|-------------|
-| `plugin_get_metadata()` | void | Set metadata via `metadata_set()` |
-| `plugin_check_dependencies()` | 0\|1 | Check required commands |
 | `plugin_declare_options()` | void | Declare configurable options |
-| `plugin_get_context()` | string | Additional context (e.g., "charging") |
 | `plugin_setup_keybindings()` | void | Register keybindings |
 
 ## Valid Values
