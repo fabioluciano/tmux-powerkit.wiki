@@ -8,6 +8,8 @@ Complete reference for all PowerKit configuration options.
 
 - [Global Options](#global-options)
   - [Plugin Selection](#plugin-selection)
+  - [External Plugins](#external-plugins)
+  - [Plugin Groups](#plugin-groups)
   - [Theme Configuration](#theme-configuration)
   - [Status Bar](#status-bar)
   - [Separators](#separators)
@@ -55,8 +57,8 @@ set -g @powerkit_plugins "cpu,memory,external(\"󰊠\"|\"$(uptime -p)\"|\"info-b
 |-----------|-------------|---------|
 | `icon` | Icon to display | `"󰊠"`, `""` |
 | `content` | Text or command | `"Static text"`, `"$(hostname)"`, `"#(date +%H:%M)"` |
-| `accent` | Content background color | `"info-base"`, `"accent"`, `"#7aa2f7"` |
-| `accent_icon` | Icon background color | `"info-base-lighter"`, `"accent-lighter"` |
+| `accent` | Content background color | `"info-base"`, `"ok-base"`, `"#7aa2f7"` |
+| `accent_icon` | Icon background color | `"info-base-lighter"`, `"ok-base-lighter"` |
 | `ttl` | Cache duration in seconds | `"60"`, `"300"` |
 
 ### Content Types
@@ -75,7 +77,7 @@ external(""|"$(whoami)"|"ok-base"|"ok-base-lighter"|"3600")
 external("󰔟"|"$(uptime -p | sed 's/up //')"|"info-base"|"info-base-lighter"|"60")
 
 # Show custom message
-external("󰍡"|"Custom Status"|"accent"|"accent-lighter"|"0")
+external("󰍡"|"Custom Status"|"window-active-base"|"window-active-base-lighter"|"0")
 
 # Show git branch (if not using git plugin)
 external(""|"$(git branch --show-current 2>/dev/null || echo 'N/A')"|"warning-base"|"warning-base-lighter"|"30")
@@ -85,9 +87,83 @@ external(""|"$(git branch --show-current 2>/dev/null || echo 'N/A')"|"warning-ba
 
 You can use any theme color or hex value:
 
-- Theme colors: `ok-base`, `info-base`, `warning-base`, `error-base`, `accent`
+- Theme colors: `ok-base`, `info-base`, `warning-base`, `error-base`, `window-active-base`
 - Color variants: `ok-base-lighter`, `info-base-darker`, etc.
 - Hex colors: `"#7aa2f7"`, `"#bb9af7"`
+
+---
+
+## Plugin Groups
+
+You can visually group related plugins together using the `group(...)` syntax. Plugins in the same group share a colored background, creating a visual separation between different categories.
+
+```bash
+# Group related plugins together
+set -g @powerkit_plugins "group(cpu,memory,loadavg),group(git,github),datetime,battery"
+```
+
+### How Groups Work
+
+- Plugins inside `group(...)` are rendered with a shared background color
+- Each group gets a different color from the group color palette
+- Groups create visual boundaries between plugin categories
+- Ungrouped plugins display with the default status bar background
+
+### Examples
+
+```bash
+# Group system metrics and development plugins
+set -g @powerkit_plugins "group(cpu,memory,disk),group(git,github,gitlab),datetime"
+
+# Group network and media plugins
+set -g @powerkit_plugins "datetime,group(wifi,vpn,ping),group(nowplaying,volume),battery"
+
+# Mix grouped and ungrouped plugins
+set -g @powerkit_plugins "group(cpu,memory),git,datetime,group(wifi,vpn)"
+```
+
+### Visual Result
+
+```
+┌─────────────────┐ ┌─────────────────┐ ┌──────────┐
+│  CPU 45%  MEM 62% │ │  main  +3  │ │ 14:32 │
+│   (blue group)    │ │ (purple group) │ │ (default)│
+└─────────────────┘ └─────────────────┘ └──────────┘
+```
+
+### Group Color Palette
+
+Groups are assigned colors in order from the `@powerkit_plugin_group_colors` palette.
+
+```bash
+# Default palette (theme colors)
+set -g @powerkit_plugin_group_colors "info-base-darker,window-active-base-darker,ok-base-darker,warning-base-darker,error-base-darker,disabled-base"
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `@powerkit_plugin_group_colors` | string | `"info-base-darker,window-active-base-darker,..."` | Comma-separated list of colors for groups |
+
+**Color assignment:**
+- Group 1: `info-base-darker` (blue tones)
+- Group 2: `window-active-base-darker` (purple tones)
+- Group 3: `ok-base-darker` (green tones)
+- Group 4: `warning-base-darker` (yellow tones)
+- Group 5: `error-base-darker` (red tones)
+- Group 6: `disabled-base` (gray tones)
+- Groups 7+: cycles back to the beginning of the palette
+
+### Custom Group Colors
+
+You can customize the group color palette using theme colors or hex values:
+
+```bash
+# Use custom colors
+set -g @powerkit_plugin_group_colors "#1e3a5f,#3d2b5a,#2d4a3e"
+
+# Mix theme colors and hex values
+set -g @powerkit_plugin_group_colors "window-active-base-darker,#2d4a3e,warning-base-darker"
+```
 
 ---
 
@@ -578,15 +654,15 @@ The `@powerkit_pane_border_status_bg` option allows you to set a distinct backgr
 
 **Values:**
 - `"none"` - Transparent background (default)
-- Theme color name: `"accent"`, `"statusbar-bg"`, `"info-base"`, etc.
+- Theme color name: `"info-base"`, `"statusbar-bg"`, `"window-active-base"`, etc.
 - Hex color: `"#3b4261"`, `"#7aa2f7"`, etc.
 
 **Example:**
 
 ```bash
-# Highlight the status line with accent color
+# Highlight the status line with info color
 set -g @powerkit_pane_border_status "top"
-set -g @powerkit_pane_border_status_bg "accent"
+set -g @powerkit_pane_border_status_bg "info-base"
 set -g @powerkit_pane_border_format "{active} {command}"
 ```
 
@@ -699,9 +775,9 @@ set -g @powerkit_window_index_style "box"
 set -g @powerkit_pane_border_unified "true"
 set -g @powerkit_pane_border_color "pane-border-active"
 
-# Show pane status (top border) with accent background
+# Show pane status (top border) with info-base background
 set -g @powerkit_pane_border_status "top"
-set -g @powerkit_pane_border_status_bg "accent"
+set -g @powerkit_pane_border_status_bg "info-base"
 set -g @powerkit_pane_border_format "{active} {basename}"
 
 # Initialize PowerKit (keep this at the end)

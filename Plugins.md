@@ -138,8 +138,8 @@ external("icon"|"content"|"accent"|"accent_icon"|"ttl")
 |-----------|-------------|---------|
 | `icon` | Nerd Font icon to display | `"󰊠"`, `""`, `"󰔟"` |
 | `content` | Static text or shell command | `"Hello"`, `"$(whoami)"`, `"#(date)"` |
-| `accent` | Background color for content | `"info-base"`, `"accent"`, `"#7aa2f7"` |
-| `accent_icon` | Background color for icon | `"info-base-lighter"`, `"accent-lighter"` |
+| `accent` | Background color for content | `"info-base"`, `"ok-base"`, `"#7aa2f7"` |
+| `accent_icon` | Background color for icon | `"info-base-lighter"`, `"ok-base-lighter"` |
 | `ttl` | Cache duration in seconds | `"60"`, `"300"`, `"0"` (no cache) |
 
 ### Content Types
@@ -154,8 +154,8 @@ external("icon"|"content"|"accent"|"accent_icon"|"ttl")
 
 You can use any of these color values:
 
-- **Theme colors**: `ok-base`, `info-base`, `warning-base`, `error-base`, `accent`
-- **Color variants**: `ok-base-lighter`, `info-base-darker`, `accent-lightest`, etc.
+- **Theme colors**: `ok-base`, `info-base`, `warning-base`, `error-base`, `window-active-base`
+- **Color variants**: `ok-base-lighter`, `info-base-darker`, `window-active-base-lightest`, etc.
 - **Hex colors**: `"#7aa2f7"`, `"#bb9af7"`, `"#f7768e"`
 
 ### Examples
@@ -167,8 +167,8 @@ external(""|"$(whoami)"|"ok-base"|"ok-base-lighter"|"3600")
 # Show uptime with blue background
 external("󰔟"|"$(uptime -p | sed 's/up //')"|"info-base"|"info-base-lighter"|"60")
 
-# Static message with accent color
-external("󰍡"|"Production"|"accent"|"accent-lighter"|"0")
+# Static message with purple background
+external("󰍡"|"Production"|"window-active-base"|"window-active-base-lighter"|"0")
 
 # Git branch (alternative to git plugin)
 external(""|"$(git branch --show-current 2>/dev/null || echo 'N/A')"|"warning-base"|"warning-base-lighter"|"30")
