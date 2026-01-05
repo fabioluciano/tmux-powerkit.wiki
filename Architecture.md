@@ -16,10 +16,16 @@ PowerKit uses a contract-based architecture with strict separation of concerns.
 src/
 ├── core/           # Core framework
 ├── contract/       # Contract definitions
+│   ├── plugin_contract.sh   # Plugin interface
+│   ├── session_contract.sh  # Session interface
+│   ├── window_contract.sh   # Window interface
+│   ├── pane_contract.sh     # Pane interface (borders, flash, sync)
+│   ├── theme_contract.sh    # Theme interface
+│   └── helper_contract.sh   # Helper interface
 ├── renderer/       # Visual rendering
 │   ├── entities/   # Entity renderers (session, windows, plugins)
 │   ├── compositor.sh     # Layout composition
-│   ├── styles.sh         # Pane/message styles
+│   ├── styles.sh         # Message styles
 │   ├── separator.sh      # Powerline separators
 │   ├── segment_builder.sh # Plugin segments
 │   └── color_resolver.sh  # Color resolution
@@ -27,6 +33,12 @@ src/
 ├── helpers/        # Interactive UI helpers
 ├── themes/         # Color definitions
 └── utils/          # Utility functions
+    ├── platform.sh       # OS/distro detection
+    ├── strings.sh        # String manipulation
+    ├── numbers.sh        # Numeric utilities
+    ├── filesystem.sh     # File operations
+    ├── hooks.sh          # Tmux hooks management
+    └── ...
 ```
 
 ## Component Responsibilities
@@ -218,6 +230,9 @@ See [Caching System](Caching) for detailed documentation.
 ## Related
 
 - [Plugin Contract](ContractPlugin) - Plugin interface
+- [Session Contract](ContractSession) - Session interface
+- [Window Contract](ContractWindow) - Window interface
+- [Pane Contract](ContractPane) - Pane interface (borders, flash, sync)
 - [Theme Contract](ContractTheme) - Theme interface
 - [Developing Plugins](DevelopingPlugins) - Create plugins
 - [Caching System](Caching) - Cache architecture and optimization

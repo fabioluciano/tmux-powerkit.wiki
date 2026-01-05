@@ -24,6 +24,7 @@ PowerKit transforms your tmux status bar into an informative dashboard with real
 - [Helper Contract](ContractHelper) - How helpers provide UI interactions
 - [Session Contract](ContractSession) - Session state representation
 - [Window Contract](ContractWindow) - Window state representation
+- [Pane Contract](ContractPane) - Pane borders, flash effect, and sync indicator
 
 ### Development
 - [Developing Plugins](DevelopingPlugins) - Create your own plugins

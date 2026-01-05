@@ -141,5 +141,6 @@ set -g @powerkit_window_icon_myapp ""
 ## Related
 
 - [Session Contract](ContractSession) - Session representation
+- [Pane Contract](ContractPane) - Pane representation
 - [Theme Contract](ContractTheme) - Color definitions
 - [Configuration](Configuration) - Window options

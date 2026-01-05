@@ -2,7 +2,17 @@
 
 Complete reference for all PowerKit configuration options.
 
-> **Quick Reference:** A complete configuration file with all options is available at [`powerkit-options.conf`](assets/powerkit-options.conf). Copy the options you need to your `~/.tmux.conf`.
+## Reference Configuration File
+
+A complete configuration file with **all available options** and their default values is maintained at:
+
+```
+wiki/assets/powerkit-options.conf
+```
+
+**Direct link:** [`powerkit-options.conf`](assets/powerkit-options.conf)
+
+This file is organized into sections and fully documented with descriptions, valid values, and examples. Use it as a reference or copy the options you need to your `~/.tmux.conf`.
 
 ## Table of Contents
 
@@ -692,6 +702,53 @@ set -g @powerkit_pane_border_format "{active} {basename}"
 # Show current command
 set -g @powerkit_pane_border_format "{active} {command}"
 ```
+
+## Pane Flash Effect
+
+Visual feedback when selecting or clicking on a pane. The pane background briefly flashes a color to indicate selection.
+
+```bash
+set -g @powerkit_pane_flash_enabled "false"
+set -g @powerkit_pane_flash_color "statusbar-bg"
+set -g @powerkit_pane_flash_duration "100"
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `@powerkit_pane_flash_enabled` | bool | `"false"` | Enable pane flash on selection |
+| `@powerkit_pane_flash_color` | color | `"statusbar-bg"` | Flash background color (theme color or hex) |
+| `@powerkit_pane_flash_duration` | number | `"100"` | Flash duration in milliseconds |
+
+### Flash Color Options
+
+You can use any theme color or hex value:
+
+- **Theme colors**: `statusbar-bg` (status bar background), `info-base` (blue), `ok-base` (green), `warning-base` (yellow)
+- **Color variants**: `info-base-lighter`, `ok-base-darker`, etc.
+- **Hex colors**: `"#7aa2f7"`, `"#bb9af7"`
+
+### Example Configurations
+
+```bash
+# Status bar background flash (default)
+set -g @powerkit_pane_flash_enabled "true"
+set -g @powerkit_pane_flash_color "statusbar-bg"
+set -g @powerkit_pane_flash_duration "100"
+
+# Quick green flash
+set -g @powerkit_pane_flash_enabled "true"
+set -g @powerkit_pane_flash_color "ok-base"
+set -g @powerkit_pane_flash_duration "50"
+
+# Longer yellow flash for visibility
+set -g @powerkit_pane_flash_enabled "true"
+set -g @powerkit_pane_flash_color "warning-base"
+set -g @powerkit_pane_flash_duration "200"
+```
+
+> **Note:** The flash effect uses the `after-select-pane` tmux hook to trigger automatically when switching panes.
+
+See [Pane Contract](ContractPane) for implementation details.
 
 ---
 

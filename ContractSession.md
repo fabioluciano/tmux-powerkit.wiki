@@ -76,5 +76,6 @@ Detached:   [main]     (dimmed)
 ## Related
 
 - [Window Contract](ContractWindow) - Window representation
+- [Pane Contract](ContractPane) - Pane representation
 - [Theme Contract](ContractTheme) - Color definitions
 - [Configuration](Configuration) - Session options
