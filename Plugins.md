@@ -101,24 +101,38 @@ Plugins for financial data monitoring.
 
 ## Platform-Specific Plugins
 
-### macOS Only
-
-These plugins require macOS and may need native binaries:
-
-- `volume` - System volume (osascript)
-- `temperature` - CPU temperature (powerkit-temperature)
-- `camera` - Camera indicator (lsof)
-- `microphone` - Mic mute status (powerkit-microphone)
-- `audiodevices` - Audio output (SwitchAudioSource)
-- `nowplaying` - Music info (powerkit-nowplaying)
-
 ### Linux Only
 
-- `brightness` - Screen brightness (sysfs/brightnessctl)
+- `brightness` - Screen brightness (sysfs/brightnessctl/light/xbacklight)
 
-### Cross-Platform
+### Cross-Platform (with macOS native binaries)
 
-All other plugins work on both macOS and Linux, with platform-specific backends where needed (e.g., `fan`, `gpu`).
+These plugins work on both macOS and Linux. On macOS, they require native binaries (downloaded on-demand):
+
+| Plugin | macOS Backend | Linux Backend |
+|--------|---------------|---------------|
+| `temperature` | powerkit-temperature | /sys/class/hwmon |
+| `microphone` | powerkit-microphone | pactl/amixer |
+| `nowplaying` | powerkit-nowplaying | playerctl |
+| `gpu` | powerkit-gpu | nvidia-smi/sysfs |
+
+### Cross-Platform (with platform backends)
+
+These plugins use different tools on each platform:
+
+| Plugin | macOS Backend | Linux Backend |
+|--------|---------------|---------------|
+| `volume` | osascript | pactl/amixer |
+| `camera` | lsof | /sys/class/video4linux |
+| `audiodevices` | SwitchAudioSource | pactl |
+| `fan` | osx-cpu-temp/iStats | hwmon/dell_smm/thinkpad |
+| `bluetooth` | blueutil | bluetoothctl |
+| `wifi` | airport | nmcli/iwconfig |
+| `battery` | pmset | upower/sysfs |
+
+### Fully Cross-Platform
+
+All other plugins work identically on both macOS and Linux.
 
 ---
 
