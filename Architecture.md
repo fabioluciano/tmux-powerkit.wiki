@@ -10,6 +10,38 @@ PowerKit uses a contract-based architecture with strict separation of concerns.
 4. **Theme Independence**: Themes only define colors, not logic
 5. **Renderer Ownership**: Only the renderer decides visual presentation
 
+## Runtime Requirements
+
+PowerKit requires **Bash 5.0+** (5.1+ recommended) for optimal performance.
+
+### Bash Features Used
+
+| Version | Features | Usage |
+|---------|----------|-------|
+| **5.0+** (required) | `$EPOCHSECONDS`, `$EPOCHREALTIME` | Eliminates external `date +%s` calls |
+| **5.0+** (required) | `${var,,}`, `${var^^}` | Case conversion without `tr` |
+| **5.1+** (recommended) | `assoc_expand_once` | Optimizes associative array access |
+
+### Performance Impact
+
+The Bash 5.0+ features eliminate numerous external process calls:
+
+| Feature | Before | After |
+|---------|--------|-------|
+| Timestamp | `$(date +%s)` | `$EPOCHSECONDS` |
+| High-res time | `$(date +%s%N)` | `$EPOCHREALTIME` |
+| Lowercase | `$(echo "$var" \| tr '[:upper:]' '[:lower:]')` | `${var,,}` |
+| Uppercase | `$(echo "$var" \| tr '[:lower:]' '[:upper:]')` | `${var^^}` |
+
+### Bash 5.1 Optimization
+
+When Bash 5.1+ is detected, PowerKit enables `assoc_expand_once` to prevent double expansion of associative array keys, improving performance in hot paths like cache lookups and plugin lifecycle.
+
+```bash
+# Enabled automatically in bootstrap.sh when Bash 5.1+ is detected
+shopt -s assoc_expand_once
+```
+
 ## Module Structure
 
 ```

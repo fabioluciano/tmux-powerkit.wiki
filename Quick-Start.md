@@ -2,6 +2,14 @@
 
 Get PowerKit running with a minimal configuration.
 
+## Requirements
+
+- **tmux** 3.0+
+- **Bash** 5.0+ (5.1+ recommended)
+- **Nerd Font** for icons
+
+> **macOS users:** macOS ships with Bash 3.x. Install Bash 5+ with `brew install bash`.
+
 ## Basic Setup
 
 Add to your `~/.tmux.conf`:
@@ -46,7 +54,7 @@ set -g @powerkit_plugins "datetime,pomodoro,bitwarden"
 
 ## Theme Selection
 
-PowerKit includes 13 themes with 27 variants:
+PowerKit includes 32 themes with 56 variants:
 
 ```bash
 # Dark themes

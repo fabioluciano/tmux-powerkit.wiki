@@ -6,6 +6,16 @@ Welcome to the PowerKit documentation. PowerKit is a comprehensive tmux status b
 
 PowerKit transforms your tmux status bar into an informative dashboard with real-time system metrics, development tool integrations, and productivity features. It uses a modern contract-based architecture that separates data collection from visual presentation.
 
+## Requirements
+
+| Requirement | Version | Notes |
+|-------------|---------|-------|
+| tmux | 3.0+ | 3.2+ recommended |
+| Bash | 5.0+ | 5.1+ recommended for optimal performance |
+| Font | Nerd Font | For icons and separators |
+
+> **macOS users:** macOS ships with Bash 3.x. Install Bash 5+ with `brew install bash`.
+
 ## Quick Navigation
 
 ### Getting Started
