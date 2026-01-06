@@ -21,12 +21,14 @@ set -g @plugin 'fabioluciano/tmux-powerkit'
 # Enable desired plugins (comma-separated)
 set -g @powerkit_plugins "datetime,battery,cpu,memory,hostname,git"
 
-# Choose a theme
-set -g @powerkit_theme "tokyo-night"
-set -g @powerkit_theme_variant "night"
+# Choose a theme (catppuccin/mocha is the default)
+set -g @powerkit_theme "catppuccin"
+set -g @powerkit_theme_variant "mocha"
 ```
 
 Reload tmux: `tmux source ~/.tmux.conf`
+
+> **Example Configuration:** See the [author's tmux.conf](https://github.com/fabioluciano/dot/blob/main/private_dot_config/tmux/tmux.conf) for an advanced real-world configuration.
 
 ## Available Plugins
 

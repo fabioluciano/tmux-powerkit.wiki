@@ -14,6 +14,8 @@ wiki/assets/powerkit-options.conf
 
 This file is organized into sections and fully documented with descriptions, valid values, and examples. Use it as a reference or copy the options you need to your `~/.tmux.conf`.
 
+**Real-world example:** See the [author's tmux.conf](https://github.com/fabioluciano/dot/blob/main/private_dot_config/tmux/tmux.conf) for an advanced configuration used in daily development.
+
 ## Table of Contents
 
 - [Global Options](#global-options)
@@ -181,16 +183,16 @@ set -g @powerkit_plugin_group_colors "window-active-base-darker,#2d4a3e,warning-
 ## Theme Configuration
 
 ```bash
-set -g @powerkit_theme "tokyo-night"
-set -g @powerkit_theme_variant "night"
+set -g @powerkit_theme "catppuccin"
+set -g @powerkit_theme_variant "mocha"
 set -g @powerkit_transparent "false"
 set -g @powerkit_custom_theme_path ""
 ```
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `@powerkit_theme` | string | `"tokyo-night"` | Theme name |
-| `@powerkit_theme_variant` | string | `"night"` | Theme variant (depends on theme) |
+| `@powerkit_theme` | string | `"catppuccin"` | Theme name |
+| `@powerkit_theme_variant` | string | `"mocha"` | Theme variant (depends on theme) |
 | `@powerkit_transparent` | bool | `"false"` | Use transparent backgrounds |
 | `@powerkit_custom_theme_path` | path | `""` | Path to custom theme file |
 

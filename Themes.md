@@ -5,8 +5,8 @@ PowerKit includes **32 themes** with **56 variants**.
 ## Theme Configuration
 
 ```bash
-set -g @powerkit_theme "tokyo-night"
-set -g @powerkit_theme_variant "night"
+set -g @powerkit_theme "catppuccin"
+set -g @powerkit_theme_variant "mocha"
 ```
 
 ---
