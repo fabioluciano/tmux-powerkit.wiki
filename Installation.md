@@ -3,8 +3,23 @@
 ## Requirements
 
 - **tmux** 3.0+ (recommended: 3.2+)
-- **Bash** 4.0+ (macOS users: `brew install bash`)
+- **Bash** 5.0+ (5.1+ recommended for optimal performance)
 - **Nerd Font** for icons (recommended: [JetBrainsMono Nerd Font](https://www.nerdfonts.com/))
+
+### Bash Version Features
+
+PowerKit uses modern Bash features for optimal performance:
+
+| Version | Features | Impact |
+|---------|----------|--------|
+| **5.0+** (required) | `$EPOCHSECONDS`, `$EPOCHREALTIME`, `${var,,}`, `${var^^}` | Eliminates external `date` and `tr` calls |
+| **5.1+** (recommended) | `assoc_expand_once` | Optimizes associative array operations |
+
+**Check your Bash version:**
+
+```bash
+bash --version
+```
 
 ## TPM Installation (Recommended)
 
@@ -84,15 +99,23 @@ Configure your terminal to use the Nerd Font:
 - **Alacritty**: `font.normal.family` in config
 - **Kitty**: `font_family` in config
 
-## Bash 4+ on macOS
+## Bash 5+ on macOS
 
-macOS ships with Bash 3. Install Bash 4+:
+macOS ships with Bash 3.x (due to licensing). Install Bash 5+:
 
 ```bash
 brew install bash
 ```
 
-PowerKit will automatically detect and use the newer version.
+Verify installation:
+
+```bash
+/opt/homebrew/bin/bash --version  # Apple Silicon
+# or
+/usr/local/bin/bash --version     # Intel Mac
+```
+
+PowerKit will automatically detect and use the Homebrew version if available.
 
 ## Next Steps
 
