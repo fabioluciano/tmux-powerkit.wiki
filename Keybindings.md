@@ -19,11 +19,14 @@ Plugins may register additional keybindings:
 
 | Plugin | Key | Action |
 |--------|-----|--------|
+| audiodevices | `M-i` | Input device selector |
+| audiodevices | `M-o` | Output device selector |
 | bitwarden | `C-b` | Password selector |
 | bitwarden | `C-t` | TOTP selector |
 | pomodoro | `C-p` | Timer control |
 | terraform | `C-w` | Workspace selector |
-| audiodevices | `C-a` | Audio device selector |
+
+> **Note:** Keybindings using `M-` (Meta/Alt) require terminal configuration on macOS. See [macOS Alt Key Setup](#macos-alt-key-setup).
 
 ## Configuring Keys
 
@@ -79,6 +82,69 @@ Press `prefix + C-y` to open the keybindings viewer, which shows:
 | `S-x` | Shift + x |
 | `F1` | Function key 1 |
 | `Up` | Arrow up |
+
+## macOS Alt Key Setup
+
+On macOS, the Option key doesn't work as Meta/Alt by default in most terminal emulators. You need to configure your terminal to use Option as Alt/Meta for `M-` keybindings to work.
+
+### Terminal Configuration
+
+#### Ghostty
+
+Add to your Ghostty config (`~/.config/ghostty/config`):
+
+```
+macos-option-as-alt = true
+```
+
+#### iTerm2
+
+1. Go to **Preferences → Profiles → Keys**
+2. Set **Left Option Key** to **Esc+**
+3. Set **Right Option Key** to **Esc+** (optional)
+
+#### Alacritty
+
+Add to your Alacritty config (`~/.config/alacritty/alacritty.toml`):
+
+```toml
+[window]
+option_as_alt = "Both"  # or "OnlyLeft" / "OnlyRight"
+```
+
+#### Kitty
+
+Add to your Kitty config (`~/.config/kitty/kitty.conf`):
+
+```
+macos_option_as_alt yes
+```
+
+#### WezTerm
+
+Add to your WezTerm config (`~/.wezterm.lua`):
+
+```lua
+return {
+  send_composed_key_when_left_alt_is_pressed = false,
+  send_composed_key_when_right_alt_is_pressed = false,
+}
+```
+
+#### Terminal.app (macOS built-in)
+
+1. Go to **Terminal → Settings → Profiles → Keyboard**
+2. Check **Use Option as Meta key**
+
+### Alternative: Use Different Keys
+
+If you prefer not to change terminal settings, configure PowerKit to use `C-` (Ctrl) keybindings instead:
+
+```bash
+# Use Ctrl instead of Meta for audiodevices
+set -g @powerkit_plugin_audiodevices_keybinding_input "C-M-i"
+set -g @powerkit_plugin_audiodevices_keybinding_output "C-M-o"
+```
 
 ## Disabling Keybindings
 

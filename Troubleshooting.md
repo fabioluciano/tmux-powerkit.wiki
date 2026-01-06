@@ -4,13 +4,86 @@ Common issues and solutions for PowerKit.
 
 ## Table of Contents
 
+- [Bash Version Issues](#bash-version-issues)
 - [Installation Issues](#installation-issues)
 - [Display Issues](#display-issues)
 - [Performance Issues](#performance-issues)
+- [Keybinding Issues](#keybinding-issues)
 - [Plugin Issues](#plugin-issues)
 - [Theme Issues](#theme-issues)
 - [Cache Issues](#cache-issues)
 - [Debugging](#debugging)
+
+---
+
+## Bash Version Issues
+
+PowerKit requires **Bash 5.0+** (5.1+ recommended for optimal performance).
+
+### Wrong Bash Version
+
+**Symptoms:**
+- Errors about `$EPOCHSECONDS` not being recognized
+- Errors about `${var,,}` bad substitution
+- Status bar not loading or showing errors
+
+**Solutions:**
+
+1. **Check your Bash version:**
+   ```bash
+   bash --version
+   # Should be 5.0 or higher
+   ```
+
+2. **macOS: Install Bash 5+ via Homebrew:**
+   ```bash
+   brew install bash
+
+   # Verify Homebrew Bash
+   /opt/homebrew/bin/bash --version  # Apple Silicon
+   /usr/local/bin/bash --version     # Intel Mac
+   ```
+
+3. **Linux: Update Bash:**
+   ```bash
+   # Ubuntu/Debian
+   sudo apt update && sudo apt install bash
+
+   # Fedora
+   sudo dnf install bash
+
+   # Arch
+   sudo pacman -S bash
+   ```
+
+4. **Verify tmux uses correct Bash:**
+   PowerKit automatically detects Homebrew Bash on macOS. If issues persist:
+   ```bash
+   # Check which bash tmux is using
+   tmux display -p '#{default-shell}'
+
+   # Or check in a tmux pane
+   echo $BASH_VERSION
+   ```
+
+### Bash 5.1 Features Not Working
+
+**Symptoms:**
+- No performance improvement with Bash 5.1+
+- `assoc_expand_once` warnings
+
+**Solutions:**
+
+1. **Verify Bash 5.1+:**
+   ```bash
+   bash -c 'echo ${BASH_VERSINFO[0]}.${BASH_VERSINFO[1]}'
+   # Should show 5.1 or higher
+   ```
+
+2. **Check if assoc_expand_once is available:**
+   ```bash
+   bash -c 'shopt -s assoc_expand_once && echo "OK"'
+   ```
 
 ---
 
@@ -232,6 +305,64 @@ Common issues and solutions for PowerKit.
 3. **Clear cache:**
    - Press `prefix + Alt+x` (default keybinding)
    - Or manually: `rm -rf ~/.cache/tmux-powerkit/`
+
+---
+
+## Keybinding Issues
+
+### Meta/Alt Keys Not Working on macOS
+
+**Symptoms:**
+- Keybindings using `M-` (Meta/Alt) don't work
+- Pressing Option + key types special characters instead
+
+**Cause:**
+
+On macOS, the Option key sends special Unicode characters by default instead of acting as Meta/Alt. Terminal emulators need explicit configuration to use Option as Meta.
+
+**Solutions:**
+
+Configure your terminal emulator:
+
+| Terminal | Configuration |
+|----------|--------------|
+| **Ghostty** | `macos-option-as-alt = true` in config |
+| **iTerm2** | Preferences → Profiles → Keys → Left/Right Option Key → Esc+ |
+| **Alacritty** | `option_as_alt = "Both"` in `[window]` section |
+| **Kitty** | `macos_option_as_alt yes` in config |
+| **WezTerm** | `send_composed_key_when_left_alt_is_pressed = false` in Lua config |
+| **Terminal.app** | Settings → Profiles → Keyboard → Use Option as Meta key |
+
+See [Keybindings - macOS Alt Key Setup](Keybindings#macos-alt-key-setup) for detailed configuration examples.
+
+**Alternative:** Use Ctrl-based keybindings instead:
+
+```bash
+set -g @powerkit_plugin_audiodevices_keybinding_input "C-S-i"
+```
+
+### Keybinding Conflicts
+
+**Symptoms:**
+- PowerKit keybinding doesn't work
+- Conflict notification at startup
+
+**Solutions:**
+
+1. **View conflicts:**
+   - Press `prefix + C-y` to open keybindings viewer
+   - Check the conflicts section
+
+2. **Change conflicting keybinding:**
+   ```bash
+   set -g @powerkit_plugin_<plugin>_keybinding_<action> "new-key"
+   ```
+
+3. **Change conflict action:**
+   ```bash
+   # Skip PowerKit binding if conflict exists
+   set -g @powerkit_keybinding_conflict_action "skip"
+   ```
 
 ---
 
