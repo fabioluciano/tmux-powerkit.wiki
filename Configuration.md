@@ -287,7 +287,7 @@ Any element in the middle position will be automatically centered in the status 
 
 ```bash
 set -g @powerkit_separator_style "normal"
-set -g @powerkit_edge_separator_style "rounded"
+set -g @powerkit_edge_separator_style "rounded:all"
 set -g @powerkit_initial_separator_style ""
 set -g @powerkit_elements_spacing "false"
 ```
@@ -295,7 +295,7 @@ set -g @powerkit_elements_spacing "false"
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `@powerkit_separator_style` | enum | `"normal"` | Main separator style |
-| `@powerkit_edge_separator_style` | enum | `"rounded"` | Edge/final separator style |
+| `@powerkit_edge_separator_style` | string | `"rounded:all"` | Edge separator style (with optional `:all` suffix) |
 | `@powerkit_initial_separator_style` | enum | `""` | Initial separator style (empty = use edge style) |
 | `@powerkit_elements_spacing` | enum | `"false"` | Add gaps between elements |
 
@@ -312,6 +312,45 @@ set -g @powerkit_elements_spacing "false"
 | `pixel` | `` | `` | Pixelated blocks |
 | `honeycomb` | `` | `` | Hexagonal pattern |
 | `none` | (none) | (none) | No separators |
+
+### Edge Separator Style
+
+The `@powerkit_edge_separator_style` option controls the separator style for external edges (start/end of status bar sections). It supports an optional `:all` suffix.
+
+**Format:** `style` or `style:all`
+
+| Value | Standard Edges | All External Edges |
+|-------|----------------|-------------------|
+| `"same"` | ❌ | ❌ |
+| `"rounded"` | ✅ | ❌ |
+| `"rounded:all"` | ✅ | ✅ |
+| `"flame:all"` | ✅ | ✅ |
+
+**Standard edge points:**
+- Session entry/exit
+- First/last window boundaries
+
+**All external edges** (with `:all` suffix):
+- All of the above, plus
+- Session start (leftmost edge)
+- Windows start/end (where they meet other elements)
+- Plugins start/end (where they meet other elements)
+
+**Examples:**
+
+```bash
+# Use rounded separators at standard edge points only
+set -g @powerkit_edge_separator_style "rounded"
+
+# Use rounded separators at ALL external edges
+set -g @powerkit_edge_separator_style "rounded:all"
+
+# Use flame separators at ALL external edges
+set -g @powerkit_edge_separator_style "flame:all"
+
+# Use the same style as @powerkit_separator_style
+set -g @powerkit_edge_separator_style "same"
+```
 
 ### Elements Spacing
 
