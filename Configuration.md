@@ -292,6 +292,7 @@ set -g @powerkit_separator_style "normal"
 set -g @powerkit_edge_separator_style "rounded:all"
 set -g @powerkit_initial_separator_style ""
 set -g @powerkit_elements_spacing "false"
+set -g @powerkit_icon_padding "1"
 ```
 
 | Option | Type | Default | Description |
@@ -300,6 +301,7 @@ set -g @powerkit_elements_spacing "false"
 | `@powerkit_edge_separator_style` | string | `"rounded:all"` | Edge separator style (with optional `:all` suffix) |
 | `@powerkit_initial_separator_style` | enum | `""` | Initial separator style (empty = use edge style) |
 | `@powerkit_elements_spacing` | enum | `"false"` | Add gaps between elements |
+| `@powerkit_icon_padding` | number | `"1"` | Padding around plugin icons (1-3) |
 
 ### Separator Styles
 
@@ -363,6 +365,31 @@ set -g @powerkit_edge_separator_style "same"
 | `"both"` | Same as `true` |
 | `"windows"` | Spacing only between windows |
 | `"plugins"` | Spacing only between plugins |
+
+### Icon Padding
+
+```bash
+set -g @powerkit_icon_padding "1"
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `@powerkit_icon_padding` | number | `"1"` | Padding around plugin icons (1-3) |
+
+Controls spacing around plugin icons to normalize visual appearance for icons with different widths. PowerKit uses dynamic padding based on icon width detection:
+
+- **1-wide icons** (ASCII, Powerline separators): get more padding
+- **2-wide icons** (Nerd Font icons, emoji): get less padding
+
+This ensures icons appear consistently spaced regardless of their actual character width.
+
+| Value | Description |
+|-------|-------------|
+| `1` | Minimal padding (1 space each side) - compact look |
+| `2` | Standard padding (2 spaces each side) - balanced spacing |
+| `3` | Wide padding (3 spaces each side) - generous spacing |
+
+**Tip:** If icons appear inconsistently spaced in your terminal, try increasing this value.
 
 ---
 
