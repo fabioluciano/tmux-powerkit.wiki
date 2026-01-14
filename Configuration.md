@@ -593,6 +593,49 @@ set -g @powerkit_session_copy_mode_color "session-copy-bg"
 | `@powerkit_session_normal_color` | color | `"session-bg"` | Normal state background |
 | `@powerkit_session_prefix_color` | color | `"session-prefix-bg"` | Prefix mode background |
 | `@powerkit_session_copy_mode_color` | color | `"session-copy-bg"` | Copy mode background |
+| `@powerkit_session_show_mode` | bool | `"false"` | Display session mode indicator |
+
+## Session Mode Display
+
+When `@powerkit_session_show_mode` is enabled, PowerKit displays the current session mode in the session segment:
+
+```bash
+set -g @powerkit_session_show_mode "true"
+```
+
+### Mode Indicators
+
+When active, the session segment shows one of these mode indicators:
+
+| Mode | Display | Description |
+|------|---------|-------------|
+| Prefix | `(prefix)` | Prefix key has been pressed |
+| Copy | `(copy)` | Copy mode is active |
+| Search | `(search)` | Search is active in copy mode |
+| Command | `(command)` | Command prompt is active |
+| Normal | (no indicator) | Normal mode |
+
+### Mode Priority
+
+Modes are checked in this order (highest to lowest priority):
+
+1. **Prefix mode** - Highest priority (prefix key pressed)
+2. **Search mode** - Active search in copy mode
+3. **Copy mode** - Copy/selection mode
+4. **Command mode** - Command prompt
+5. **Normal** - No special mode (no indicator shown)
+
+### Examples
+
+```bash
+# Enable mode display
+set -g @powerkit_session_show_mode "true"
+
+# Session segment will show:
+# [  main (copy) ]   <- in copy mode
+# [  main (prefix) ] <- after pressing prefix key
+# [  main ]          <- normal mode (no indicator)
+```
 
 See [Session Contract](ContractSession) for more details.
 
@@ -643,6 +686,8 @@ set -g @powerkit_window_index_style "text"
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `@powerkit_window_index_style` | enum | `"text"` | Window index display style |
+| `@powerkit_active_window_show_index` | bool | `"true"` | Show index for active window |
+| `@powerkit_inactive_window_show_index` | bool | `"true"` | Show index for inactive windows |
 
 ### Available Styles
 
@@ -658,6 +703,44 @@ set -g @powerkit_window_index_style "text"
 | `circle_outline` | Numbers in outlined circles | 󰲟, 󰲡, 󰲣, 󰲥 |
 
 > **Note:** Multi-digit indices (10+) are built by combining single digit icons.
+
+## Window Index Visibility
+
+You can hide the window index for active and/or inactive windows:
+
+```bash
+# Hide index for inactive windows only
+set -g @powerkit_inactive_window_show_index "false"
+
+# Hide index for all windows
+set -g @powerkit_active_window_show_index "false"
+set -g @powerkit_inactive_window_show_index "false"
+```
+
+### Index Display Options
+
+| Active | Inactive | Result |
+|--------|----------|--------|
+| `true` | `true` | Index shown on all windows (default) |
+| `true` | `false` | Index shown only on active window |
+| `false` | `true` | Index shown only on inactive windows |
+| `false` | `false` | No index shown anywhere |
+
+### Examples
+
+```bash
+# Show index only on active window (clean look for inactive)
+set -g @powerkit_active_window_show_index "true"
+set -g @powerkit_inactive_window_show_index "false"
+
+# Minimal display: hide all indices
+set -g @powerkit_active_window_show_index "false"
+set -g @powerkit_inactive_window_show_index "false"
+```
+
+### Visual Effect
+
+When index is hidden, the separator colors automatically adjust to use the content background color instead of the index background color, creating a seamless appearance.
 
 See [Window Contract](ContractWindow) for more details.
 
