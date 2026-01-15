@@ -73,6 +73,55 @@ Reload tmux:
 tmux source ~/.tmux.conf
 ```
 
+### Nix/NixOS
+
+Add to `flake.nix`:
+
+```nix
+{
+  inputs.tmux-powerkit.url = "github:fabioluciano/tmux-powerkit";
+}
+```
+
+Add to `configuration.nix` or `home.nix`:
+
+```nix
+programs.tmux = {
+  enable = true;
+  plugins = [{
+    plugin = inputs.tmux-powerkit.packages.${pkgs.system}.default;
+    extraConfig = ''
+      set -g @powerkit_plugins "datetime,battery,cpu,memory,git"
+      set -g @powerkit_theme "catppuccin"
+      set -g @powerkit_theme_variant "mocha"
+    '';
+  }];
+};
+```
+
+For non-flake install, add to your `configuration.nix` or `home.nix`:
+
+```nix
+let
+  tmux-powerkit = pkgs.callPackage (pkgs.fetchFromGitHub {
+    owner = "fabioluciano";
+    repo = "tmux-powerkit";
+    rev = "main";  # or pin to a specific commit
+    sha256 = "";   # nix will provide correct hash on first build
+  } + "/default.nix") {};
+in {
+  programs.tmux = {
+    enable = true;
+    plugins = [ tmux-powerkit ];
+    extraConfig = ''
+      set -g @powerkit_plugins "datetime,battery,cpu,memory,git"
+      set -g @powerkit_theme "catppuccin"
+      set -g @powerkit_theme_variant "mocha"
+    '';
+  };
+}
+```
+
 ## Verify Installation
 
 After installation, you should see the PowerKit status bar. Press `prefix + C-e` to open the options viewer and verify the configuration.
