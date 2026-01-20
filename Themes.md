@@ -1,12 +1,35 @@
 # Available Themes
 
-PowerKit includes **32 themes** with **56 variants**.
+PowerKit includes **40 themes** with **68 variants**.
 
 ## Theme Configuration
 
 ```bash
 set -g @powerkit_theme "catppuccin"
 set -g @powerkit_theme_variant "mocha"
+```
+
+---
+
+## Abyss
+
+Deep dark theme with warm accents.
+
+**Source**: Oasis Abyss by uhs-robert
+
+| Variant | Preview |
+|---------|---------|
+| dark | ![Abyss Dark](assets/images/themes/abyss-dark.png) |
+| light | ![Abyss Light](assets/images/themes/abyss-light.png) |
+
+| Variant | Background | Accent | Style |
+|---------|------------|--------|-------|
+| dark | `#080808` | `#e26e6e` | Dark |
+| light | `#f3efeb` | `#9c2525` | Light |
+
+```bash
+set -g @powerkit_theme "abyss"
+set -g @powerkit_theme_variant "dark"
 ```
 
 ---
@@ -118,6 +141,23 @@ set -g @powerkit_theme_variant "dark"
 
 ---
 
+## Ethereal
+
+Soft pastel color palette with dreamy aesthetic.
+
+![Ethereal](assets/images/themes/ethereal.png)
+
+| Variant | Background | Accent |
+|---------|------------|--------|
+| default | `#0b1230` | `#a3bfd1` |
+
+```bash
+set -g @powerkit_theme "ethereal"
+set -g @powerkit_theme_variant "default"
+```
+
+---
+
 ## Everforest
 
 Comfortable green-based theme.
@@ -186,6 +226,23 @@ Retro groove color scheme.
 ```bash
 set -g @powerkit_theme "gruvbox"
 set -g @powerkit_theme_variant "dark"
+```
+
+---
+
+## Hackerman
+
+Matrix-style neon green terminal theme.
+
+![Hackerman](assets/images/themes/hackerman.png)
+
+| Variant | Background | Accent |
+|---------|------------|--------|
+| default | `#05060d` | `#4fe88f` |
+
+```bash
+set -g @powerkit_theme "hackerman"
+set -g @powerkit_theme_variant "default"
 ```
 
 ---
@@ -259,6 +316,29 @@ set -g @powerkit_theme_variant "dark"
 
 ---
 
+## Lagoon
+
+Deep ocean theme with blue accents.
+
+**Source**: Oasis Lagoon by uhs-robert
+
+| Variant | Preview |
+|---------|---------|
+| dark | ![Lagoon Dark](assets/images/themes/lagoon-dark.png) |
+| light | ![Lagoon Light](assets/images/themes/lagoon-light.png) |
+
+| Variant | Background | Accent | Style |
+|---------|------------|--------|-------|
+| dark | `#1a283f` | `#1ca0fd` | Dark |
+| light | `#f0f2f5` | `#0970b8` | Light |
+
+```bash
+set -g @powerkit_theme "lagoon"
+set -g @powerkit_theme_variant "dark"
+```
+
+---
+
 ## Material
 
 Material Design inspired theme with multiple variants.
@@ -274,6 +354,23 @@ Material Design inspired theme with multiple variants.
 
 ```bash
 set -g @powerkit_theme "material"
+set -g @powerkit_theme_variant "default"
+```
+
+---
+
+## Matte Black
+
+Minimalist monochrome with grayscale and warm red accents.
+
+![Matte Black](assets/images/themes/matte-black.png)
+
+| Variant | Background | Accent |
+|---------|------------|--------|
+| default | `#181818` | `#d35f5f` |
+
+```bash
+set -g @powerkit_theme "matte-black"
 set -g @powerkit_theme_variant "default"
 ```
 
@@ -401,6 +498,23 @@ set -g @powerkit_theme_variant "dark"
 
 ---
 
+## Osaka Jade
+
+Deep green theme inspired by Japanese aesthetics.
+
+![Osaka Jade](assets/images/themes/osaka-jade.png)
+
+| Variant | Background | Accent |
+|---------|------------|--------|
+| default | `#1a2521` | `#509475` |
+
+```bash
+set -g @powerkit_theme "osaka-jade"
+set -g @powerkit_theme_variant "default"
+```
+
+---
+
 ## Pastel
 
 Soft pastel color palette.
@@ -434,7 +548,24 @@ set -g @powerkit_theme_variant "default"
 
 ---
 
-## Rosé Pine
+## Ristretto
+
+Warm and cozy palette with soft pastel tones over dark brown background.
+
+![Ristretto](assets/images/themes/ristretto.png)
+
+| Variant | Background | Accent |
+|---------|------------|--------|
+| default | `#3a383b` | `#f38d70` |
+
+```bash
+set -g @powerkit_theme "ristretto"
+set -g @powerkit_theme_variant "default"
+```
+
+---
+
+## Rose Pine
 
 All natural pine, faux fur and a bit of soho vibes.
 
@@ -517,6 +648,29 @@ A hyperminimal UI theme with flat design.
 
 ```bash
 set -g @powerkit_theme "spacegray"
+set -g @powerkit_theme_variant "dark"
+```
+
+---
+
+## Starlight
+
+Celestial theme with blue accents.
+
+**Source**: Oasis Starlight by uhs-robert
+
+| Variant | Preview |
+|---------|---------|
+| dark | ![Starlight Dark](assets/images/themes/starlight-dark.png) |
+| light | ![Starlight Light](assets/images/themes/starlight-light.png) |
+
+| Variant | Background | Accent | Style |
+|---------|------------|--------|-------|
+| dark | `#080808` | `#3aacfd` | Dark |
+| light | `#f3efeb` | `#0a70b8` | Light |
+
+```bash
+set -g @powerkit_theme "starlight"
 set -g @powerkit_theme_variant "dark"
 ```
 
