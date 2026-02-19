@@ -32,11 +32,11 @@ Reload tmux: `tmux source ~/.tmux.conf`
 
 ## Available Plugins
 
-PowerKit provides 42 plugins organized by category:
+PowerKit provides 43 plugins organized by category:
 
 ### System Monitoring
 ```bash
-set -g @powerkit_plugins "battery,cpu,memory,disk,loadavg,uptime,temperature"
+set -g @powerkit_plugins "battery,cpu,memory,swap,disk,loadavg,uptime,temperature"
 ```
 
 ### Network Information

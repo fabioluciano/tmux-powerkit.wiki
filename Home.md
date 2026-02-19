@@ -1,6 +1,6 @@
 # PowerKit
 
-Welcome to the PowerKit documentation. PowerKit is a comprehensive tmux status bar framework that provides 42 native plugins, external plugin support, 32 themes, and a contract-based architecture for extensibility.
+Welcome to the PowerKit documentation. PowerKit is a comprehensive tmux status bar framework that provides 43 native plugins, external plugin support, 32 themes, and a contract-based architecture for extensibility.
 
 ## What is PowerKit?
 
@@ -43,7 +43,7 @@ PowerKit transforms your tmux status bar into an informative dashboard with real
 - [Keybindings](Keybindings) - Keybinding system and conflict resolution
 
 ### Reference
-- [Plugins](Plugins) - All 42 native plugins + external plugins
+- [Plugins](Plugins) - All 43 native plugins + external plugins
 - [Available Themes](Themes) - All 32 themes with 56 variants
 - [Global Helpers](Helpers) - System-wide helpers
 - [macOS Native Binaries](MacOSBinaries) - Native binaries for efficient metrics
@@ -57,7 +57,7 @@ See the [Plugins](Plugins) page for complete documentation including external pl
 
 | Category | Plugins |
 |----------|---------|
-| System | [battery](PluginBattery), [cpu](PluginCpu), [memory](PluginMemory), [disk](PluginDisk), [loadavg](PluginLoadavg), [uptime](PluginUptime), [temperature](PluginTemperature), [fan](PluginFan), [gpu](PluginGpu), [iops](PluginIops), [hostname](PluginHostname), [volume](PluginVolume) |
+| System | [battery](PluginBattery), [cpu](PluginCpu), [memory](PluginMemory), [swap](PluginSwap), [disk](PluginDisk), [loadavg](PluginLoadavg), [uptime](PluginUptime), [temperature](PluginTemperature), [fan](PluginFan), [gpu](PluginGpu), [iops](PluginIops), [hostname](PluginHostname), [volume](PluginVolume) |
 | Network | [netspeed](PluginNetspeed), [wifi](PluginWifi), [vpn](PluginVpn), [ping](PluginPing), [external_ip](PluginExternalip), [ssh](PluginSsh), [weather](PluginWeather) |
 | Media | [brightness](PluginBrightness), [nowplaying](PluginNowplaying), [audiodevices](PluginAudiodevices), [camera](PluginCamera), [microphone](PluginMicrophone), [bluetooth](PluginBluetooth) |
 | Development | [git](PluginGit), [github](PluginGithub), [gitlab](PluginGitlab), [bitbucket](PluginBitbucket), [jira](PluginJira), [kubernetes](PluginKubernetes), [terraform](PluginTerraform), [cloud](PluginCloud), [cloudstatus](PluginCloudstatus), [packages](PluginPackages) |

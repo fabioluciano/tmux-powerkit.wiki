@@ -1,6 +1,6 @@
 # Plugins
 
-PowerKit includes **42 native plugins** plus support for **external plugins** that allow you to add custom content from shell commands.
+PowerKit includes **43 native plugins** plus support for **external plugins** that allow you to add custom content from shell commands.
 
 ## Quick Start
 
@@ -13,7 +13,7 @@ set -g @powerkit_plugins "datetime,battery,cpu,memory,hostname,git"
 
 ## Native Plugins
 
-### System Monitoring (12 plugins)
+### System Monitoring (13 plugins)
 
 Plugins for monitoring system resources and hardware status.
 
@@ -22,6 +22,7 @@ Plugins for monitoring system resources and hardware status.
 | [battery](PluginBattery) | Battery level with charge state | All | pmset/upower |
 | [cpu](PluginCpu) | CPU usage with thresholds | All | sysctl/top |
 | [memory](PluginMemory) | Memory usage with thresholds | All | vm_stat/free |
+| [swap](PluginSwap) | Swap memory usage with thresholds | All | sysctl/vm_stat/proc |
 | [disk](PluginDisk) | Disk usage with thresholds | All | df |
 | [loadavg](PluginLoadavg) | System load average | All | uptime |
 | [uptime](PluginUptime) | System uptime | All | uptime |
@@ -129,6 +130,7 @@ These plugins use different tools on each platform:
 | `bluetooth` | blueutil | bluetoothctl |
 | `wifi` | airport | nmcli/iwconfig |
 | `battery` | pmset | upower/sysfs |
+| `swap` | sysctl/vm_stat | /proc/meminfo |
 
 ### Fully Cross-Platform
 
