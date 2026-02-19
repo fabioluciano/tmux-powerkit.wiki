@@ -41,7 +41,7 @@ set -g @powerkit_plugin_swap_warning_threshold "60"
 set -g @powerkit_plugin_swap_critical_threshold "80"
 
 # Icon
-set -g @powerkit_plugin_swap_icon ""
+set -g @powerkit_plugin_swap_icon "󰓡"
 
 # Cache duration (seconds)
 set -g @powerkit_plugin_swap_cache_ttl "30"
@@ -55,7 +55,7 @@ set -g @powerkit_plugin_swap_include_compressed "false"
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `@powerkit_plugin_swap_format` | string | `usage` | Display format: `percent`, `usage`, or `free` |
-| `@powerkit_plugin_swap_icon` | icon | `` | Swap/exchange icon |
+| `@powerkit_plugin_swap_icon` | icon | `󰓡` | Swap/exchange icon |
 | `@powerkit_plugin_swap_warning_threshold` | number | `60` | Warning threshold percentage |
 | `@powerkit_plugin_swap_critical_threshold` | number | `80` | Critical threshold percentage |
 | `@powerkit_plugin_swap_cache_ttl` | number | `30` | Cache duration in seconds |
