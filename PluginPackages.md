@@ -37,8 +37,9 @@ set -g @powerkit_plugins "packages"
 # Backend selection (auto, brew, yay, apt, dnf, yum, pacman)
 set -g @powerkit_plugin_packages_backend "auto"
 
-# Brew-specific options
-set -g @powerkit_plugin_packages_brew_options "--greedy"
+# Brew-specific options (empty by default)
+# Use "--greedy" to include all casks (may show false positives for auto-updating apps)
+set -g @powerkit_plugin_packages_brew_options ""
 
 # Display options
 set -g @powerkit_plugin_packages_show_count "true"
@@ -59,7 +60,7 @@ set -g @powerkit_plugin_packages_cache_ttl "3600"
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `@powerkit_plugin_packages_backend` | enum | `auto` | Package manager: `auto`, `brew`, `yay`, `apt`, `dnf`, `yum`, `pacman` |
-| `@powerkit_plugin_packages_brew_options` | string | `--greedy` | Additional options for `brew outdated` command |
+| `@powerkit_plugin_packages_brew_options` | string | `""` | Additional options for `brew outdated` command (e.g., `--greedy` for all casks) |
 | `@powerkit_plugin_packages_show_count` | bool | `true` | Show update count |
 | `@powerkit_plugin_packages_icon` | icon | `` | Package icon |
 | `@powerkit_plugin_packages_warning_threshold` | number | `10` | Warning threshold for update count |
@@ -138,6 +139,28 @@ The plugin automatically detects and uses the appropriate package manager:
 | APT | Debian/Ubuntu | `apt list --upgradable` |
 | YUM | RHEL/CentOS 7 | `yum check-update -q` |
 | Pacman | Arch/Manjaro | `pacman -Qu` |
+
+### Homebrew `--greedy` Flag
+
+By default, the plugin runs `brew outdated` **without** the `--greedy` flag. This checks only:
+- Formula packages (command-line tools)
+- Casks with version strings tracked by Homebrew
+
+**What `--greedy` does:**
+- Includes **all** casks, even those with `version :latest` or auto-updating apps
+- May show false positives for apps that update independently (Chrome, VSCode, etc)
+- These apps don't sync their installed version back to Homebrew
+
+**When to use `--greedy`:**
+```bash
+# If you want to check ALL casks (including auto-updating apps)
+set -g @powerkit_plugin_packages_brew_options "--greedy"
+```
+
+**Recommended approach:**
+- Use default (no `--greedy`) for accurate count
+- Manually run `brew outdated --greedy` periodically to check casks
+- Update casks with: `brew upgrade --cask --greedy`
 
 ## Display Format
 
