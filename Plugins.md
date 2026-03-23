@@ -1,6 +1,6 @@
 # Plugins
 
-PowerKit includes **43 native plugins** plus support for **external plugins** that allow you to add custom content from shell commands.
+PowerKit includes **45 native plugins** plus support for **external plugins** that allow you to add custom content from shell commands.
 
 ## Quick Start
 
@@ -47,7 +47,7 @@ Plugins for network monitoring and connectivity status.
 | [ssh](PluginSsh) | SSH session indicator | All | - |
 | [weather](PluginWeather) | Weather from wttr.in | All | wttr.in API |
 
-### Media & Audio (7 plugins)
+### Media & Audio (6 plugins)
 
 Plugins for media playback and audio control.
 
@@ -60,7 +60,7 @@ Plugins for media playback and audio control.
 | [bluetooth](PluginBluetooth) | Bluetooth status and devices | All | blueutil/bluetoothctl |
 | [brightness](PluginBrightness) | Screen brightness | Linux | sysfs/brightnessctl |
 
-### Development (10 plugins)
+### Development (12 plugins)
 
 Plugins for development tools and services.
 
@@ -76,6 +76,8 @@ Plugins for development tools and services.
 | [cloud](PluginCloud) | Cloud provider profile | All | AWS/Azure/GCP |
 | [cloudstatus](PluginCloudstatus) | Service status monitoring | All | status APIs |
 | [packages](PluginPackages) | Pending package updates | All | brew/apt/yum/pacman |
+| [chezmoi](PluginChezmoi) | Pending dotfile changes | All | chezmoi |
+| [yadm](PluginYadm) | yadm dotfile status | All | yadm |
 
 ### Productivity (5 plugins)
 
