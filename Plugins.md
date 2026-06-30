@@ -1,6 +1,6 @@
 # Plugins
 
-PowerKit includes **45 native plugins** plus support for **external plugins** that allow you to add custom content from shell commands.
+PowerKit includes **48 native plugins** plus support for **external plugins** that allow you to add custom content from shell commands.
 
 ## Quick Start
 
@@ -13,7 +13,7 @@ set -g @powerkit_plugins "datetime,battery,cpu,memory,hostname,git"
 
 ## Native Plugins
 
-### System Monitoring (13 plugins)
+### System Monitoring (15 plugins)
 
 Plugins for monitoring system resources and hardware status.
 
@@ -31,9 +31,11 @@ Plugins for monitoring system resources and hardware status.
 | [gpu](PluginGpu) | GPU usage and temperature | All | nvidia-smi/sysfs/powerkit-gpu |
 | [iops](PluginIops) | Disk I/O operations | All | iostat |
 | [hostname](PluginHostname) | System hostname | All | - |
+| [topproc](PluginTopproc) | Top CPU process | All | ps |
+| [sysstatus](PluginSysstatus) | Aggregated system health badge | All | top/free/df |
 | [volume](PluginVolume) | System volume level | macOS | osascript |
 
-### Network (7 plugins)
+### Network (8 plugins)
 
 Plugins for network monitoring and connectivity status.
 
@@ -46,6 +48,7 @@ Plugins for network monitoring and connectivity status.
 | [external_ip](PluginExternalip) | Public IP address | All | ipify API |
 | [ssh](PluginSsh) | SSH session indicator | All | - |
 | [weather](PluginWeather) | Weather from wttr.in | All | wttr.in API |
+| [connectivity](PluginConnectivity) | Internet connectivity status | All | curl |
 
 ### Media & Audio (6 plugins)
 

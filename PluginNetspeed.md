@@ -19,7 +19,7 @@ Display real-time network traffic with upload and download speeds.
 | **Platform** | macOS, Linux |
 | **Dependencies** | `ifstat` (preferred) or `netstat`/`sysfs` |
 | **Content Type** | dynamic |
-| **Presence** | always |
+| **Presence** | conditional |
 
 ## Installation
 
@@ -77,6 +77,8 @@ set -g @powerkit_plugin_netspeed_cache_ttl "2"
 | `@powerkit_plugin_netspeed_icon_upload` | icon | `󰕒` | Upload speed icon (shown before upload value) |
 | `@powerkit_plugin_netspeed_icon_download` | icon | `󰇚` | Download speed icon (shown before download value) |
 | `@powerkit_plugin_netspeed_cache_ttl` | number | `2` | Cache duration in seconds |
+| `@powerkit_plugin_netspeed_warning_threshold` | number | `0` | Warning threshold in bytes/s (0=disabled) |
+| `@powerkit_plugin_netspeed_critical_threshold` | number | `0` | Critical threshold in bytes/s (0=disabled) |
 | `@powerkit_plugin_netspeed_show_only_on_threshold` | bool | `false` | Only show when traffic detected |
 
 ## States
@@ -84,12 +86,15 @@ set -g @powerkit_plugin_netspeed_cache_ttl "2"
 | State | Condition | Visibility |
 |-------|-----------|------------|
 | `active` | Network interface available | Visible |
+| `inactive` | Network interface unavailable | Hidden |
 
 ## Health Levels
 
 | Level | Condition | Color |
 |-------|-----------|-------|
-| `ok` | Network active | Green |
+| `ok` | Below warning threshold (or thresholds disabled) | Green |
+| `warning` | Total bandwidth above warning_threshold | Yellow |
+| `error` | Total bandwidth above critical_threshold | Red |
 
 ## Context Values
 
@@ -138,6 +143,41 @@ The plugin tries multiple methods in order of preference:
 | `/sys/class/net` | 2 | Medium | Medium |
 | Fallback | 3 | Low | Slow |
 
+## Bandwidth Threshold Alerts
+
+The plugin supports bandwidth-based health alerts using threshold options. This is useful for detecting unusual network activity or potential issues.
+
+### How Thresholds Work
+
+- **warning_threshold**: When total bandwidth (upload + download) exceeds this value, health becomes `warning` (yellow)
+- **critical_threshold**: When total bandwidth exceeds this value, health becomes `error` (red)
+- **Default (0)**: Thresholds are disabled by default; plugin stays `ok` (green)
+
+### Example Configurations
+
+```bash
+# Alert when download > 10 MB/s (10485760 bytes/s)
+set -g @powerkit_plugin_netspeed_warning_threshold "10485760"
+
+# Critical alert when bandwidth > 50 MB/s
+set -g @powerkit_plugin_netspeed_critical_threshold "52428800"
+
+# Combined: warn at 5 MB/s, critical at 25 MB/s
+set -g @powerkit_plugin_netspeed_warning_threshold "5242880"
+set -g @powerkit_plugin_netspeed_critical_threshold "26214400"
+```
+
+### Byte Conversion Reference
+
+| Threshold | Bytes/s |
+|-----------|---------|
+| 1 MB/s | 1048576 |
+| 5 MB/s | 5242880 |
+| 10 MB/s | 10485760 |
+| 25 MB/s | 26214400 |
+| 50 MB/s | 52428800 |
+| 100 MB/s | 104857600 |
+
 ## Examples
 
 ### Minimal Configuration
@@ -182,6 +222,8 @@ Output: ` ↓125K | ↑45K`
 set -g @powerkit_plugins "netspeed"
 set -g @powerkit_plugin_netspeed_show_only_on_threshold "true"
 ```
+
+> **Note:** The plugin now uses **conditional presence** — it automatically hides when the network interface disappears (e.g., VPN disconnects, WiFi turned off). No additional configuration needed.
 
 ## Common Interface Names
 
