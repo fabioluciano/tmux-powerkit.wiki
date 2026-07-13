@@ -35,6 +35,8 @@ set -g @powerkit_plugin_docker_cache_ttl "10"
 | `@powerkit_plugin_docker_show_when_empty` | `false` | Show `0 running` instead of hiding |
 | `@powerkit_plugin_docker_cache_ttl` | `10` | Cache duration in seconds |
 
+The default icon is the Docker Nerd Font glyph (`󰡨`).
+
 ## States and Health
 
 | Condition | State | Health |
