@@ -54,6 +54,9 @@ set -g @powerkit_plugin_cloud_providers "all"
 # Show AWS region in display
 set -g @powerkit_plugin_cloud_show_region "true"
 
+# Show public AWS account ID after a successful STS check
+set -g @powerkit_plugin_cloud_show_account "false"
+
 # Verify session validity (not just config)
 set -g @powerkit_plugin_cloud_verify_session "true"
 
@@ -74,6 +77,7 @@ set -g @powerkit_plugin_cloud_cache_ttl "300"
 |--------|------|---------|-------------|
 | `@powerkit_plugin_cloud_providers` | string | `all` | Providers to monitor: `all` or `aws,gcp,azure` |
 | `@powerkit_plugin_cloud_show_region` | bool | `false` | Show AWS region in display |
+| `@powerkit_plugin_cloud_show_account` | bool | `false` | Show public AWS account ID when available |
 | `@powerkit_plugin_cloud_verify_session` | bool | `true` | Verify active session (not just config) |
 | `@powerkit_plugin_cloud_icon` | icon | `󰅟` | Default cloud icon |
 | `@powerkit_plugin_cloud_icon_aws` | icon | `` | AWS icon |
@@ -96,6 +100,8 @@ Session validation:
 - SSO token cache (`~/.aws/sso/cache/*.json`)
 - Credentials cache (`~/.aws/cli/cache/*.json`)
 - `aws sts get-caller-identity` (fallback)
+
+When `show_account` is enabled, the account ID comes from `aws sts get-caller-identity`; no tokens or credentials are displayed.
 
 ### GCP
 Checks in order:

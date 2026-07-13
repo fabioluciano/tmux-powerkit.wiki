@@ -78,6 +78,7 @@ set -g @powerkit_plugin_sysstatus_cache_ttl "10"
 | `@powerkit_plugin_sysstatus_temp_critical` | number | `90` | Temperature critical threshold (°C) |
 | `@powerkit_plugin_sysstatus_format` | string | `badge` | Display format: `badge`, `count`, `detail` |
 | `@powerkit_plugin_sysstatus_cache_ttl` | number | `10` | Cache duration in seconds |
+| `@powerkit_plugin_sysstatus_show_only_on_threshold` | bool | `false` | Hide the badge while health is `ok` |
 
 ## States
 
@@ -123,7 +124,7 @@ Shows which specific metrics are unhealthy:
 
 ## How It Works
 
-The sysstatus plugin collects system metrics independently and does NOT read from other plugins' datastore. It performs self-contained data collection for all four metrics on each update.
+When CPU, memory, disk, or temperature data has already been collected in the current lifecycle, sysstatus reuses its raw metric and applies sysstatus thresholds. It falls back to self-contained collection when the source plugin is not active or has no data.
 
 ### Platform-Specific Backends
 

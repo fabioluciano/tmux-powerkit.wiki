@@ -43,6 +43,7 @@ set -g @powerkit_plugin_packages_brew_options ""
 
 # Display options
 set -g @powerkit_plugin_packages_show_count "true"
+set -g @powerkit_plugin_packages_update_display "total"
 
 # Icons
 set -g @powerkit_plugin_packages_icon ""
@@ -51,8 +52,9 @@ set -g @powerkit_plugin_packages_icon ""
 set -g @powerkit_plugin_packages_warning_threshold "10"
 set -g @powerkit_plugin_packages_critical_threshold "50"
 
-# Cache (check for updates infrequently - 1 hour)
-set -g @powerkit_plugin_packages_cache_ttl "3600"
+# Cache (render checks every minute; package queries every hour)
+set -g @powerkit_plugin_packages_cache_ttl "60"
+set -g @powerkit_plugin_packages_packages_cache_ttl "3600"
 ```
 
 ## Options Reference
@@ -62,10 +64,14 @@ set -g @powerkit_plugin_packages_cache_ttl "3600"
 | `@powerkit_plugin_packages_backend` | enum | `auto` | Package manager: `auto`, `brew`, `yay`, `apt`, `dnf`, `yum`, `pacman` |
 | `@powerkit_plugin_packages_brew_options` | string | `""` | Additional options for `brew outdated` command (e.g., `--greedy` for all casks) |
 | `@powerkit_plugin_packages_show_count` | bool | `true` | Show update count |
+| `@powerkit_plugin_packages_update_display` | enum | `total` | Show `total`, `security`, or `both` counts |
 | `@powerkit_plugin_packages_icon` | icon | `` | Package icon |
 | `@powerkit_plugin_packages_warning_threshold` | number | `10` | Warning threshold for update count |
 | `@powerkit_plugin_packages_critical_threshold` | number | `50` | Critical threshold for update count |
-| `@powerkit_plugin_packages_cache_ttl` | number | `3600` | Cache duration in seconds (1 hour) |
+| `@powerkit_plugin_packages_cache_ttl` | number | `60` | Render cache duration in seconds |
+| `@powerkit_plugin_packages_packages_cache_ttl` | number | `3600` | Cache duration for package-manager queries |
+
+Security counts are available for apt, dnf, and yum when their local metadata supports security classification. For other backends, `security` and `both` safely fall back to the total count.
 
 ## States
 

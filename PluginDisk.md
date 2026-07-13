@@ -45,8 +45,11 @@ set -g @powerkit_plugin_disk_separator " | "
 # Show mount point label
 set -g @powerkit_plugin_disk_show_label "true"
 
+# Include inode usage in threshold health evaluation
+set -g @powerkit_plugin_disk_check_inode_usage "false"
+
 # Thresholds (higher = worse)
-set -g @powerkit_plugin_disk_warning_threshold "70"
+set -g @powerkit_plugin_disk_warning_threshold "80"
 set -g @powerkit_plugin_disk_critical_threshold "90"
 
 # Icons
@@ -66,10 +69,11 @@ set -g @powerkit_plugin_disk_cache_ttl "120"
 | `@powerkit_plugin_disk_format` | string | `percent` | Display format: `percent`, `usage`, `free` |
 | `@powerkit_plugin_disk_separator` | string | ` \| ` | Separator between mount points |
 | `@powerkit_plugin_disk_show_label` | bool | `true` | Show mount point label before value |
+| `@powerkit_plugin_disk_check_inode_usage` | bool | `false` | Include inode usage in threshold health evaluation |
 | `@powerkit_plugin_disk_icon` | icon | `` | Default disk icon |
 | `@powerkit_plugin_disk_icon_warning` | icon | `` | Icon when warning (empty = use default) |
 | `@powerkit_plugin_disk_icon_critical` | icon | `` | Icon when critical (empty = use default) |
-| `@powerkit_plugin_disk_warning_threshold` | number | `70` | Warning threshold percentage |
+| `@powerkit_plugin_disk_warning_threshold` | number | `80` | Warning threshold percentage |
 | `@powerkit_plugin_disk_critical_threshold` | number | `90` | Critical threshold percentage |
 | `@powerkit_plugin_disk_cache_ttl` | number | `120` | Cache duration in seconds (2 minutes) |
 | `@powerkit_plugin_disk_show_only_on_threshold` | bool | `false` | Only show when above warning threshold |

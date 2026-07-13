@@ -1,6 +1,6 @@
 # Plugins
 
-PowerKit includes **48 native plugins** plus support for **external plugins** that allow you to add custom content from shell commands.
+PowerKit includes **50 native plugins** plus support for **external plugins** that allow you to add custom content from shell commands.
 
 ## Quick Start
 
@@ -63,7 +63,7 @@ Plugins for media playback and audio control.
 | [bluetooth](PluginBluetooth) | Bluetooth status and devices | All | blueutil/bluetoothctl |
 | [brightness](PluginBrightness) | Screen brightness | Linux | sysfs/brightnessctl |
 
-### Development (12 plugins)
+### Development (13 plugins)
 
 Plugins for development tools and services.
 
@@ -81,8 +81,9 @@ Plugins for development tools and services.
 | [packages](PluginPackages) | Pending package updates | All | brew/apt/yum/pacman |
 | [chezmoi](PluginChezmoi) | Pending dotfile changes | All | chezmoi |
 | [yadm](PluginYadm) | yadm dotfile status | All | yadm |
+| [docker](PluginDocker) | Docker or Podman container status | All | docker/podman |
 
-### Productivity (5 plugins)
+### Productivity (6 plugins)
 
 Plugins for time management and productivity.
 
@@ -93,6 +94,7 @@ Plugins for time management and productivity.
 | [pomodoro](PluginPomodoro) | Timer with work/break phases | All | - |
 | [bitwarden](PluginBitwarden) | Vault lock status | All | bw CLI |
 | [smartkey](PluginSmartkey) | Custom environment variable display | All | - |
+| [appearance](PluginAppearance) | macOS appearance and theme switching | macOS | defaults |
 
 ### Financial (2 plugins)
 

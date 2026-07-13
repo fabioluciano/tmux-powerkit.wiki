@@ -57,6 +57,7 @@ set -g @powerkit_plugin_git_icon_modified "󰊢"
 
 # Display options
 set -g @powerkit_plugin_git_branch_max_length "15"
+set -g @powerkit_plugin_git_show_status_breakdown "false"
 
 # Cache duration (seconds)
 set -g @powerkit_plugin_git_cache_ttl "15"
@@ -72,6 +73,7 @@ set -g @powerkit_plugin_git_show_only_on_threshold "false"
 | `@powerkit_plugin_git_icon` | icon | `󰊢` | Default git icon (clean repository) |
 | `@powerkit_plugin_git_icon_modified` | icon | `󰊢` | Icon when repository has changes |
 | `@powerkit_plugin_git_branch_max_length` | number | `15` | Maximum branch name length (0 to disable truncation) |
+| `@powerkit_plugin_git_show_status_breakdown` | bool | `false` | Show staged, unstaged, and conflict counts |
 | `@powerkit_plugin_git_cache_ttl` | number | `15` | Cache duration in seconds |
 | `@powerkit_plugin_git_show_only_on_threshold` | bool | `false` | Only show when threshold exceeded (N/A for git) |
 
@@ -93,6 +95,7 @@ This plugin uses `plugin_should_be_active()` to check if the current pane is in 
 | `ok` | Clean working tree (no changes, no unpushed commits) | Green |
 | `info` | Modified, staged, or untracked files | Yellow |
 | `warning` | Commits ahead (unpushed changes) | Orange |
+| `error` | Merge conflicts | Red |
 
 ## Context Values
 
@@ -109,6 +112,8 @@ The plugin shows the branch name followed by change indicators:
 ```
 branch ~changed +untracked ↑ahead ↓behind
 ```
+
+When `show_status_breakdown` is enabled, the plugin appends `S` for staged files, `U` for unstaged files, and `!` for conflicts. Detached HEAD is displayed without attempting upstream comparison.
 
 ### Components
 

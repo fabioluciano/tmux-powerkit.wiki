@@ -2,6 +2,8 @@
 
 Step-by-step guide to creating PowerKit plugins.
 
+> All plugins bundled with PowerKit already conform to the current contract. The migration notes below are only relevant to custom or third-party plugins.
+
 ## Plugin Structure
 
 Create a file in `src/plugins/<name>.sh`:

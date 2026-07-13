@@ -38,6 +38,23 @@ Plugins MUST NOT:
 | `plugin_render()` | string | Plain text content (NO formatting) |
 | `plugin_get_icon()` | string | Icon character |
 
+## Custom Plugin Migration
+
+All bundled PowerKit plugins already implement this contract. This section applies only to custom or third-party plugins created against an older contract.
+
+Add `plugin_get_health()` and `plugin_get_icon()` if they are missing, and return only documented enum values from state, health, and presence functions. `presence=hidden` is not valid; use `conditional` with state `inactive` to hide a plugin.
+
+```bash
+plugin_get_health() { printf 'ok'; }
+plugin_get_icon() { get_option "icon"; }
+```
+
+Validate a custom plugin with:
+
+```bash
+bash tests/test_contracts.sh
+```
+
 ## Functions with Defaults
 
 These functions have default implementations. Override only if needed:
@@ -188,7 +205,7 @@ When `stale=1`, the renderer applies `@powerkit_stale_color_variant` (default: `
 | Data State | Background Colors |
 |------------|-------------------|
 | Fresh (stale=0) | Normal theme colors |
-| Stale (stale=1) | `-darkest` variant applied |
+| Stale (stale=1) | `-darker` variant applied |
 
 This provides visual feedback that cached data is being displayed while fresh data is being fetched in the background.
 

@@ -1,6 +1,6 @@
 # PowerKit
 
-Welcome to the PowerKit documentation. PowerKit is a comprehensive tmux status bar framework that provides 45 native plugins, external plugin support, 32 themes, and a contract-based architecture for extensibility.
+Welcome to the PowerKit documentation. PowerKit is a comprehensive tmux status bar framework that provides 50 native plugins, external plugin support, 43 themes, and a contract-based architecture for extensibility.
 
 ## What is PowerKit?
 
@@ -43,7 +43,7 @@ PowerKit transforms your tmux status bar into an informative dashboard with real
 - [Keybindings](Keybindings) - Keybinding system and conflict resolution
 
 ### Reference
-- [Plugins](Plugins) - All 45 native plugins + external plugins
+- [Plugins](Plugins) - All 50 native plugins + external plugins
 - [Available Themes](Themes) - All 32 themes with 56 variants
 - [Global Helpers](Helpers) - System-wide helpers
 - [macOS Native Binaries](MacOSBinaries) - Native binaries for efficient metrics
