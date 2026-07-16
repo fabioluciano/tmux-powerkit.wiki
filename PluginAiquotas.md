@@ -34,7 +34,7 @@ export ZAI_API_KEY="..."
 | Provider | Identifier | Credential | Data |
 |----------|------------|------------|------|
 | Anthropic | `anthropic` | `ANTHROPIC_ADMIN_KEY` or `ANTHROPIC_API_KEY` | Usage and cost records |
-| OpenAI | `openai` | `OPENAI_ADMIN_KEY` or `OPENAI_API_KEY` | Usage and cost records |
+| OpenAI | `openai` | Codex OAuth or `OPENAI_ADMIN_KEY` / `OPENAI_API_KEY` | ChatGPT Plus/Pro quota, or API usage and cost |
 | DeepSeek | `deepseek` | `DEEPSEEK_API_KEY` | Account balance |
 | MiniMax | `minimax` | `MINIMAX_API_KEY` | Token-plan quota |
 | Z.ai | `zai` | `ZAI_API_KEY` | GLM Coding Plan quota |
@@ -50,6 +50,7 @@ set -g @powerkit_plugin_aiquotas_providers "anthropic,openai,deepseek,minimax,za
 ```bash
 set -g @powerkit_plugin_aiquotas_providers "anthropic,openai"
 set -g @powerkit_plugin_aiquotas_format "compact"
+set -g @powerkit_plugin_aiquotas_compact_content "true"
 set -g @powerkit_plugin_aiquotas_show_percent "left"
 set -g @powerkit_plugin_aiquotas_warning_threshold "80"
 set -g @powerkit_plugin_aiquotas_critical_threshold "95"
@@ -62,6 +63,9 @@ set -g @powerkit_plugin_aiquotas_cache_ttl "300"
 | `@powerkit_plugin_aiquotas_separator` | ` \| ` | Separator between provider summaries |
 | `@powerkit_plugin_aiquotas_timeout` | `5` | HTTP timeout in seconds |
 | `@powerkit_plugin_aiquotas_format` | `compact` | `compact` or `detailed` output |
+| `@powerkit_plugin_aiquotas_compact_content` | `false` | Use short provider labels, omit redundant `left`, and render USD balances with `$` in compact output |
+| `@powerkit_plugin_aiquotas_openai_source` | `api` | Use `api` for OpenAI API usage/cost, or `codex` for ChatGPT Plus/Pro quota |
+| `@powerkit_plugin_aiquotas_openai_codex_auth_file` | `~/.codex/auth.json` | Codex OAuth source for ChatGPT Plus/Pro quota; API-key usage is used when unavailable |
 | `@powerkit_plugin_aiquotas_show_percent` | `left` | Display both used and remaining percentages with `both`; otherwise shows remaining percentage |
 | `@powerkit_plugin_aiquotas_show_x_of_y` | `false` | Include raw used/limit values for quota records |
 | `@powerkit_plugin_aiquotas_show_video` | `false` | Include MiniMax video bonus quota |
@@ -74,6 +78,23 @@ set -g @powerkit_plugin_aiquotas_cache_ttl "300"
 
 Anthropic and OpenAI accept optional model, project, workspace, API-key, user, and grouping filters. Their endpoints can also be overridden through the corresponding `*_url` options. MiniMax accepts `minimax_schema` for a custom response mapping. These advanced options are intended for provider-compatible private endpoints and non-default reporting scopes.
 
+### OpenAI Plus/Pro Quota
+
+When the Codex CLI OAuth file exists at `~/.codex/auth.json`, the `openai`
+provider can read its OAuth access token and account ID directly from that file
+and query the ChatGPT quota endpoint. Enable it explicitly:
+
+```bash
+set -g @powerkit_plugin_aiquotas_openai_source "codex"
+```
+
+This reports the primary remaining quota for ChatGPT Plus or Pro and does not
+depend on OpenCode being installed.
+
+No API key is required for this mode. The default `api` source uses
+`OPENAI_ADMIN_KEY` or `OPENAI_API_KEY` and reports OpenAI API usage and costs.
+An API key alone cannot expose the quota of a ChatGPT Plus or Pro subscription.
+
 ## Display
 
 Compact output shows one summary per configured provider. Quota records display the relevant used/limit and remaining percentage; balance records display the monetary amount and currency.
@@ -83,6 +104,18 @@ Examples:
 ```text
 Claude 20% left | OpenAI 5.2 USD | MiniMax 67/84% left
 Claude 800/1000 (20% left)
+```
+
+Use the compact-content profile to keep every provider visible while reducing
+the text width:
+
+```bash
+set -g @powerkit_plugin_aiquotas_compact_content "true"
+set -g @powerkit_plugin_aiquotas_separator "|"
+```
+
+```text
+zai 100%|DS $12.99|MM 100/80%
 ```
 
 Detailed output adds metric, model, and reset-window context where the provider returns it:
