@@ -1,6 +1,6 @@
 # Plugins
 
-PowerKit includes **50 native plugins** plus support for **external plugins** that allow you to add custom content from shell commands.
+PowerKit includes **51 native plugins** plus support for **external plugins** that allow you to add custom content from shell commands.
 
 ## Quick Start
 
@@ -63,7 +63,7 @@ Plugins for media playback and audio control.
 | [bluetooth](PluginBluetooth) | Bluetooth status and devices | All | blueutil/bluetoothctl |
 | [brightness](PluginBrightness) | Screen brightness | Linux | sysfs/brightnessctl |
 
-### Development (13 plugins)
+### Development (14 plugins)
 
 Plugins for development tools and services.
 
@@ -82,6 +82,7 @@ Plugins for development tools and services.
 | [chezmoi](PluginChezmoi) | Pending dotfile changes | All | chezmoi |
 | [yadm](PluginYadm) | yadm dotfile status | All | yadm |
 | [docker](PluginDocker) | Docker or Podman container status | All | docker/podman |
+| [aiquotas](PluginAiquotas) | AI provider quotas, usage, and balances | All | curl/jq/provider APIs |
 
 ### Productivity (6 plugins)
 

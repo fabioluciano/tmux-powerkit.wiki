@@ -1,0 +1,111 @@
+# Plugin: aiquotas
+
+Monitor AI provider quotas, token usage, balances, and rate limits from their APIs.
+
+## Requirements
+
+- `curl`
+- `jq`
+- An environment variable with credentials for every enabled provider
+
+The plugin is conditional: it stays hidden when no configured provider returns usable data.
+
+## Quick Start
+
+Enable the plugin and select the providers to monitor:
+
+```bash
+set -g @powerkit_plugins "aiquotas"
+set -g @powerkit_plugin_aiquotas_providers "anthropic,openai,deepseek,minimax"
+```
+
+Export only the credentials for providers you enable. Do not put API keys in `tmux.conf`.
+
+```bash
+export ANTHROPIC_ADMIN_KEY="..." # ANTHROPIC_API_KEY also works
+export OPENAI_ADMIN_KEY="..."    # OPENAI_API_KEY also works
+export DEEPSEEK_API_KEY="..."
+export MINIMAX_API_KEY="..."
+export ZAI_API_KEY="..."
+```
+
+## Supported Providers
+
+| Provider | Identifier | Credential | Data |
+|----------|------------|------------|------|
+| Anthropic | `anthropic` | `ANTHROPIC_ADMIN_KEY` or `ANTHROPIC_API_KEY` | Usage and cost records |
+| OpenAI | `openai` | `OPENAI_ADMIN_KEY` or `OPENAI_API_KEY` | Usage and cost records |
+| DeepSeek | `deepseek` | `DEEPSEEK_API_KEY` | Account balance |
+| MiniMax | `minimax` | `MINIMAX_API_KEY` | Token-plan quota |
+| Z.ai | `zai` | `ZAI_API_KEY` | GLM Coding Plan quota |
+
+Add Z.ai explicitly because it is not part of the default provider list:
+
+```bash
+set -g @powerkit_plugin_aiquotas_providers "anthropic,openai,deepseek,minimax,zai"
+```
+
+## Configuration
+
+```bash
+set -g @powerkit_plugin_aiquotas_providers "anthropic,openai"
+set -g @powerkit_plugin_aiquotas_format "compact"
+set -g @powerkit_plugin_aiquotas_show_percent "left"
+set -g @powerkit_plugin_aiquotas_warning_threshold "80"
+set -g @powerkit_plugin_aiquotas_critical_threshold "95"
+set -g @powerkit_plugin_aiquotas_cache_ttl "300"
+```
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `@powerkit_plugin_aiquotas_providers` | `anthropic,openai,deepseek,minimax` | Comma-separated provider identifiers |
+| `@powerkit_plugin_aiquotas_separator` | ` \| ` | Separator between provider summaries |
+| `@powerkit_plugin_aiquotas_timeout` | `5` | HTTP timeout in seconds |
+| `@powerkit_plugin_aiquotas_format` | `compact` | `compact` or `detailed` output |
+| `@powerkit_plugin_aiquotas_show_percent` | `left` | Display both used and remaining percentages with `both`; otherwise shows remaining percentage |
+| `@powerkit_plugin_aiquotas_show_x_of_y` | `false` | Include raw used/limit values for quota records |
+| `@powerkit_plugin_aiquotas_show_video` | `false` | Include MiniMax video bonus quota |
+| `@powerkit_plugin_aiquotas_min_limit` | `1` | Hide quota records below this limit; use `0` to disable filtering |
+| `@powerkit_plugin_aiquotas_warning_threshold` | `80` | Warning when quota consumption reaches this percentage |
+| `@powerkit_plugin_aiquotas_critical_threshold` | `95` | Error when quota consumption reaches this percentage |
+| `@powerkit_plugin_aiquotas_cache_ttl` | `300` | Cache duration in seconds |
+
+### Provider Filters and Endpoint Overrides
+
+Anthropic and OpenAI accept optional model, project, workspace, API-key, user, and grouping filters. Their endpoints can also be overridden through the corresponding `*_url` options. MiniMax accepts `minimax_schema` for a custom response mapping. These advanced options are intended for provider-compatible private endpoints and non-default reporting scopes.
+
+## Display
+
+Compact output shows one summary per configured provider. Quota records display the relevant used/limit and remaining percentage; balance records display the monetary amount and currency.
+
+Examples:
+
+```text
+Claude 20% left | OpenAI 5.2 USD | MiniMax 67/84% left
+Claude 800/1000 (20% left)
+```
+
+Detailed output adds metric, model, and reset-window context where the provider returns it:
+
+```bash
+set -g @powerkit_plugin_aiquotas_format "detailed"
+```
+
+The default icon is the Nerd Font brain glyph (`nf-fa-brain`).
+
+## States and Health
+
+| Condition | State | Health |
+|-----------|-------|--------|
+| At least one provider returns data | `active` | `ok`, `warning`, or `error` based on quota consumption and provider outcomes |
+| Some providers fail while others return data | `degraded` | Worst available health |
+| All configured providers fail | `failed` | `error` |
+| No usable provider data | `inactive` | N/A |
+
+Only quota records with a valid limit and time window use the warning and critical thresholds. Monetary balances, spending records, and raw token usage do not trigger quota threshold health.
+
+## Related
+
+- [Plugins](Plugins)
+- [Configuration](Configuration)
+- [Troubleshooting](Troubleshooting)
