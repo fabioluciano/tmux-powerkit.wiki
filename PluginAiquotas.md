@@ -27,6 +27,7 @@ export OPENAI_ADMIN_KEY="..."    # OPENAI_API_KEY also works
 export DEEPSEEK_API_KEY="..."
 export MINIMAX_API_KEY="..."
 export ZAI_API_KEY="..."
+export KIMI_CODE_API_KEY="..."
 ```
 
 ## Supported Providers
@@ -38,11 +39,12 @@ export ZAI_API_KEY="..."
 | DeepSeek | `deepseek` | `DEEPSEEK_API_KEY` | Account balance |
 | MiniMax | `minimax` | `MINIMAX_API_KEY` | Token-plan quota |
 | Z.ai | `zai` | `ZAI_API_KEY` | GLM Coding Plan quota |
+| Kimi Code | `kimicode` | `KIMI_CODE_API_KEY` | Kimi Code quota (5h/weekly) |
 
-Add Z.ai explicitly because it is not part of the default provider list:
+Add providers explicitly when they are not part of the default list:
 
 ```bash
-set -g @powerkit_plugin_aiquotas_providers "anthropic,openai,deepseek,minimax,zai"
+set -g @powerkit_plugin_aiquotas_providers "anthropic,openai,deepseek,minimax,zai,kimicode"
 ```
 
 ## Configuration
@@ -104,6 +106,7 @@ Examples:
 ```text
 Claude 20% left | OpenAI 5.2 USD | MiniMax 67/84% left
 Claude 800/1000 (20% left)
+Qwen 40/50% left | Kimi 40/65% left
 ```
 
 Use the compact-content profile to keep every provider visible while reducing
@@ -115,7 +118,7 @@ set -g @powerkit_plugin_aiquotas_separator "|"
 ```
 
 ```text
-zai 100%|DS $12.99|MM 100/80%
+ZA 100%|DS $12.99|MM 100/80%|QM 40/50%|KM 40/65%
 ```
 
 Detailed output adds metric, model, and reset-window context where the provider returns it:
