@@ -78,7 +78,7 @@ Plugins for development tools and services.
 | [terraform](PluginTerraform) | Workspace indicator | All | terraform |
 | [cloud](PluginCloud) | Cloud provider profile | All | AWS/Azure/GCP |
 | [cloudstatus](PluginCloudstatus) | Service status monitoring | All | status APIs |
-| [packages](PluginPackages) | Pending package updates | All | brew/apt/yum/pacman |
+| [packages](PluginPackages) | Pending package updates (multi-backend) | All | brew/zb/apt/yum/pacman/nix-env/mise/+ |
 | [chezmoi](PluginChezmoi) | Pending dotfile changes | All | chezmoi |
 | [yadm](PluginYadm) | yadm dotfile status | All | yadm |
 | [docker](PluginDocker) | Docker or Podman container status | All | docker/podman |

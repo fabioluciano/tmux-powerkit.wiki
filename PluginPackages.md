@@ -1,6 +1,6 @@
 # Plugin: packages
 
-Display count of pending package updates across multiple package managers with threshold-based warnings.
+Display count of pending package updates across multiple package managers with threshold-based warnings. Supports **17 backends** and can **aggregate totals** from multiple package managers simultaneously.
 
 ## Screenshots
 
@@ -14,8 +14,8 @@ Display count of pending package updates across multiple package managers with t
 
 | Property | Value |
 |----------|-------|
-| Platform | macOS, Linux |
-| Dependencies | Package manager: `brew`, `yay`, `apt`, `dnf`, `yum`, or `pacman` |
+| Platform | macOS, Linux, FreeBSD |
+| Dependencies | At least one: `brew`, `zb`, `port`, `yay`, `pacman`, `pamac`, `dnf`, `apt`, `yum`, `nix-env`, `mise`, `flatpak`, `zypper`, `emerge`, `apk`, `pkg`, `snap` |
 | Content Type | dynamic |
 | Presence | conditional (hidden when no updates) |
 
@@ -34,7 +34,13 @@ tmux source-file ~/.tmux.conf
 ```bash
 set -g @powerkit_plugins "packages"
 
-# Backend selection (auto, brew, yay, apt, dnf, yum, pacman)
+# Multi-backend aggregation (recommended when using multiple package managers)
+# Comma-separated list of backends to detect and sum together
+set -g @powerkit_plugin_packages_backends "brew,zb"
+
+# Legacy single backend (overridden by 'backends' when set)
+# Values: auto, brew, zb, port, yay, pacman, pamac, dnf, apt, yum,
+#         nix-env, mise, flatpak, zypper, emerge, apk, pkg, snap
 set -g @powerkit_plugin_packages_backend "auto"
 
 # Brew-specific options (empty by default)
@@ -61,7 +67,8 @@ set -g @powerkit_plugin_packages_packages_cache_ttl "3600"
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `@powerkit_plugin_packages_backend` | enum | `auto` | Package manager: `auto`, `brew`, `yay`, `apt`, `dnf`, `yum`, `pacman` |
+| `@powerkit_plugin_packages_backends` | string | `""` | Comma-separated backends to aggregate (e.g. `"brew,zb"`). Overrides `backend` when set. |
+| `@powerkit_plugin_packages_backend` | enum | `auto` | Legacy single-backend: `auto`, `brew`, `zb`, `port`, `yay`, `pacman`, `pamac`, `dnf`, `apt`, `yum`, `nix-env`, `mise`, `flatpak`, `zypper`, `emerge`, `apk`, `pkg`, `snap` |
 | `@powerkit_plugin_packages_brew_options` | string | `""` | Additional options for `brew outdated` command (e.g., `--greedy` for all casks) |
 | `@powerkit_plugin_packages_show_count` | bool | `true` | Show update count |
 | `@powerkit_plugin_packages_update_display` | enum | `total` | Show `total`, `security`, or `both` counts |
@@ -69,9 +76,14 @@ set -g @powerkit_plugin_packages_packages_cache_ttl "3600"
 | `@powerkit_plugin_packages_warning_threshold` | number | `10` | Warning threshold for update count |
 | `@powerkit_plugin_packages_critical_threshold` | number | `50` | Critical threshold for update count |
 | `@powerkit_plugin_packages_cache_ttl` | number | `60` | Render cache duration in seconds |
-| `@powerkit_plugin_packages_packages_cache_ttl` | number | `3600` | Cache duration for package-manager queries |
+| `@powerkit_plugin_packages_packages_cache_ttl` | number | `3600` | Cache duration for package-manager queries (per backend) |
 
-Security counts are available for apt, dnf, and yum when their local metadata supports security classification. For other backends, `security` and `both` safely fall back to the total count.
+> [!NOTE]
+> When `backends` is set, each backend gets its own cache key (`packages_updates_brew`,
+> `packages_updates_zb`, etc.). Clearing cache for one backend does not affect others.
+
+Security counts are available for `apt`, `dnf`, and `yum` when their local metadata supports security classification. For other backends, `security` and `both` safely fall back to the total count.
+
 
 ## States
 
@@ -133,18 +145,84 @@ set -g @powerkit_plugin_packages_cache_ttl "1800"  # 30 minutes
 set -g @powerkit_plugins "cpu,memory,disk,packages"
 ```
 
+### Homebrew + zerobrew (macOS, aggregate both)
+
+```bash
+set -g @powerkit_plugins "packages"
+# Sum updates from brew and zb together
+set -g @powerkit_plugin_packages_backends "brew,zb"
+```
+
+### Lock to a single backend (legacy mode)
+
+```bash
+set -g @powerkit_plugins "packages"
+# Ignore other detected package managers
+set -g @powerkit_plugin_packages_backend "brew"
+```
+
+### Nix + mise (cross-platform developer setup)
+
+```bash
+set -g @powerkit_plugins "packages"
+set -g @powerkit_plugin_packages_backends "nix-env,mise"
+```
+
 ## Supported Package Managers
 
-The plugin automatically detects and uses the appropriate package manager:
+The plugin supports **17 backends** across macOS, Linux distros, and cross-platform tools.
+In `auto` mode, **all** available managers are detected and their totals are summed.
 
-| Package Manager | Platform | Command Used |
-|----------------|----------|--------------|
-| Homebrew | macOS | `brew outdated [options]` |
-| yay | Arch (AUR) | `yay -Qu` |
-| DNF | Fedora/RHEL 8+ | `dnf check-update -q` |
-| APT | Debian/Ubuntu | `apt list --upgradable` |
-| YUM | RHEL/CentOS 7 | `yum check-update -q` |
-| Pacman | Arch/Manjaro | `pacman -Qu` |
+### macOS
+
+| Backend | Key | Command Used |
+|---------|-----|--------------|
+| Homebrew | `brew` | `brew outdated [options]` |
+| zerobrew | `zb` | `zb outdated` |
+| MacPorts | `port` | `port outdated` |
+
+### Arch / Manjaro
+
+| Backend | Key | Command Used |
+|---------|-----|--------------|
+| Pacman | `pacman` | `pacman -Qu` |
+| yay (AUR) | `yay` | `yay -Qu` |
+| Pamac | `pamac` | `pamac checkupdates --quiet` |
+
+### Debian / Ubuntu / Snap
+
+| Backend | Key | Command Used |
+|---------|-----|--------------|
+| APT | `apt` | `apt list --upgradable` |
+| Snap | `snap` | `snap refresh --list` |
+
+### Red Hat / SUSE / openSUSE
+
+| Backend | Key | Command Used |
+|---------|-----|--------------|
+| DNF | `dnf` | `dnf check-update -q` |
+| YUM | `yum` | `yum check-update -q` |
+| Zypper | `zypper` | `zypper --non-interactive lu` |
+
+### Gentoo / Alpine / FreeBSD
+
+| Backend | Key | Command Used |
+|---------|-----|--------------|
+| Emerge | `emerge` | `eix -u --only-names` (or `emerge -puDN @world`) |
+| APK | `apk` | `apk list -u` |
+| pkg | `pkg` | `pkg version -l '<'` |
+
+### Cross-Platform
+
+| Backend | Key | Command Used |
+|---------|-----|--------------|
+| Nix | `nix-env` | `nix-env -qc \| grep ' < '` |
+| mise | `mise` | `mise outdated` |
+| Flatpak | `flatpak` | `flatpak remote-ls --updates` |
+
+> [!NOTE]
+> **emerge/Gentoo**: Uses `eix` if available (fast). Falls back to `emerge -puDN --quiet @world`
+> which can take 30–60 seconds. The 1-hour cache TTL significantly mitigates this.
 
 ### Homebrew `--greedy` Flag
 
