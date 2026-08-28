@@ -653,6 +653,7 @@ set -g @powerkit_inactive_window_icon ""
 set -g @powerkit_zoomed_window_icon ""
 set -g @powerkit_pane_synchronized_icon ""
 set -g @powerkit_window_default_icon ""
+set -g @powerkit_window_command_icons "ssh=,zellij="
 ```
 
 | Option | Type | Default | Description |
@@ -662,6 +663,34 @@ set -g @powerkit_window_default_icon ""
 | `@powerkit_zoomed_window_icon` | icon | `` | Zoomed pane indicator |
 | `@powerkit_pane_synchronized_icon` | icon | `` | Synchronized panes indicator |
 | `@powerkit_window_default_icon` | icon | `` | Default icon when no command match |
+| `@powerkit_window_command_icons` | string | `""` | Per-command icon overrides (`cmd=icon,...`) |
+
+### Per-Command Icon Overrides
+
+`@powerkit_window_command_icons` overrides or extends the built-in command icon map. It takes comma-separated `command=icon` pairs, and user entries take precedence over the built-in map, so a command can be remapped without editing the source.
+
+```bash
+# Override a built-in mapping, and add icons for commands PowerKit does not know
+set -g @powerkit_window_command_icons "ssh=,zellij=,helix="
+```
+
+> The glyphs above are Nerd Font characters. If they appear as boxes in your browser, it has no Nerd Font installed; they render correctly in tmux as long as your terminal uses one. The table below decodes each glyph so it can be looked up or copied regardless.
+
+| Command | Glyph | Codepoint | Nerd Font name |
+|---------|-------|-----------|----------------|
+| `ssh` |  | `U+F0AC` | `nf-fa-globe` |
+| `zellij` |  | `U+EBC8` | `nf-cod-terminal_tmux` |
+| `helix` |  | `U+E7C5` | `nf-dev-vim` |
+
+`ssh` overrides a built-in mapping: by default it shares the generic terminal glyph (, `U+F489`, `nf-oct-terminal`) with `bash`, `zsh`, and `fish`, which makes an SSH window indistinguishable from a local shell.
+
+`zellij` and `helix` are absent from the built-in map entirely, so those entries add new mappings (only the `hx` binary name is mapped by default, not `helix`).
+
+Notes:
+
+- Matching is exact on `pane_current_command`, not a pattern.
+- Whitespace around the command name is trimmed; entries without `=` are ignored.
+- An icon value may itself be a tmux format (for example `#{E:@cc_icon}`), which is expanded at render time rather than emitted literally. This allows a live, per-pane glyph.
 
 ## Window Title
 

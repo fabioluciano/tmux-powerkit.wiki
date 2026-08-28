@@ -132,11 +132,25 @@ Zoomed:     4:logs Z   (with zoom indicator)
 
 ## Custom Icon Mapping
 
-Add custom mappings via options:
+Override or extend the built-in command icon map with `@powerkit_window_command_icons`. It takes comma-separated `command=icon` pairs, and user entries take precedence over the built-in map:
 
 ```bash
-set -g @powerkit_window_icon_myapp ""
+set -g @powerkit_window_command_icons "ssh=,zellij=,helix="
 ```
+
+> The glyphs above are Nerd Font characters. If they appear as boxes in your browser, it has no Nerd Font installed; they render correctly in tmux as long as your terminal uses one. The table below decodes each glyph so it can be looked up or copied regardless.
+
+| Command | Glyph | Codepoint | Nerd Font name |
+|---------|-------|-----------|----------------|
+| `ssh` |  | `U+F0AC` | `nf-fa-globe` |
+| `zellij` |  | `U+EBC8` | `nf-cod-terminal_tmux` |
+| `helix` |  | `U+E7C5` | `nf-dev-vim` |
+
+Because the value is applied on top of the built-in map, this both remaps commands that already have an icon (`ssh`, which otherwise shares the generic terminal glyph) and adds icons for commands that do not (`zellij`, `helix`).
+
+An icon value may itself be a tmux format (for example `#{E:@cc_icon}`), which is expanded at render time rather than emitted literally. This allows a live, per-pane glyph.
+
+See [Configuration](Configuration#per-command-icon-overrides) for the full option reference.
 
 ## Related
 
