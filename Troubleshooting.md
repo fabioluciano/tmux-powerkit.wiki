@@ -18,7 +18,7 @@ Common issues and solutions for PowerKit.
 
 ## Bash Version Issues
 
-PowerKit requires **Bash 5.0+** (5.1+ recommended for optimal performance).
+PowerKit requires **Bash 5.2+**; `tmux-powerkit.tmux` refuses to load on older versions.
 
 ### Wrong Bash Version
 

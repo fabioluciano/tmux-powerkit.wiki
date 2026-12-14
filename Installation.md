@@ -3,7 +3,7 @@
 ## Requirements
 
 - **tmux** 3.0+ (recommended: 3.2+)
-- **Bash** 5.0+ (5.1+ recommended for optimal performance)
+- **Bash** 5.2+
 - **Nerd Font** for icons (recommended: [JetBrainsMono Nerd Font](https://www.nerdfonts.com/))
 
 ### Bash Version Features
@@ -12,7 +12,7 @@ PowerKit uses modern Bash features for optimal performance:
 
 | Version | Features | Impact |
 |---------|----------|--------|
-| **5.0+** (required) | `$EPOCHSECONDS`, `$EPOCHREALTIME`, `${var,,}`, `${var^^}` | Eliminates external `date` and `tr` calls |
+| **5.0+** | `$EPOCHSECONDS`, `$EPOCHREALTIME`, `${var,,}`, `${var^^}` | Eliminates external `date` and `tr` calls |
 | **5.1+** (recommended) | `assoc_expand_once` | Optimizes associative array operations |
 
 **Check your Bash version:**
@@ -148,9 +148,9 @@ Configure your terminal to use the Nerd Font:
 - **Alacritty**: `font.normal.family` in config
 - **Kitty**: `font_family` in config
 
-## Bash 5+ on macOS
+## Bash 5.2+ on macOS
 
-macOS ships with Bash 3.x (due to licensing). Install Bash 5+:
+macOS ships with Bash 3.x (due to licensing). Install Bash 5.2+:
 
 ```bash
 brew install bash

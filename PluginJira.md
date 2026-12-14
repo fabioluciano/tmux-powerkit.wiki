@@ -35,7 +35,7 @@ set -g @powerkit_plugins "jira"
 # Required credentials
 set -g @powerkit_plugin_jira_domain "your-company.atlassian.net"
 set -g @powerkit_plugin_jira_email "your@email.com"
-set -g @powerkit_plugin_jira_api_token "your-api-token"
+set -g @powerkit_plugin_jira_token "your-api-token"
 ```
 
 ## Quick Start
@@ -45,7 +45,7 @@ set -g @powerkit_plugin_jira_api_token "your-api-token"
 set -g @powerkit_plugins "jira"
 set -g @powerkit_plugin_jira_domain "mycompany.atlassian.net"
 set -g @powerkit_plugin_jira_email "john@mycompany.com"
-set -g @powerkit_plugin_jira_api_token "ATATT3xFfGF0..."
+set -g @powerkit_plugin_jira_token "ATATT3xFfGF0..."
 ```
 
 ## Configuration Example
@@ -57,13 +57,10 @@ set -g @powerkit_plugins "jira"
 # Required: API credentials
 set -g @powerkit_plugin_jira_domain "your-company.atlassian.net"
 set -g @powerkit_plugin_jira_email "your@email.com"
-set -g @powerkit_plugin_jira_api_token "your-api-token"
+set -g @powerkit_plugin_jira_token "your-api-token"
 
 # Custom JQL query (default: assigned and unresolved)
 set -g @powerkit_plugin_jira_jql "assignee=currentuser() AND status!=Done"
-
-# Display options
-set -g @powerkit_plugin_jira_show_count "true"
 
 # Icon
 set -g @powerkit_plugin_jira_icon ""
@@ -85,15 +82,13 @@ set -g @powerkit_plugin_jira_cache_ttl "300"
 |--------|------|---------|-------------|
 | `@powerkit_plugin_jira_domain` | string | `` | Jira domain (e.g., `company.atlassian.net`) |
 | `@powerkit_plugin_jira_email` | string | `` | Your Atlassian email |
-| `@powerkit_plugin_jira_api_token` | string | `` | Jira API token |
+| `@powerkit_plugin_jira_token` | string | `` | Jira API token |
 | `@powerkit_plugin_jira_jql` | string | `assignee=currentuser() AND status!=Done` | JQL query filter |
-| `@powerkit_plugin_jira_show_count` | bool | `true` | Show issue count |
 | `@powerkit_plugin_jira_icon` | icon | `` | Plugin icon |
 | `@powerkit_plugin_jira_keybinding_issues` | string | `` | Keybinding for issue selector |
 | `@powerkit_plugin_jira_popup_width` | string | `80%` | Popup width |
 | `@powerkit_plugin_jira_popup_height` | string | `80%` | Popup height |
 | `@powerkit_plugin_jira_cache_ttl` | number | `300` | Cache duration for plugin (5 minutes) |
-| `@powerkit_plugin_jira_selector_cache_ttl` | number | `7200` | Cache duration for issue selector (2 hours) |
 | `@powerkit_plugin_jira_show_only_on_threshold` | bool | `false` | Only show when has issues |
 
 ## States
@@ -207,7 +202,7 @@ The selector detects flagged issues through multiple methods:
 set -g @powerkit_plugins "jira"
 set -g @powerkit_plugin_jira_domain "mycompany.atlassian.net"
 set -g @powerkit_plugin_jira_email "me@mycompany.com"
-set -g @powerkit_plugin_jira_api_token "ATATT3x..."
+set -g @powerkit_plugin_jira_token "ATATT3x..."
 ```
 
 ### With Custom Query
@@ -216,7 +211,7 @@ set -g @powerkit_plugin_jira_api_token "ATATT3x..."
 set -g @powerkit_plugins "jira"
 set -g @powerkit_plugin_jira_domain "mycompany.atlassian.net"
 set -g @powerkit_plugin_jira_email "me@mycompany.com"
-set -g @powerkit_plugin_jira_api_token "ATATT3x..."
+set -g @powerkit_plugin_jira_token "ATATT3x..."
 set -g @powerkit_plugin_jira_jql "assignee=currentuser() AND sprint in openSprints()"
 ```
 
@@ -226,7 +221,7 @@ set -g @powerkit_plugin_jira_jql "assignee=currentuser() AND sprint in openSprin
 set -g @powerkit_plugins "jira"
 set -g @powerkit_plugin_jira_domain "mycompany.atlassian.net"
 set -g @powerkit_plugin_jira_email "me@mycompany.com"
-set -g @powerkit_plugin_jira_api_token "ATATT3x..."
+set -g @powerkit_plugin_jira_token "ATATT3x..."
 set -g @powerkit_plugin_jira_keybinding_issues "C-j"
 ```
 
@@ -262,7 +257,7 @@ rm -rf ~/.cache/tmux-powerkit/data/jira_*
 - API tokens are stored in tmux.conf (ensure proper file permissions)
 - Consider using environment variables for sensitive data:
   ```bash
-  set -g @powerkit_plugin_jira_api_token "$JIRA_API_TOKEN"
+  set -g @powerkit_plugin_jira_token "$JIRA_API_TOKEN"
   ```
 
 ## Related Plugins

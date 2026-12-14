@@ -61,7 +61,7 @@ set -g @powerkit_plugin_battery_hide_when_full_and_charging "false"
 # Icons
 set -g @powerkit_plugin_battery_icon ""
 set -g @powerkit_plugin_battery_icon_charging ""
-set -g @powerkit_plugin_battery_icon_low ""
+set -g @powerkit_plugin_battery_icon_warning ""
 set -g @powerkit_plugin_battery_icon_critical ""
 
 # Cache duration (seconds)
@@ -78,7 +78,7 @@ set -g @powerkit_plugin_battery_cache_ttl "30"
 | `@powerkit_plugin_battery_critical_threshold` | number | `15` | Critical threshold percentage |
 | `@powerkit_plugin_battery_icon` | icon | `` | Default battery icon (full) |
 | `@powerkit_plugin_battery_icon_charging` | icon | `` | Charging/AC power icon |
-| `@powerkit_plugin_battery_icon_low` | icon | `` | Low battery icon |
+| `@powerkit_plugin_battery_icon_warning` | icon | `` | Low battery icon |
 | `@powerkit_plugin_battery_icon_critical` | icon | `` | Critical battery icon |
 | `@powerkit_plugin_battery_cache_ttl` | number | `30` | Cache duration in seconds |
 | `@powerkit_plugin_battery_show_only_on_threshold` | bool | `false` | Only show when below warning threshold |

@@ -35,7 +35,7 @@ prefix + C-r
 
 View all PowerKit keybindings.
 
-**Keybinding**: `prefix + C-y` (configurable via `@powerkit_keybindings_key`)
+**Keybinding**: `prefix + C-y` (configurable via `@powerkit_show_keybindings_key`)
 
 ### Actions
 
@@ -62,7 +62,7 @@ prefix + C-y
 
 View all PowerKit options and their values.
 
-**Keybinding**: `prefix + C-e` (configurable via `@powerkit_options_key`)
+**Keybinding**: `prefix + C-e` (configurable via `@powerkit_show_options_key`)
 
 ### Actions
 

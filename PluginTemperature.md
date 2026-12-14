@@ -453,16 +453,6 @@ If temperature checks are slow:
 set -g @powerkit_plugins "cpu,temperature,fan,loadavg"
 ```
 
-### Multiple Temperature Sources
-
-To monitor multiple sources, you can't use the same plugin twice, but you can use smartkey:
-
-```bash
-set -g @powerkit_plugins "temperature,smartkey"
-set -g TEMP_NVME "$(cat /sys/class/hwmon/hwmon2/temp1_input | awk '{print $1/1000}')°C"
-set -g @powerkit_plugin_smartkey_key "TEMP_NVME"
-```
-
 ### Conditional Display
 
 Show only when temperature is high:

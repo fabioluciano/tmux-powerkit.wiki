@@ -80,6 +80,22 @@ set -g @powerkit_plugin_aiquotas_cache_ttl "300"
 
 Anthropic and OpenAI accept optional model, project, workspace, API-key, user, and grouping filters. Their endpoints can also be overridden through the corresponding `*_url` options. MiniMax accepts `minimax_schema` for a custom response mapping. These advanced options are intended for provider-compatible private endpoints and non-default reporting scopes.
 
+Every endpoint must use `https://`; redirects are refused. A provider's own key
+(for example `OPENAI_ADMIN_KEY`) is sent only to that provider's default URL.
+When you point an endpoint at another URL, set a dedicated key named
+`POWERKIT_AIQUOTAS_<ENDPOINT>_KEY`, where `<ENDPOINT>` is the option name
+without `_url`, in upper case:
+
+```bash
+set -g @powerkit_plugin_aiquotas_deepseek_balance_url "https://proxy.example/quota"
+export POWERKIT_AIQUOTAS_DEEPSEEK_BALANCE_KEY="..."   # used only for that URL
+```
+
+Without that key, or with an `http://` URL, the provider shows as unconfigured
+and no request is made. Anthropic and OpenAI cost reports always use daily
+buckets. When `max_pages` stops a report that still has more pages, the records
+collected so far are kept and the plugin shows a partial (degraded) state.
+
 ### OpenAI Plus/Pro Quota
 
 When the Codex CLI OAuth file exists at `~/.codex/auth.json`, the `openai`

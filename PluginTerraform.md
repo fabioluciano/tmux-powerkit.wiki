@@ -54,8 +54,6 @@ set -g @powerkit_plugin_terraform_icon_pending "󱁣"
 
 # Keybindings
 set -g @powerkit_plugin_terraform_keybinding_workspace ""
-set -g @powerkit_plugin_terraform_popup_width "60%"
-set -g @powerkit_plugin_terraform_popup_height "60%"
 
 # Cache
 set -g @powerkit_plugin_terraform_cache_ttl "5"
@@ -72,8 +70,6 @@ set -g @powerkit_plugin_terraform_cache_ttl "5"
 | `@powerkit_plugin_terraform_icon` | icon | `󱁢` | Default Terraform icon |
 | `@powerkit_plugin_terraform_icon_pending` | icon | `󱁣` | Pending changes icon |
 | `@powerkit_plugin_terraform_keybinding_workspace` | string | `` | Keybinding for workspace selector |
-| `@powerkit_plugin_terraform_popup_width` | string | `60%` | Workspace selector popup width |
-| `@powerkit_plugin_terraform_popup_height` | string | `60%` | Workspace selector popup height |
 | `@powerkit_plugin_terraform_cache_ttl` | number | `5` | Cache duration in seconds |
 
 ## States
@@ -141,12 +137,7 @@ set -g @powerkit_plugins "terraform"
 set -g @powerkit_plugin_terraform_prod_keywords "prod,production,live,prd"
 ```
 
-### Show Only in Terraform Directories
-
-```bash
-set -g @powerkit_plugins "terraform"
-set -g @powerkit_plugin_terraform_show_only_in_dir "true"
-```
+The plugin is conditional: it only appears while the active pane is in a Terraform or OpenTofu directory. No option is needed.
 
 ### Disable Pending Changes Indicator
 

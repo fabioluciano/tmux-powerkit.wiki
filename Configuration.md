@@ -466,7 +466,7 @@ PowerKit caches plugin data to improve performance.
 
 ### Lazy Loading (Stale-While-Revalidate)
 
-PowerKit uses a Stale-While-Revalidate strategy to ensure the status bar never blocks on slow operations.
+PowerKit uses a Stale-While-Revalidate strategy so slow plugins rarely block the status bar. A plugin with no usable cache, or with data older than TTL × multiplier, is collected synchronously.
 
 ```bash
 # Enable/disable lazy loading (default: true)
@@ -484,12 +484,13 @@ set -g @powerkit_stale_multiplier "3"
 
 **How it works:**
 - **FRESH** (age <= TTL): Return cached data immediately (normal colors)
-- **STALE** (TTL < age <= TTL x 3): Return stale data + refresh in background (darker colors)
+- **STALE** (TTL < age <= TTL x 3): Return cached data + refresh in background (normal colors)
 - **VERY OLD** (age > TTL x 3): Synchronous refresh (blocking)
+- **REFRESH FAILED**: Keep showing the last good data (up to 24 hours) with darker colors, and retry on the normal TTL schedule
 
 **Visual Stale Indication:**
 
-When displaying stale data, plugins show slightly darker background colors to provide visual feedback. The color variant is configurable:
+Darker colors mean the last refresh failed and the shown data is old. Data that is only past its TTL keeps normal colors. The color variant is configurable:
 
 ```bash
 # In your tmux.conf
@@ -499,8 +500,8 @@ set -g @powerkit_stale_color_variant "-darkest"  # Options: -darker, -darkest, -
 ### Clear Cache
 
 ```bash
-# Via keybinding (default: prefix + Alt+x)
-prefix + M-x
+# Via keybinding (default: prefix + C-d)
+prefix + C-d
 
 # Or manually via shell
 rm -rf ~/.cache/tmux-powerkit/

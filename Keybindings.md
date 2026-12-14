@@ -8,8 +8,8 @@ PowerKit registers these default keybindings:
 
 | Key | Action | Option |
 |-----|--------|--------|
-| `prefix + C-e` | Options viewer | `@powerkit_options_key` |
-| `prefix + C-y` | Keybindings viewer | `@powerkit_keybindings_key` |
+| `prefix + C-e` | Options viewer | `@powerkit_show_options_key` |
+| `prefix + C-y` | Keybindings viewer | `@powerkit_show_keybindings_key` |
 | `prefix + C-r` | Theme selector | `@powerkit_theme_selector_key` |
 | `prefix + C-d` | Clear cache | `@powerkit_cache_clear_key` |
 
@@ -34,8 +34,8 @@ Change default keybindings in `tmux.conf`:
 
 ```bash
 # Global keybindings
-set -g @powerkit_options_key "C-o"
-set -g @powerkit_keybindings_key "C-k"
+set -g @powerkit_show_options_key "C-o"
+set -g @powerkit_show_keybindings_key "C-k"
 set -g @powerkit_theme_selector_key "C-t"
 
 # Plugin keybindings

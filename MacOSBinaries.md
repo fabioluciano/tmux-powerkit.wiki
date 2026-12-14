@@ -52,7 +52,7 @@ If you declined to download binaries and want to be prompted again:
 rm -f ~/.cache/tmux-powerkit/data/binary_decision_*
 
 # Clear tracking files
-rm -f /tmp/powerkit_missing_binaries /tmp/powerkit_binary_pending_all
+rm -f ~/.cache/tmux-powerkit/runtime/missing_binaries ~/.cache/tmux-powerkit/runtime/binary_pending_all
 
 # Reload tmux to trigger prompt
 tmux source ~/.tmux.conf
@@ -77,11 +77,13 @@ Download the appropriate binary for your architecture:
 - `powerkit-*-darwin-arm64` for Apple Silicon (M1/M2/M3)
 - `powerkit-*-darwin-amd64` for Intel Macs
 
-Place in `~/.tmux/plugins/tmux-powerkit/bin/` and make executable:
+Place in `~/.tmux/plugins/tmux-powerkit/bin/` (or, when the plugin directory is read-only such as with Nix, in `~/.local/share/tmux-powerkit/bin/`; any directory on `PATH` also works) and make executable:
 
 ```bash
 chmod +x ~/.tmux/plugins/tmux-powerkit/bin/powerkit-*
 ```
+
+Automatic downloads are verified against the release checksum and are saved to `${XDG_DATA_HOME:-~/.local/share}/tmux-powerkit/bin/`, so the plugin directory can stay read-only.
 
 ### Building from Source
 
@@ -100,11 +102,11 @@ make powerkit-microphone
 make powerkit-nowplaying
 make powerkit-brightness
 
-# Clean build artifacts
-make clean
+# Copy the built executables to the plugin's bin directory
+cp powerkit-brightness powerkit-gpu powerkit-microphone powerkit-nowplaying powerkit-temperature ../../../bin/
 
-# Copy to bin directory
-cp powerkit-* ../../bin/
+# Optional: remove build artifacts afterwards
+make clean
 ```
 
 ### Build Requirements
@@ -318,7 +320,7 @@ chmod +x ~/.tmux/plugins/tmux-powerkit/bin/powerkit-*
    ```bash
    cd ~/.tmux/plugins/tmux-powerkit/src/native/macos
    make clean && make all
-   cp powerkit-* ../../bin/
+   cp powerkit-brightness powerkit-gpu powerkit-microphone powerkit-nowplaying powerkit-temperature ../../../bin/
    ```
 
 ### Permission Denied
@@ -339,7 +341,7 @@ file ~/.tmux/plugins/tmux-powerkit/bin/powerkit-temperature
 # Rebuild for your architecture
 cd ~/.tmux/plugins/tmux-powerkit/src/native/macos
 make clean && make all
-cp powerkit-* ../../bin/
+cp powerkit-brightness powerkit-gpu powerkit-microphone powerkit-nowplaying powerkit-temperature ../../../bin/
 ```
 
 ### Download Failed
@@ -360,11 +362,11 @@ If the download popup doesn't appear:
 
 ```bash
 # Clear any stale state
-rm -f /tmp/powerkit_missing_binaries /tmp/powerkit_binary_pending_all
+rm -f ~/.cache/tmux-powerkit/runtime/missing_binaries ~/.cache/tmux-powerkit/runtime/binary_pending_all
 rm -f ~/.cache/tmux-powerkit/data/binary_decision_*
 
 # Ensure binaries are missing
-rm -f ~/.tmux/plugins/tmux-powerkit/bin/powerkit-{gpu,temperature,microphone,nowplaying,brightness}
+rm -f "${XDG_DATA_HOME:-$HOME/.local/share}"/tmux-powerkit/bin/powerkit-{gpu,temperature,microphone,nowplaying,brightness}
 
 # Reload tmux
 tmux source ~/.tmux.conf
@@ -414,7 +416,7 @@ For maximum security, build the binaries yourself:
 ```bash
 cd ~/.tmux/plugins/tmux-powerkit/src/native/macos
 make clean && make all
-cp powerkit-* ../../bin/
+cp powerkit-brightness powerkit-gpu powerkit-microphone powerkit-nowplaying powerkit-temperature ../../../bin/
 ```
 
 ---
@@ -447,7 +449,7 @@ cp powerkit-* ../../bin/
    ```bash
    cd src/native/macos
    make powerkit-example
-   cp powerkit-example ../../bin/
+   cp powerkit-example ../../../bin/
    ```
 
 4. Update `.releaserc` to include in GitHub releases

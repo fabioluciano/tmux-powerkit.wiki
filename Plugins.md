@@ -1,6 +1,6 @@
 # Plugins
 
-PowerKit includes **51 native plugins** plus support for **external plugins** that allow you to add custom content from shell commands.
+PowerKit includes **52 native plugins** plus support for **external plugins** that allow you to add custom content from shell commands.
 
 ## Quick Start
 
@@ -45,7 +45,7 @@ Plugins for network monitoring and connectivity status.
 | [wifi](PluginWifi) | WiFi SSID and signal strength | All | airport/nmcli |
 | [vpn](PluginVpn) | VPN connection status | All | tun/tap interfaces |
 | [ping](PluginPing) | Network latency with thresholds | All | ping |
-| [external_ip](PluginExternalip) | Public IP address | All | ipify API |
+| [externalip](PluginExternalip) | Public IP address | All | ipify API |
 | [ssh](PluginSsh) | SSH session indicator | All | - |
 | [weather](PluginWeather) | Weather from wttr.in | All | wttr.in API |
 | [connectivity](PluginConnectivity) | Internet connectivity status | All | curl |
@@ -105,6 +105,12 @@ Plugins for financial data monitoring.
 |--------|-------------|----------|---------------|
 | [crypto](PluginCrypto) | Cryptocurrency prices | All | CoinGecko API |
 | [stocks](PluginStocks) | Stock prices | All | Yahoo Finance API |
+
+### Sports (1 plugin)
+
+| Plugin | Description | Platform | Documentation |
+|--------|-------------|----------|---------------|
+| [livetennis](https://github.com/fabioluciano/tmux-powerkit/blob/main/docs/plugins/livetennis.md) | Live tennis snapshots | All | Live Tennis API |
 
 ---
 
@@ -173,6 +179,8 @@ external("icon"|"content"|"accent"|"accent_icon"|"ttl")
 | Static text | `"Hello World"` | Displayed as-is |
 | Command substitution | `"$(command)"` | Executed by shell, cached |
 | tmux format | `"#(command)"` | Converted to `$()` internally |
+
+Commands run in a separate `bash` with a 5-second limit, so they cannot freeze the status bar or change PowerKit's own variables. If a command fails or takes longer than 5 seconds, the raw `content` text is shown instead. Exit with status 0 (for example `cmd || echo N/A`) when you want a fallback value.
 
 ### Color Options
 

@@ -12,7 +12,7 @@ PowerKit uses a contract-based architecture with strict separation of concerns.
 
 ## Runtime Requirements
 
-PowerKit requires **Bash 5.0+** (5.1+ recommended) for optimal performance.
+PowerKit requires **Bash 5.2+** (`tmux-powerkit.tmux` refuses to load on older versions).
 
 ### Bash Features Used
 

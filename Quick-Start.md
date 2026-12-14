@@ -5,10 +5,10 @@ Get PowerKit running with a minimal configuration.
 ## Requirements
 
 - **tmux** 3.0+
-- **Bash** 5.0+ (5.1+ recommended)
+- **Bash** 5.2+
 - **Nerd Font** for icons
 
-> **macOS users:** macOS ships with Bash 3.x. Install Bash 5+ with `brew install bash`.
+> **macOS users:** macOS ships with Bash 3.x. Install Bash 5.2+ with `brew install bash`.
 
 ## Basic Setup
 

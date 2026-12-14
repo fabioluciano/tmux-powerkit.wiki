@@ -320,7 +320,7 @@ set -g @powerkit_plugin_bitwarden_keybinding_password "C-b"
 ## Security Notes
 
 - Session tokens are stored in tmux environment variables
-- Passwords are copied to clipboard and cleared after use
+- Passwords are copied to your system clipboard and are **not** cleared automatically — clear or expire them with your clipboard manager if needed
 - The plugin never logs passwords or TOTP codes
 - Cache stores only vault status (locked/unlocked), not credentials
 - Helper scripts use temporary files that are cleaned up automatically

@@ -11,10 +11,10 @@ PowerKit transforms your tmux status bar into an informative dashboard with real
 | Requirement | Version | Notes |
 |-------------|---------|-------|
 | tmux | 3.0+ | 3.2+ recommended |
-| Bash | 5.0+ | 5.1+ recommended for optimal performance |
+| Bash | 5.2+ | Required; older versions are refused |
 | Font | Nerd Font | For icons and separators |
 
-> **macOS users:** macOS ships with Bash 3.x. Install Bash 5+ with `brew install bash`.
+> **macOS users:** macOS ships with Bash 3.x. Install Bash 5.2+ with `brew install bash`.
 
 ## Quick Navigation
 

@@ -41,8 +41,6 @@ set -g @powerkit_plugin_memory_critical_threshold "90"
 
 # Icons
 set -g @powerkit_plugin_memory_icon ""
-set -g @powerkit_plugin_memory_icon_warning ""
-set -g @powerkit_plugin_memory_icon_critical ""
 
 # Cache duration (seconds)
 set -g @powerkit_plugin_memory_cache_ttl "5"
@@ -54,8 +52,6 @@ set -g @powerkit_plugin_memory_cache_ttl "5"
 |--------|------|---------|-------------|
 | `@powerkit_plugin_memory_format` | string | `percent` | Display format: `percent` or `usage` |
 | `@powerkit_plugin_memory_icon` | icon | `` | Default memory icon |
-| `@powerkit_plugin_memory_icon_warning` | icon | `` | Icon when warning (empty = use default) |
-| `@powerkit_plugin_memory_icon_critical` | icon | `` | Icon when critical (empty = use default) |
 | `@powerkit_plugin_memory_warning_threshold` | number | `80` | Warning threshold percentage |
 | `@powerkit_plugin_memory_critical_threshold` | number | `90` | Critical threshold percentage |
 | `@powerkit_plugin_memory_cache_ttl` | number | `5` | Cache duration in seconds |
@@ -155,8 +151,6 @@ set -g @powerkit_plugin_memory_warning_threshold "60"
 ```bash
 set -g @powerkit_plugins "memory"
 set -g @powerkit_plugin_memory_icon ""
-set -g @powerkit_plugin_memory_icon_warning ""
-set -g @powerkit_plugin_memory_icon_critical ""
 ```
 
 ## Troubleshooting

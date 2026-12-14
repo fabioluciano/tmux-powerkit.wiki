@@ -45,9 +45,6 @@ set -g @powerkit_plugin_swap_icon "󰓡"
 
 # Cache duration (seconds)
 set -g @powerkit_plugin_swap_cache_ttl "30"
-
-# Optional: Include compressed memory (macOS only)
-set -g @powerkit_plugin_swap_include_compressed "false"
 ```
 
 ## Options Reference
@@ -59,7 +56,6 @@ set -g @powerkit_plugin_swap_include_compressed "false"
 | `@powerkit_plugin_swap_warning_threshold` | number | `60` | Warning threshold percentage |
 | `@powerkit_plugin_swap_critical_threshold` | number | `80` | Critical threshold percentage |
 | `@powerkit_plugin_swap_cache_ttl` | number | `30` | Cache duration in seconds |
-| `@powerkit_plugin_swap_include_compressed` | bool | `false` | Include compressed memory (macOS only) |
 | `@powerkit_plugin_swap_show_only_on_threshold` | bool | `false` | Only show when above warning threshold |
 
 ## States
