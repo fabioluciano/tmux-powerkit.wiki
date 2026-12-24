@@ -1,6 +1,6 @@
 # Plugin: github
 
-Monitor GitHub repositories for issues, PRs, and comments.
+Monitor GitHub repositories for issues, PRs, and comments, and alert on GitHub Actions workflow failures.
 
 ## Screenshot
 
@@ -14,7 +14,7 @@ Monitor GitHub repositories for issues, PRs, and comments.
 | Property | Value |
 |----------|-------|
 | Platform | macOS, Linux |
-| Dependencies | `curl` (required), `jq` (optional), `gh` CLI (optional) |
+| Dependencies | `curl` (required), `jq` (required for Actions alerts), `fzf` (required for the failure popup), `gh` CLI (optional) |
 | Content Type | dynamic |
 | Presence | conditional |
 
@@ -88,6 +88,42 @@ set -g @powerkit_plugin_github_cache_ttl "300"
 | `@powerkit_plugin_github_warning_threshold_prs` | number | `5` | Warning when PRs exceed threshold |
 | `@powerkit_plugin_github_cache_ttl` | number | `300` | Cache duration in seconds |
 | `@powerkit_plugin_github_show_only_on_threshold` | bool | `false` | Only show when threshold exceeded |
+
+## Actions Failure Alerts
+
+The plugin watches the workflow runs of the repositories in `@powerkit_plugin_github_repos`, shows how many workflows are failing, and alerts you when a new failure appears. Press `prefix + M-g` to list the failures and act on a run. Only the listed repositories are watched; the `gh` default repository is not used for Actions.
+
+The full reference is in [docs/plugins/github-actions.md](https://github.com/fabioluciano/tmux-powerkit/blob/main/docs/plugins/github-actions.md).
+
+### Actions Options
+
+| Option | Default | Meaning |
+|--------|---------|---------|
+| `@powerkit_plugin_github_actions_enabled` | `true` | Set to `false` to stop collecting workflow runs |
+| `@powerkit_plugin_github_actions_branches` | `@default` | Branches to watch |
+| `@powerkit_plugin_github_actions_events` | `push,release,workflow_dispatch,repository_dispatch` | Workflow run events to watch |
+| `@powerkit_plugin_github_actions_notification` | `tmux` | `none`, `tmux`, `system` or `both` |
+| `@powerkit_plugin_github_keybinding_actions` | `M-g` | Key that opens the failure list; an empty value skips the binding |
+| `@powerkit_plugin_github_popup_width` | `60%` | Popup width |
+| `@powerkit_plugin_github_popup_height` | `80%` | Popup height |
+| `@powerkit_plugin_github_icon_actions` | alert-circle icon | Icon shown before the failure count |
+
+`@default` is the default branch of each repository. An empty branch or events value means the default list, and a list with no valid name leaves the plugin degraded.
+
+### What Counts as a Failure
+
+For each workflow the plugin takes the most recent completed run on a watched branch, for a watched event, that ended in `success`, `failure` or `timed_out`. A `failure` or a `timed_out` run is an active failure, a `success` run resolves it, and other conclusions are ignored. Only the 100 most recent completed runs of a repository are inspected.
+
+### Status, Notifications and Popup
+
+- The failure count is shown first: `1a` in simple format, or the icon and the number in detailed format.
+- One or more unmuted failures set the health to `error`.
+- A notification is sent once for each new failing run id. A muted run is never notified, and a rerun keeps its id, so it does not notify twice.
+- The popup needs `fzf` and `jq`. It offers `open`, `rerun failed jobs` and `mute this run`. `open` uses `gh run view --web`, or the system browser for an `https://` run URL when `gh` is missing or fails.
+
+### Actions Requests and Token Access
+
+Each collection makes one `GET /repos/{owner}/{repo}/actions/runs?status=completed&per_page=100` request per repository, plus one request per repository for the default branch when the scope includes `@default`. Reading runs needs Actions read access; rerunning jobs from the popup needs Actions write access.
 
 ## Authentication Methods
 
@@ -177,11 +213,15 @@ The plugin uses the Search API efficiently to minimize API calls.
 | Rate limited | Increase `cache_ttl` or authenticate for higher limits |
 | Wrong counts | Check `repos` configuration format (owner/repo) |
 | API errors | Verify token has `repo` scope |
+| Actions alerts missing | Install `jq` and check the token has Actions read access |
+| Failure popup does not open | Install `fzf` and `jq`, or set `@powerkit_plugin_github_keybinding_actions` |
 
 ## Required Token Scopes
 
 - `repo` - Full control of private repositories
 - `read:org` - Read org membership (if using org repos)
+- Actions read - Read workflow runs (Actions failure alerts)
+- Actions write - Rerun jobs from the popup
 
 ## Related Plugins
 
